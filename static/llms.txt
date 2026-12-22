@@ -6,9 +6,12 @@ YARC is an independent project, not affiliated with The Browser Company. It was 
 
 ## Pages
 
-- [Home](https://yarc.app/): what YARC is, features, questions
-- [Import from Arc](https://yarc.app/import-from-arc/): what moves from Arc to YARC and what doesn't
-- [Download](https://yarc.app/download/): installers for macOS, Windows and Linux
+- [Home](https://yarc.app/): what YARC is, your data, features, other browsers that may suit you better
+- [Features](https://yarc.app/features): every feature with a picture
+- [Import from Arc](https://yarc.app/import-from-arc): what moves from Arc to YARC and what doesn't
+- [Arc alternative](https://yarc.app/arc-alternative): Arc's features and their names in YARC, what YARC adds and lacks
+- [Questions](https://yarc.app/faq)
+- [Download](https://yarc.app/download): installers for macOS, Windows and Linux, and how to install
 - [Privacy](https://yarc.app/privacy.html)
 
 ## Source

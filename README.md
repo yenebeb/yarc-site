@@ -2,13 +2,20 @@
 
 The website of [YARC Browser](https://github.com/yenebeb/yarc), the open-source Arc alternative.
 
-Plain HTML and CSS, no build step: Vercel serves this folder as it is. Open `index.html` to look at a change.
+SvelteKit, built to plain static files (`adapter-static`); Vercel builds and serves it.
 
-- `index.html`: the homepage
-- `import-from-arc/`: what moves from Arc to YARC
-- `download/`: finds the newest release's file for a platform
-- `privacy.html`, `terms.html`
-- `robots.txt`, `sitemap.xml`, `llms.txt`: add a new page to the sitemap and to `llms.txt`
+```
+npm install
+npm run dev
+```
+
+- `src/routes/+page.svelte`: the homepage
+- `src/routes/<page>/+page.svelte`: Features, Import from Arc, Arc alternative, Questions, Download
+- `src/lib/Page.svelte`: the navigation, heading and footer the other pages share; `src/lib/site.css`: their look
+- `src/lib/site.js`: the list of pages, in the order the navigation shows them
+- `static/`: pictures (`media/`), `privacy.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `llms.txt`
+
+A new page goes into `src/lib/site.js`, `static/sitemap.xml` and `static/llms.txt`.
 
 No analytics and no trackers: YARC collects nothing, and neither does its site.
 

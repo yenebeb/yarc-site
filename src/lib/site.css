@@ -1,0 +1,383 @@
+body {
+	margin: 0;
+	background: #0d0b21;
+}
+
+.doc {
+	--bg: #0d0b21;
+	--ink: #f4f3f8;
+	--muted: #a6a3b8;
+	--line: #25273a;
+	--panel: #141729;
+	--gold: #ffbe32;
+	--space: #6735c5;
+	--display: 'Space Grotesk', Inter, sans-serif;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--ink);
+	font: 16px/1.55 Inter, -apple-system, system-ui, sans-serif;
+	overflow-x: clip;
+}
+
+.doc * {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.doc .band {
+	padding-block: clamp(28px, 5vw, 64px);
+	padding-inline: max(5vw, 16px);
+}
+
+.doc .wrap {
+	max-width: 1180px;
+	margin: 0 auto;
+}
+
+.doc .row {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+
+.doc nav.band {
+	padding-block: 20px 0;
+}
+
+.doc nav a,
+.doc footer a {
+	color: var(--muted);
+	text-decoration: none;
+	font-weight: 500;
+	font-size: 15px;
+}
+
+.doc nav a:hover,
+.doc footer a:hover,
+.doc nav a[aria-current] {
+	color: var(--ink);
+}
+
+.doc nav .mark {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-right: auto;
+	color: var(--ink);
+	font: 700 24px var(--display);
+	letter-spacing: -0.02em;
+}
+
+.doc h1,
+.doc h2 {
+	font-family: var(--display);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+	margin: 0;
+}
+
+.doc h1 {
+	font-size: clamp(36px, 5.4vw, 64px);
+	max-width: 20ch;
+}
+
+.doc h2 {
+	font-size: clamp(28px, 3.6vw, 42px);
+	margin-bottom: 20px;
+}
+
+.doc h3 {
+	font-size: 18px;
+	margin: 0 0 4px;
+}
+
+.doc .chip {
+	display: table;
+	margin-bottom: 18px;
+	padding: 6px 12px;
+	border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--gold) 12%, transparent);
+	color: var(--gold);
+	font: 600 14px/1.3 Inter, system-ui, sans-serif;
+	letter-spacing: 0;
+}
+
+.doc .lede {
+	font-size: 18px;
+	color: var(--muted);
+	max-width: 62ch;
+	margin: 20px 0 0;
+}
+
+.doc header.band {
+	padding-bottom: 0;
+}
+
+.doc main p,
+.doc main li {
+	max-width: 75ch;
+}
+
+.doc main a {
+	color: var(--gold);
+}
+
+.doc .muted,
+.doc main p,
+.doc main dd {
+	color: var(--muted);
+}
+
+.doc .cta {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.doc .btn {
+	display: inline-block;
+	padding: 13px 22px;
+	border-radius: 4px;
+	font-weight: 600;
+	text-decoration: none;
+	border: 1.5px solid var(--ink);
+	color: var(--ink);
+}
+
+.doc .btn.main {
+	background: var(--gold);
+	border-color: var(--gold);
+	color: var(--bg);
+}
+
+.doc .btn:hover {
+	transform: translateY(-1px);
+}
+
+.doc .shot {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+	border: 1px solid var(--line);
+}
+
+.doc figure {
+	margin: 0;
+}
+
+.doc figcaption {
+	margin-top: 10px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.doc .split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+	gap: 48px;
+	align-items: center;
+}
+
+.doc .split.flip > :first-child {
+	order: 2;
+}
+
+.doc .grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.doc .grid > * {
+	padding: 18px 20px;
+	border-radius: 12px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	max-width: none;
+}
+
+.doc .grid p {
+	margin: 0;
+	font-size: 15px;
+}
+
+.doc .days {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.doc table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.doc th,
+.doc td {
+	padding: 14px 12px 14px 0;
+	border-top: 1px solid var(--line);
+	vertical-align: top;
+	text-align: left;
+}
+
+.doc th {
+	border-top: 0;
+	font-size: 14px;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.doc td:first-child {
+	font-weight: 600;
+	width: 30%;
+}
+
+.doc td + td {
+	color: var(--muted);
+}
+
+.doc .steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	counter-reset: step;
+}
+
+.doc .steps li {
+	counter-increment: step;
+}
+
+.doc .steps li::before {
+	content: counter(step);
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--space);
+	font-weight: 700;
+	margin-bottom: 12px;
+}
+
+.doc .steps strong,
+.doc .steps span {
+	display: block;
+}
+
+.doc dl {
+	margin: 0;
+	max-width: 80ch;
+}
+
+.doc dt {
+	font-weight: 600;
+	padding-top: 16px;
+	border-top: 1px solid var(--line);
+}
+
+.doc dd {
+	margin: 4px 0 16px;
+}
+
+.doc kbd,
+.doc code {
+	font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	padding: 0.1em 0.4em;
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+.doc pre {
+	margin: 12px 0 0;
+	padding: 14px 16px;
+	border-radius: 10px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	overflow-x: auto;
+}
+
+.doc pre code {
+	border: 0;
+	padding: 0;
+	background: none;
+	overflow-wrap: normal;
+}
+
+.doc .closing {
+	text-align: center;
+}
+
+.doc .closing .cta {
+	justify-content: center;
+}
+
+.doc footer {
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.doc footer .row {
+	justify-content: space-between;
+	align-items: start;
+}
+
+.doc footer .row > span:first-child {
+	max-width: 60ch;
+}
+
+.doc footer .links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+@media (max-width: 760px) {
+	.doc .split,
+	.doc .steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.doc .split.flip > :first-child {
+		order: 0;
+	}
+
+	.doc .days {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.doc nav a:not(.mark) {
+		display: none;
+	}
+
+	.doc td {
+		display: block;
+		width: auto !important;
+		padding: 4px 0;
+	}
+
+	.doc tr td:first-child {
+		padding-top: 16px;
+	}
+
+	.doc tr td + td {
+		border-top: 0;
+	}
+
+	.doc thead {
+		display: none;
+	}
+}
