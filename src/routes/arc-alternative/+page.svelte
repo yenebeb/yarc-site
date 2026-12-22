@@ -25,7 +25,7 @@
 	];
 	const questions = [
 		['What is the best open-source alternative to Arc?', "YARC is a free, open-source, Chromium-based browser built to work the way Arc did: sidebar, Spaces, command bar, split view, Peek and Arc's shortcuts. It imports Arc's spaces, pinned tabs, folders and history, and runs on macOS, Windows and Linux."],
-		['Is there an Arc alternative for Windows and Linux?', 'Yes. YARC runs on Windows 10 and 11 and on Linux (experimental), with the same sidebar, Spaces and shortcuts as on macOS.'],
+		['Is there an Arc alternative for Windows and Linux?', 'Yes. YARC runs on Windows 10 and 11 and on Linux, with the same sidebar, Spaces and shortcuts as on macOS.'],
 		['What happened to Arc?', 'The Browser Company stopped developing Arc to build Dia, and Arc shut down on 22 December 2026. Its files stay on your computer, so YARC can still import them.'],
 		['Does YARC use the same shortcuts as Arc?', "Yes. ⌘T, ⌘S, ⌘D, ⌘⇧C and the rest work as they did, and you can change any of them in Settings."]
 	];

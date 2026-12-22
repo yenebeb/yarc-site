@@ -2,7 +2,7 @@
 
 > YARC is a free, open-source (GPL-3.0), Chromium-based web browser for macOS, Windows and Linux, made for people who loved the Arc browser. Arc shut down on 22 December 2026. YARC has a vertical-tab sidebar, Spaces, a command bar, split view and Peek, runs Chrome extensions, blocks ads, and imports Arc's spaces, profiles, favorites, pinned tabs, folders, Today tabs, archive and history in one step. It collects nothing: no telemetry, no account, no servers.
 
-YARC is an independent project, not affiliated with The Browser Company. It was called Arc Shell until November 2026. It is not related to the YARC Launcher of the game YARG.
+YARC is an independent project, not affiliated with The Browser Company. It is not related to the YARC Launcher of the game YARG.
 
 ## Pages
 
