@@ -32,7 +32,7 @@
 
 <Page
 	title="Import your Arc spaces, folders and pinned tabs into YARC"
-	description="YARC reads Arc's own files and brings over your spaces, profiles, favorites, pinned tabs, folders, archive, history and Boosts. What moves, what doesn't, and how."
+	description="YARC reads Arc's own files and brings over your spaces, profiles, favorites, pinned tabs, folders, archive, history and Boosts. What moves and what doesn't."
 	path="/import-from-arc"
 	name="Import from Arc"
 	chip="Moving from Arc"

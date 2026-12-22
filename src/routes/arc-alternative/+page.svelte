@@ -32,8 +32,8 @@
 </script>
 
 <Page
-	title="The open-source Arc alternative: YARC Browser for Mac, Windows and Linux"
-	description="Arc shut down on 22 December 2026. YARC is a free, open-source browser that works the way Arc did: sidebar, Spaces, command bar, split view, Peek. See what's the same and what isn't."
+	title="Arc alternative for Mac, Windows and Linux: YARC Browser"
+	description="Arc shut down on 22 December 2026. YARC is a free, open-source browser that works the way Arc did. See what is the same, what YARC adds and what it lacks."
 	path="/arc-alternative"
 	name="Arc alternative"
 	chip="Arc shut down on 22 December 2026"

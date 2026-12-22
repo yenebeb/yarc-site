@@ -6,9 +6,9 @@
 	const latest = `${repo}/releases/latest`;
 	const site = 'https://yarc.app/';
 	const ogImage = 'https://yarc.app/og.png';
-	const title = 'YARC Browser: the free, open-source Arc alternative for Mac, Windows and Linux';
+	const title = 'YARC Browser: the free, open-source Arc alternative';
 	const description =
-		"Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative with the sidebar, spaces and command bar you know. Import your Arc spaces in one step, and export everything if you ever leave.";
+		"Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative for Mac, Windows and Linux. Import your Arc spaces, tabs and history in one step.";
 
 	const jsonLd = {
 		'@context': 'https://schema.org',

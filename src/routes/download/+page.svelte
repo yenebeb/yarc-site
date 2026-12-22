@@ -26,7 +26,7 @@
 
 <Page
 	title="Download YARC Browser for macOS, Windows and Linux"
-	description="Download the newest YARC, the free and open-source Arc alternative: macOS (Apple silicon and Intel), Windows 10 and 11, Linux AppImage and .deb. How to install and update."
+	description="Download YARC, the free and open-source Arc alternative, for macOS, Windows 10 and 11, and Linux (AppImage and .deb). How to install and update."
 	path="/download"
 	name="Download"
 	chip="Free · GPL-3.0"

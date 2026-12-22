@@ -36,8 +36,8 @@
 </script>
 
 <Page
-	title="YARC Browser features: sidebar, Spaces, split view, Peek, Canvases and Bends"
-	description="Everything in YARC, the open-source Arc alternative: vertical tabs, Spaces with their own profiles, command bar, split view, Peek, Canvases, Bends, Little Window, sync and the Harbour background."
+	title="YARC Browser features: sidebar, Spaces, split view, Peek"
+	description="Everything in YARC, the open-source Arc alternative: vertical tabs, Spaces, command bar, split view, Peek, Canvases, Bends, Little Window and sync."
 	path="/features"
 	name="Features"
 	chip="Features"
