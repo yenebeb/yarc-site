@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { pages } from '$lib/site.js';
+	import { pages, more } from '$lib/site.js';
 
 	const repo = 'https://github.com/yenebeb/yarc';
 	const latest = `${repo}/releases/latest`;
@@ -152,9 +152,21 @@
 	let iconClicks = 0;
 	$: secret = iconClicks >= 5;
 
+	// The still paints first; the 2.5 MB animation is fetched once the page has loaded, and never with reduced motion.
+	let demo = '/media/site-demo-poster.webp';
+	function loadDemo() {
+		const animation = new Image();
+		animation.onload = () => (demo = animation.src);
+		animation.src = '/media/site-demo.webp';
+	}
+
 	onMount(() => {
 		loadRelease();
 		const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!calm) {
+			if (document.readyState === 'complete') loadDemo();
+			else addEventListener('load', loadDemo, { once: true });
+		}
 		const cycle = calm ? 0 : setInterval(() => (syncPlace = (syncPlace + 1) % syncPlaces.length), 2400);
 		return () => {
 			clearInterval(cycle);
@@ -293,8 +305,7 @@
 					</g>
 				</svg>
 			<picture>
-				<source media="(prefers-reduced-motion: reduce)" srcset="/media/site-demo-poster.webp" />
-				<img class="browser" src="/media/site-demo.webp" width="1280" height="809" decoding="async" alt="YARC on a Mac: the Harbour start page, the command bar finding a tab, a page, the Work space, and the boats coming home at sunset" />
+				<img class="browser" src={demo} width="1280" height="809" decoding="async" fetchpriority="high" alt="YARC on a Mac: the Harbour start page, the command bar finding a tab, a page, the Work space, and the boats coming home at sunset" />
 			</picture>
 			</div>
 			{/key}
@@ -398,7 +409,8 @@
 			</ol>
 			<p class="note">
 				Your Boosts come over as Bends. Not imported: passwords, Easels, Notes and extensions.
-				<a href="/import-from-arc">What moves over, and what doesn't</a>.
+				<a href="/import-from-arc">What moves over, and what doesn't</a> ·
+				<a href="/migrate-from-arc">The move, step by step</a>.
 			</p>
 		</div>
 	</section>
@@ -430,7 +442,7 @@
 	<footer class="band">
 		<div class="wrap row">
 			<span>YARC, say it like a pirate. Made by one person in their spare time. GPL-3.0-or-later. Not affiliated with The Browser Company; "Arc" is their trademark.</span>
-			<span class="links">{#each pages as [href, label]}<a {href}>{label}</a>{/each}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
+			<span class="links">{#each [...pages, ...more] as [href, label]}<a {href}>{label}</a>{/each}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
 		</div>
 	</footer>
 </div>

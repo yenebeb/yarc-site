@@ -88,7 +88,11 @@
 				Windows an update downloads in the background and installs when you quit. Updates are signed and checked
 				before they install. On Linux a pill in the sidebar tells you a new version is out.
 			</p>
-			<p>Coming from Arc? <a href="/import-from-arc">Bring your sidebar along</a>.</p>
+			<p>
+				Coming from Arc? <a href="/import-from-arc">Bring your sidebar along</a>. More on
+				<a href="/arc-for-windows">Windows</a> and <a href="/arc-for-linux">Linux</a>, and
+				<a href="/whats-new">what's new in each version</a>.
+			</p>
 		</div>
 	</section>
 </Page>

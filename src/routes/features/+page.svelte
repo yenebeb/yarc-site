@@ -43,6 +43,7 @@
 	chip="Features"
 	heading="Just a browser. Plus the good parts."
 	lede="Real Chromium underneath, so sites and Chrome extensions work as in Chrome. On top: the sidebar, Spaces and command bar you know from Arc, and a few things of YARC's own."
+	related={['/arc-boosts-alternative', '/open-source-chromium-arc', '/arc-for-windows', '/arc-for-linux', '/whats-new']}
 >
 	{#each shown as [name, text, file, width, height, alt], index}
 		<section class="band">

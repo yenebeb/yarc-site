@@ -48,6 +48,7 @@
 				<li><strong>Press <kbd>⌘T</kbd>, run Import from Arc</strong><span class="muted"><kbd>Ctrl+T</kbd> on Windows. Your sidebar fills itself.</span></li>
 				<li><strong>Bring your Boosts</strong><span class="muted">YARC offers them after the import. They are always under Settings › Import &amp; Export › Bring Boosts from Arc…</span></li>
 			</ol>
+			<p style="margin-top: 24px">Want every step, from what to check first to signing in again? <a href="/migrate-from-arc">Migrate from Arc, step by step</a>. What a Boost becomes: <a href="/arc-boosts-alternative">Boosts and Bends</a>.</p>
 		</div>
 	</section>
 

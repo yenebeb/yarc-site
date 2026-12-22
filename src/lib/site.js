@@ -7,8 +7,43 @@ export const pages = [
 	['/import-from-arc', 'Import from Arc'],
 	['/arc-alternative', 'Arc alternative'],
 	['/faq', 'Questions'],
+	['/whats-new', "What's new"],
 	['/download', 'Download']
 ];
+
+// Footer links, and the pool the "Related pages" blocks draw from. Kept out of the top nav.
+export const more = [
+	['/migrate-from-arc', 'Migrate from Arc'],
+	['/arc-for-windows', 'Arc for Windows'],
+	['/arc-for-linux', 'Arc for Linux'],
+	['/arc-boosts-alternative', 'Boosts alternative'],
+	['/open-source-chromium-arc', 'Open-source Chromium'],
+	['/vs/zen', 'YARC vs Zen'],
+	['/vs/dia', 'YARC vs Dia'],
+	['/vs/ardia', 'YARC vs Ardia'],
+	['/vs/cra', 'YARC vs Cra']
+];
+
+const blurbs = {
+	'/features': 'Every feature, with a picture.',
+	'/import-from-arc': "What moves over from Arc and what doesn't.",
+	'/migrate-from-arc': 'The move from Arc, step by step.',
+	'/arc-alternative': "Arc's features and their names in YARC.",
+	'/arc-for-windows': 'Install on Windows 10 and 11, with the Ctrl shortcuts.',
+	'/arc-for-linux': 'AppImage, .deb with an apt repository, and an Arch package.',
+	'/arc-boosts-alternative': "Bends: zap, restyle and script a site. Arc's Boosts import.",
+	'/open-source-chromium-arc': 'GPL-3.0, Chromium, Spaces and a command bar.',
+	'/vs/zen': 'Chromium or Firefox underneath.',
+	'/vs/dia': "The Browser Company's own successor to Arc.",
+	'/vs/ardia': 'Another Arc replacement, compared.',
+	'/vs/cra': 'A Mac-only Arc replacement, compared.',
+	'/whats-new': 'Release notes, newest first.',
+	'/faq': 'Short answers.',
+	'/download': 'Installers for macOS, Windows and Linux.'
+};
+
+export const related = (paths) =>
+	paths.map((path) => [path, [...pages, ...more].find(([href]) => href === path)[1], blurbs[path]]);
 
 export const ldTag = (data) =>
 	'<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '<' + '/script>';

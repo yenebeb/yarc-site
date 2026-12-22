@@ -56,7 +56,7 @@
 				<thead><tr><th>In Arc</th><th>In YARC</th><th></th></tr></thead>
 				<tbody>{#each same as [arc, yarc, how]}<tr><td>{arc}</td><td>{#if arc === yarc}The same{:else}<strong>{yarc}</strong>{/if}</td><td>{how}</td></tr>{/each}</tbody>
 			</table>
-			<p><a href="/features">Every feature, with pictures</a> · <a href="/import-from-arc">Import your Arc sidebar</a></p>
+			<p><a href="/features">Every feature, with pictures</a> · <a href="/import-from-arc">Import your Arc sidebar</a> · <a href="/migrate-from-arc">Migrate step by step</a> · <a href="/arc-boosts-alternative">Boosts and Bends</a></p>
 		</div>
 	</section>
 
@@ -84,6 +84,11 @@
 			<p>
 				<a href="https://byearc.com" rel="noopener">byearc</a> compares about 90 Arc-style browsers feature by
 				feature, YARC included.
+			</p>
+			<p>
+				Head to head, with sources: <a href="/vs/zen">YARC vs Zen</a> · <a href="/vs/dia">YARC vs Dia</a> ·
+				<a href="/vs/ardia">YARC vs Ardia</a> · <a href="/vs/cra">YARC vs Cra</a>. By system:
+				<a href="/arc-for-windows">Arc for Windows</a> · <a href="/arc-for-linux">Arc for Linux</a>.
 			</p>
 		</div>
 	</section>

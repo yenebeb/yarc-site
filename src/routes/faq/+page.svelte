@@ -30,6 +30,7 @@
 	heading="Asked before boarding."
 	lede="Short answers about YARC, the open-source Arc alternative. More detail is in the README on GitHub."
 	ld={[faqLd(questions)]}
+	related={['/migrate-from-arc', '/arc-for-windows', '/arc-for-linux', '/open-source-chromium-arc', '/vs/zen', '/vs/dia']}
 >
 	<section class="band">
 		<div class="wrap">
