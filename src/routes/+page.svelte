@@ -119,13 +119,6 @@
 		'Open in Chrome for the odd site that needs it'
 	];
 
-	const harbour = [
-		['Morning', 'harbour-morning'],
-		['Noon', 'harbour-noon'],
-		['Evening', 'harbour-evening'],
-		['Night', 'harbour-night']
-	];
-
 	const alternatives = [
 		['You need a phone browser', 'YARC is desktop only. byearc lists the Arc-style browsers that run on iPhone, iPad and Android.'],
 		['You watch Netflix, Disney+ or Spotify in the browser', "YARC has no Widevine, so those don't play. Firefox, Brave and Chrome play them."],
@@ -342,24 +335,6 @@
 				</div>
 				<div class="lane"><i></i><i class="up"></i><span>🔒 encrypted</span></div>
 				<div class="device">🖥️<b>Your PC</b></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="band" id="harbour">
-		<div class="wrap">
-			<h2>A harbour to come home to.</h2>
-			<p class="intro">
-				Give a space the Harbour background and its sky follows your day, from first light to the
-				lighthouse at night. Captain keeps watch from the pier, or takes the boat out.
-			</p>
-			<div class="days">
-				{#each harbour as [time, file]}
-					<figure>
-						<img src="/media/{file}.webp" alt="YARC's start page on the Harbour background, {time.toLowerCase()}" width="1280" height="800" loading="lazy" decoding="async" />
-						<figcaption>{time}</figcaption>
-					</figure>
-				{/each}
 			</div>
 		</div>
 	</section>
@@ -1152,30 +1127,6 @@
 		justify-content: space-between;
 	}
 
-	.days {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 12px;
-	}
-
-	.days figure {
-		margin: 0;
-	}
-
-	.days img {
-		display: block;
-		width: 100%;
-		height: auto;
-		border-radius: 10px;
-		border: 1px solid var(--line);
-	}
-
-	.days figcaption {
-		margin-top: 8px;
-		font-size: 14px;
-		color: var(--muted);
-	}
-
 	footer .links {
 		display: flex;
 		flex-wrap: wrap;
@@ -1202,10 +1153,6 @@
 	}
 
 	@media (max-width: 760px) {
-		.days {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
 		.hero,
 		.feat,
 		.data-grid,
