@@ -387,11 +387,11 @@
 				</svg>
 			<div class="browser" class:harboured={active === 0}>
 				{#if active === 0}
-					<div class="backdrop" aria-hidden="true"><img alt="" src="/harbour/sky-sunset.svg" /><img alt="" src="/harbour/bay-sunset.svg" /></div>
+					<div class="backdrop" aria-hidden="true"><div><img alt="" src="/harbour/sky-sunset.svg" /><img alt="" src="/harbour/bay-sunset.svg" /></div><div><img alt="" src="/harbour/sky-sunset.svg" /></div></div>
 				{/if}
 				<div class="side">
 					<div class="topbar"><span class="lights"><i></i><i></i><i></i></span><span class="nav">◫</span><span class="nav push">←&nbsp;&nbsp;→&nbsp;&nbsp;↻</span></div>
-					<div class="url"><span>🔒</span>{url}</div>
+					<div class="url"><span>{atHome ? '🔍' : '🔒'}</span>{url}</div>
 					{#if setUp}
 						<div class="favs" in:fly={{ y: 6, duration: 300 }}>
 							{#each ['🗓️', '🎨', '✉️', '🎵'] as fav}<i>{fav}<b></b></i>{/each}
@@ -933,8 +933,9 @@
 		top: 22%;
 		bottom: 0;
 		animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 2.9s both;
+		--columns: minmax(170px, 26%) 1fr;
 		display: grid;
-		grid-template-columns: minmax(170px, 26%) 1fr;
+		grid-template-columns: var(--columns);
 		gap: 8px;
 		padding: 8px;
 		border-radius: 12px 12px 0 0;
@@ -2152,8 +2153,7 @@
 	}
 
 	.backdrop,
-	.backdrop img,
-	.backdrop::after {
+	.backdrop img {
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -2161,37 +2161,56 @@
 	}
 
 	.backdrop {
+		display: grid;
+		grid-template-columns: var(--columns);
 		border-radius: inherit;
 		overflow: hidden;
 	}
 
-	.backdrop::after {
-		content: '';
-		background: rgb(240 237 252 / 0.42);
+	.backdrop div {
+		position: relative;
+	}
+
+	.harboured {
+		gap: 0;
+		padding: 0;
 	}
 
 	.harboured > :not(.backdrop) {
 		position: relative;
 	}
 
-	.view.home {
+	.harboured .side {
+		padding: 10px 10px 0;
+		background: rgb(240 237 252 / 0.72);
+		border-radius: 12px 0 0;
+	}
+
+	.harboured .view {
+		margin: 8px;
+	}
+
+	.harboured .view.home {
+		margin: 0;
 		padding: 0;
+		border-radius: 0 12px 0 0;
 		background: none;
+		box-shadow: none;
 	}
 
 	.start {
 		position: absolute;
 		left: 50%;
-		top: 26%;
+		top: 30%;
 		translate: -50%;
-		width: min(70%, 560px);
+		width: 62%;
 		display: flex;
 		align-items: center;
 		gap: 12px;
 		height: 50px;
 		padding: 0 16px;
 		border-radius: 14px;
-		background: rgb(255 255 255 / 0.94);
+		background: rgb(252 251 255 / 0.96);
 		box-shadow: 0 16px 48px rgb(20 10 40 / 0.3);
 		color: rgb(29 27 34 / 0.55);
 		font-size: 16px;
@@ -2283,7 +2302,7 @@
 			left: 2%;
 			right: 2%;
 			top: 26%;
-			grid-template-columns: 112px 1fr;
+			--columns: 112px 1fr;
 			font-size: 12px;
 		}
 
