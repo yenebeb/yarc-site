@@ -339,6 +339,13 @@
 		</div>
 	</section>
 
+	<section class="band">
+		<figure class="wrap big-shot">
+			<img src="/media/harbour-voyage-return.webp" alt="YARC's start page on the Harbour background: Captain sailing home at sunset" width="1586" height="992" loading="lazy" decoding="async" />
+			<figcaption>The Harbour at sunset, with Captain sailing home.</figcaption>
+		</figure>
+	</section>
+
 	<section class="band" id="features">
 		<div class="wrap">
 			<h2>Just a browser. Plus the good parts.</h2>
@@ -1125,6 +1132,20 @@
 
 	footer .row {
 		justify-content: space-between;
+	}
+
+	.big-shot img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 12px;
+		border: 1px solid var(--line);
+	}
+
+	.big-shot figcaption {
+		margin-top: 10px;
+		font-size: 14px;
+		color: var(--muted);
 	}
 
 	footer .links {
