@@ -8,8 +8,8 @@
 		['macOS 13+, Intel', '-x64.dmg', ''],
 		['Windows 10 and 11', '-x64.exe', ''],
 		['Windows on Arm', '-arm64.exe', ''],
-		['Linux, AppImage', '-x86_64.AppImage', 'Experimental'],
-		['Debian and Ubuntu', '-amd64.deb', 'Experimental']
+		['Linux, AppImage', '-x86_64.AppImage', ''],
+		['Debian and Ubuntu', '-amd64.deb', '']
 	];
 	let version = $state('');
 	let links = $state({});

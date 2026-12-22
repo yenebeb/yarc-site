@@ -14,7 +14,7 @@
 		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
 		name: 'YARC',
-		alternateName: ['YARC Browser', 'Arc Shell'],
+		alternateName: 'YARC Browser',
 		description,
 		url: site,
 		downloadUrl: latest,
@@ -133,7 +133,7 @@
 		{ q: 'Why Electron?', a: "It's real Chromium, so sites and Chrome extensions work as in Chrome, without a one-person project maintaining a fork. Memory use is about the same as Chrome's." },
 		{ q: 'Do I need an ad-blocker extension?', a: "No, blocking is built in. If you'd rather use your own, Manifest V3 blockers like uBlock Origin Lite block too." },
 		{ q: 'Will it keep working after Arc shuts down?', a: "Yes. YARC doesn't need Arc, an Arc account or any Browser Company servers." },
-		{ q: 'Which systems does it run on?', a: 'macOS 13 or newer (Apple Silicon and Intel), Windows 10 and 11 (x64 and ARM), and Linux (experimental) as an AppImage or a .deb.' },
+		{ q: 'Which systems does it run on?', a: 'macOS 13 or newer (Apple Silicon and Intel), Windows 10 and 11 (x64 and ARM), and Linux as an AppImage or a .deb.' },
 		{ q: 'Who makes YARC?', a: 'One person, in their spare time. YARC is free, open source under GPL-3.0-or-later, and not affiliated with The Browser Company.' }
 	];
 	const faqLd = {
