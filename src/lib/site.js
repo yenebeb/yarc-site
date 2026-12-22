@@ -18,6 +18,7 @@ export const more = [
 	['/arc-for-linux', 'Arc for Linux'],
 	['/arc-boosts-alternative', 'Boosts alternative'],
 	['/open-source-chromium-arc', 'Open-source Chromium'],
+	['/vs', 'Compare browsers'],
 	['/vs/zen', 'YARC vs Zen'],
 	['/vs/dia', 'YARC vs Dia'],
 	['/vs/ardia', 'YARC vs Ardia'],
@@ -33,6 +34,7 @@ const blurbs = {
 	'/arc-for-linux': 'AppImage, .deb with an apt repository, and an Arch package.',
 	'/arc-boosts-alternative': "Bends: zap, restyle and script a site. Arc's Boosts import.",
 	'/open-source-chromium-arc': 'GPL-3.0, Chromium, Spaces and a command bar.',
+	'/vs': 'YARC next to Zen, Dia, Ardia and Cra.',
 	'/vs/zen': 'Chromium or Firefox underneath.',
 	'/vs/dia': "The Browser Company's own successor to Arc.",
 	'/vs/ardia': 'Another Arc replacement, compared.',
@@ -48,13 +50,16 @@ export const related = (paths) =>
 export const ldTag = (data) =>
 	'<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '<' + '/script>';
 
-export const breadcrumbs = (name, path) => ({
+// `parent` is an optional [name, path] between the home page and this one.
+export const breadcrumbs = (name, path, parent) => ({
 	'@context': 'https://schema.org',
 	'@type': 'BreadcrumbList',
-	itemListElement: [
-		{ '@type': 'ListItem', position: 1, name: 'YARC Browser', item: `${site}/` },
-		{ '@type': 'ListItem', position: 2, name, item: site + path }
-	]
+	itemListElement: [['YARC Browser', '/'], ...(parent ? [parent] : []), [name, path]].map(([label, href], index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: label,
+		item: site + href
+	}))
 });
 
 export const faqLd = (questions) => ({

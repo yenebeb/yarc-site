@@ -2,10 +2,10 @@
 	import Head from '$lib/Head.svelte';
 	import { repo, pages, more, related as relatedPages, breadcrumbs } from '$lib/site.js';
 
-	let { title, description, path, name, chip, heading, lede, ld = [], related = [], children } = $props();
+	let { title, description, path, name, chip, heading, lede, ld = [], related = [], parent, children } = $props();
 </script>
 
-<Head {title} {description} {path} ld={[breadcrumbs(name, path), ...ld]} />
+<Head {title} {description} {path} ld={[breadcrumbs(name, path, parent), ...ld]} />
 
 <div class="doc">
 	<nav class="band">

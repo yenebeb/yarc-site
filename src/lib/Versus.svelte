@@ -5,7 +5,7 @@
 	let { other, path, title, description, lede, summary, rows, pickOther, pickYarc, sources, questions, related } = $props();
 </script>
 
-<Page {title} {description} {path} name="YARC vs {other}" chip="As of December 2026" heading="YARC vs {other}." {lede} ld={[faqLd(questions)]} {related}>
+<Page {title} {description} {path} name="YARC vs {other}" chip="As of December 2026" parent={['Compare browsers', '/vs']} heading="YARC vs {other}." {lede} ld={[faqLd(questions)]} {related}>
 	<section class="band">
 		<div class="wrap">
 			<h2>In short</h2>
@@ -23,7 +23,7 @@
 			<p class="note">
 				Checked on 22 December 2026. What this page says about {other} comes from its own website and repository, listed
 				under Sources; anything we could not confirm there is left out. Browsers change quickly, so check {other}'s
-				site for today's state. Found a mistake? <a href="https://github.com/yenebeb/yarc/issues">Tell us</a>.
+				site for today's state. <a href="/vs">All comparisons</a>. Found a mistake? <a href="https://github.com/yenebeb/yarc/issues">Tell us</a>.
 			</p>
 		</div>
 	</section>

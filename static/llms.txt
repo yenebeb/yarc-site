@@ -15,6 +15,7 @@ YARC is an independent project, not affiliated with The Browser Company. It is n
 - [Arc for Linux](https://yarc.app/arc-for-linux): AppImage, .deb with an apt repository, Arch package, with the install commands
 - [Open-source Chromium with Spaces](https://yarc.app/open-source-chromium-arc): licence, engine, extensions, no telemetry, how sync works without a YARC server
 - [Arc Boosts alternative](https://yarc.app/arc-boosts-alternative): Bends, and how Arc's Boosts import as Bends
+- [Compare browsers](https://yarc.app/vs): YARC next to Zen, Dia, Ardia and Cra at a glance, with links to each comparison
 - [YARC vs Zen](https://yarc.app/vs/zen): comparison table with sources, as of December 2026
 - [YARC vs Dia](https://yarc.app/vs/dia): comparison table with sources, as of December 2026
 - [YARC vs Ardia](https://yarc.app/vs/ardia): comparison table with sources, as of December 2026

@@ -86,7 +86,7 @@
 				feature, YARC included.
 			</p>
 			<p>
-				Head to head, with sources: <a href="/vs/zen">YARC vs Zen</a> · <a href="/vs/dia">YARC vs Dia</a> ·
+				<a href="/vs">Head to head</a>, with sources: <a href="/vs/zen">YARC vs Zen</a> · <a href="/vs/dia">YARC vs Dia</a> ·
 				<a href="/vs/ardia">YARC vs Ardia</a> · <a href="/vs/cra">YARC vs Cra</a>. By system:
 				<a href="/arc-for-windows">Arc for Windows</a> · <a href="/arc-for-linux">Arc for Linux</a>.
 			</p>
