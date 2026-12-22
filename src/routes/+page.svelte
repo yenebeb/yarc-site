@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fly, scale } from 'svelte/transition';
 	import { pages } from '$lib/site.js';
+	import Harbour from '$lib/Harbour.svelte';
 
 	const repo = 'https://github.com/yenebeb/yarc';
 	const latest = `${repo}/releases/latest`;
@@ -125,7 +126,7 @@
 	const syncPlaces = ['Google Drive', 'OneDrive', 'Dropbox', 'iCloud Drive', 'Your own server', 'Same network, no cloud'];
 	let syncPlace = 0;
 	let run = 0;
-	let stage = 'page';
+	let stage = 'home';
 	let shownSpaces = spaces.length;
 	let typed = '';
 	let demoToken = 0;
@@ -159,12 +160,14 @@
 			}
 			await step(1400);
 			stage = 'page';
+			await step(3200);
+			stage = 'home';
 		} catch {}
 	}
 
 	function takeOver() {
 		demoToken++;
-		stage = 'page';
+		stage = 'home';
 		shownSpaces = spaces.length;
 	}
 
@@ -173,10 +176,11 @@
 		demo();
 	}
 
-	$: welcomeStage = active === 0 && stage !== 'page';
+	$: welcomeStage = active === 0 && !['page', 'home'].includes(stage);
 	$: setUp = active !== 0 || !['import', 'importing'].includes(stage);
-	$: url = active === 0 ? (stage === 'page' ? 'en.wikipedia.org' : 'Welcome to YARC') : space.domain;
-	$: currentTab = active === 0 ? (stage === 'page' ? ['W', 'Treasure Island - Wikipedia'] : ['🏴‍☠️', 'Welcome to YARC']) : [space.favicon, space.tab];
+	$: atHome = active === 0 && stage === 'home';
+	$: url = active === 0 ? (atHome ? 'Search or Enter URL…' : stage === 'page' ? 'en.wikipedia.org' : 'Welcome to YARC') : space.domain;
+	$: currentTab = active === 0 ? (['page', 'home'].includes(stage) ? ['W', 'Treasure Island - Wikipedia'] : ['🏴‍☠️', 'Welcome to YARC']) : [space.favicon, space.tab];
 	let active = 0;
 	$: space = spaces[active];
 
@@ -381,7 +385,10 @@
 						</g>
 					</g>
 				</svg>
-			<div class="browser">
+			<div class="browser" class:harboured={active === 0}>
+				{#if active === 0}
+					<div class="backdrop" aria-hidden="true"><img alt="" src="/harbour/sky-sunset.svg" /><img alt="" src="/harbour/bay-sunset.svg" /></div>
+				{/if}
 				<div class="side">
 					<div class="topbar"><span class="lights"><i></i><i></i><i></i></span><span class="nav">◫</span><span class="nav push">←&nbsp;&nbsp;→&nbsp;&nbsp;↻</span></div>
 					<div class="url"><span>🔒</span>{url}</div>
@@ -393,8 +400,8 @@
 						{#each space.pinned as [ico, name], i}<div class="tab" in:fly={{ y: 6, duration: 300, delay: 150 + i * 80 }}><span>{ico}</span>{name}</div>{/each}
 						<div class="sep"></div>
 					{/if}
-					<div class="tab new"><span>+</span>New Tab</div>
-					<div class="tab on"><span>{currentTab[0]}</span>{currentTab[1]}<em>×</em></div>
+					<div class="tab new" class:on={atHome}><span>+</span>New Tab</div>
+					<div class="tab" class:on={!atHome}><span>{currentTab[0]}</span>{currentTab[1]}<em>×</em></div>
 					{#if setUp}
 						{#each space.today as [ico, name], i}<div class="tab" in:fly={{ y: 6, duration: 300, delay: 300 + i * 80 }}><span>{ico}</span>{name}</div>{/each}
 					{/if}
@@ -416,7 +423,7 @@
 						<span>+</span>
 					</div>
 				</div>
-				<div class="view" class:welcome={welcomeStage}>
+				<div class="view" class:welcome={welcomeStage} class:home={atHome}>
 					{#if active === 0 && stage === 'cmd'}
 						<div class="scrim" transition:fly={{ y: 0, duration: 150 }}>
 							<div class="cmdbar" in:scale={{ duration: 160, start: 0.97 }}>
@@ -452,6 +459,12 @@
 								<div class="choice" class:ticked><span class="cbox">{ticked ? '✓' : ''}</span><span class="badge">{badge}</span><span>{name}<small>{detail}</small></span></div>
 							{/each}
 							<div class="import-btn" class:busy={stage === 'importing'}>{stage === 'importing' ? 'Importing…' : 'Import 1'}</div>
+						</div>
+					{:else if atHome}
+						<Harbour />
+						<div class="start" in:fly={{ y: 8, duration: 400 }}>
+							<svg class="glass" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="M13 13l5 5" /></svg>
+							<span>Search or Enter URL…</span><kbd class="key">⌘T</kbd>
 						</div>
 					{:else if active === 0}
 						<div class="wtitle">Treasure Island</div>
@@ -510,7 +523,7 @@
 			{/key}
 			{@render sea()}
 			<p class="hint">
-				Click the icons at the bottom of the sidebar to switch spaces. Each space has its own colour and its own profile.
+				This space has the Harbour as its background. Click the icons at the bottom of the sidebar to switch spaces: each has its own colour and its own profile.
 				<button class="again" on:click={sailAgain}>Sail in again</button>
 			</p>
 		</div>
@@ -2136,6 +2149,60 @@
 
 	footer .row {
 		justify-content: space-between;
+	}
+
+	.backdrop,
+	.backdrop img,
+	.backdrop::after {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.backdrop {
+		border-radius: inherit;
+		overflow: hidden;
+	}
+
+	.backdrop::after {
+		content: '';
+		background: rgb(240 237 252 / 0.42);
+	}
+
+	.harboured > :not(.backdrop) {
+		position: relative;
+	}
+
+	.view.home {
+		padding: 0;
+		background: none;
+	}
+
+	.start {
+		position: absolute;
+		left: 50%;
+		top: 26%;
+		translate: -50%;
+		width: min(70%, 560px);
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		height: 50px;
+		padding: 0 16px;
+		border-radius: 14px;
+		background: rgb(255 255 255 / 0.94);
+		box-shadow: 0 16px 48px rgb(20 10 40 / 0.3);
+		color: rgb(29 27 34 / 0.55);
+		font-size: 16px;
+	}
+
+	.start .key {
+		margin-left: auto;
+		align-self: center;
+		background: #fff;
+		border-color: rgb(0 0 0 / 0.12);
+		color: rgb(29 27 34 / 0.6);
 	}
 
 	.days {
