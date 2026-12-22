@@ -8,8 +8,8 @@
 		['macOS 13+, Intel', '-x64.dmg', ''],
 		['Windows 10 and 11', '-x64.exe', ''],
 		['Windows on Arm', '-arm64.exe', ''],
-		['Linux, AppImage', '-x86_64.AppImage', 'Experimental'],
-		['Debian and Ubuntu', '-amd64.deb', 'Experimental']
+		['Linux, AppImage', '-x86_64.AppImage', ''],
+		['Debian and Ubuntu', '-amd64.deb', '']
 	];
 	let version = $state('');
 	let links = $state({});
@@ -26,7 +26,7 @@
 
 <Page
 	title="Download YARC Browser for macOS, Windows and Linux"
-	description="Download the newest YARC, the free and open-source Arc alternative: macOS (Apple silicon and Intel), Windows 10 and 11, Linux AppImage and .deb. How to install and update."
+	description="Download YARC, the free and open-source Arc alternative, for macOS, Windows 10 and 11, and Linux (AppImage and .deb). How to install and update."
 	path="/download"
 	name="Download"
 	chip="Free · GPL-3.0"
@@ -88,7 +88,11 @@
 				Windows an update downloads in the background and installs when you quit. Updates are signed and checked
 				before they install. On Linux a pill in the sidebar tells you a new version is out.
 			</p>
-			<p>Coming from Arc? <a href="/import-from-arc">Bring your sidebar along</a>.</p>
+			<p>
+				Coming from Arc? <a href="/import-from-arc">Bring your sidebar along</a>. More on
+				<a href="/arc-for-windows">Windows</a> and <a href="/arc-for-linux">Linux</a>, and
+				<a href="/whats-new">what's new in each version</a>.
+			</p>
 		</div>
 	</section>
 </Page>

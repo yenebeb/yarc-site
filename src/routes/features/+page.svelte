@@ -36,13 +36,14 @@
 </script>
 
 <Page
-	title="YARC Browser features: sidebar, Spaces, split view, Peek, Canvases and Bends"
-	description="Everything in YARC, the open-source Arc alternative: vertical tabs, Spaces with their own profiles, command bar, split view, Peek, Canvases, Bends, Little Window, sync and the Harbour background."
+	title="YARC Browser features: sidebar, Spaces, split view, Peek"
+	description="Everything in YARC, the open-source Arc alternative: vertical tabs, Spaces, command bar, split view, Peek, Canvases, Bends, Little Window and sync."
 	path="/features"
 	name="Features"
 	chip="Features"
 	heading="Just a browser. Plus the good parts."
 	lede="Real Chromium underneath, so sites and Chrome extensions work as in Chrome. On top: the sidebar, Spaces and command bar you know from Arc, and a few things of YARC's own."
+	related={['/arc-boosts-alternative', '/open-source-chromium-arc', '/arc-for-windows', '/arc-for-linux', '/whats-new']}
 >
 	{#each shown as [name, text, file, width, height, alt], index}
 		<section class="band">

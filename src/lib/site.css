@@ -345,7 +345,52 @@ body {
 	gap: 8px 16px;
 }
 
+.doc main ul:not(.grid),
+.doc main ol:not(.steps) {
+	color: var(--muted);
+	padding-left: 1.2em;
+}
+
+.doc main ul:not(.grid) li,
+.doc main ol:not(.steps) li {
+	margin-bottom: 8px;
+}
+
+.doc main li strong {
+	color: var(--ink);
+}
+
+.doc .steps.long {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 75ch;
+}
+
+.doc .steps.long li {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr);
+	column-gap: 16px;
+}
+
+.doc .steps.long li::before {
+	grid-row: span 3;
+	margin: 0;
+}
+
+.doc .steps.long li > * {
+	grid-column: 2;
+}
+
+.doc .note {
+	font-size: 14px;
+}
+
 @media (max-width: 760px) {
+	.doc td[data-label]::before {
+		content: attr(data-label) ': ';
+		color: var(--ink);
+		font-weight: 600;
+	}
+
 	.doc .split,
 	.doc .steps {
 		grid-template-columns: minmax(0, 1fr);

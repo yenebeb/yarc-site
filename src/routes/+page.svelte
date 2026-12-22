@@ -1,20 +1,20 @@
 <script>
 	import { onMount } from 'svelte';
-	import { pages } from '$lib/site.js';
+	import { pages, more } from '$lib/site.js';
 
 	const repo = 'https://github.com/yenebeb/yarc';
 	const latest = `${repo}/releases/latest`;
 	const site = 'https://yarc.app/';
 	const ogImage = 'https://yarc.app/og.png';
-	const title = 'YARC Browser: the free, open-source Arc alternative for Mac, Windows and Linux';
+	const title = 'YARC Browser: the free, open-source Arc alternative';
 	const description =
-		"Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative with the sidebar, spaces and command bar you know. Import your Arc spaces in one step, and export everything if you ever leave.";
+		"Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative for Mac, Windows and Linux. Import your Arc spaces, tabs and history in one step.";
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
 		name: 'YARC',
-		alternateName: ['YARC Browser', 'Arc Shell'],
+		alternateName: ['YARC Browser'],
 		description,
 		url: site,
 		downloadUrl: latest,
@@ -133,7 +133,7 @@
 		{ q: 'Why Electron?', a: "It's real Chromium, so sites and Chrome extensions work as in Chrome, without a one-person project maintaining a fork. Memory use is about the same as Chrome's." },
 		{ q: 'Do I need an ad-blocker extension?', a: "No, blocking is built in. If you'd rather use your own, Manifest V3 blockers like uBlock Origin Lite block too." },
 		{ q: 'Will it keep working after Arc shuts down?', a: "Yes. YARC doesn't need Arc, an Arc account or any Browser Company servers." },
-		{ q: 'Which systems does it run on?', a: 'macOS 13 or newer (Apple Silicon and Intel), Windows 10 and 11 (x64 and ARM), and Linux (experimental) as an AppImage or a .deb.' },
+		{ q: 'Which systems does it run on?', a: 'macOS 13 or newer (Apple Silicon and Intel), Windows 10 and 11 (x64 and ARM), and Linux as an AppImage, a .deb or an Arch package.' },
 		{ q: 'Who makes YARC?', a: 'One person, in their spare time. YARC is free, open source under GPL-3.0-or-later, and not affiliated with The Browser Company.' }
 	];
 	const faqLd = {
@@ -152,9 +152,21 @@
 	let iconClicks = 0;
 	$: secret = iconClicks >= 5;
 
+	// The still paints first; the 2.5 MB animation is fetched once the page has loaded, and never with reduced motion.
+	let demo = '/media/site-demo-poster.webp';
+	function loadDemo() {
+		const animation = new Image();
+		animation.onload = () => (demo = animation.src);
+		animation.src = '/media/site-demo.webp';
+	}
+
 	onMount(() => {
 		loadRelease();
 		const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!calm) {
+			if (document.readyState === 'complete') loadDemo();
+			else addEventListener('load', loadDemo, { once: true });
+		}
 		const cycle = calm ? 0 : setInterval(() => (syncPlace = (syncPlace + 1) % syncPlaces.length), 2400);
 		return () => {
 			clearInterval(cycle);
@@ -293,8 +305,7 @@
 					</g>
 				</svg>
 			<picture>
-				<source media="(prefers-reduced-motion: reduce)" srcset="/media/site-demo-poster.webp" />
-				<img class="browser" src="/media/site-demo.webp" width="1280" height="809" decoding="async" alt="YARC on a Mac: the Harbour start page, the command bar finding a tab, a page, the Work space, and the boats coming home at sunset" />
+				<img class="browser" src={demo} width="1280" height="809" decoding="async" fetchpriority="high" alt="YARC on a Mac: the Harbour start page, the command bar finding a tab, a page, the Work space, and the boats coming home at sunset" />
 			</picture>
 			</div>
 			{/key}
@@ -398,7 +409,8 @@
 			</ol>
 			<p class="note">
 				Your Boosts come over as Bends. Not imported: passwords, Easels, Notes and extensions.
-				<a href="/import-from-arc">What moves over, and what doesn't</a>.
+				<a href="/import-from-arc">What moves over, and what doesn't</a> ·
+				<a href="/migrate-from-arc">The move, step by step</a>.
 			</p>
 		</div>
 	</section>
@@ -430,7 +442,7 @@
 	<footer class="band">
 		<div class="wrap row">
 			<span>YARC, say it like a pirate. Made by one person in their spare time. GPL-3.0-or-later. Not affiliated with The Browser Company; "Arc" is their trademark.</span>
-			<span class="links">{#each pages as [href, label]}<a {href}>{label}</a>{/each}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
+			<span class="links">{#each [...pages, ...more] as [href, label]}<a {href}>{label}</a>{/each}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
 		</div>
 	</footer>
 </div>

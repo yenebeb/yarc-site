@@ -2,7 +2,7 @@
 
 > YARC is a free, open-source (GPL-3.0), Chromium-based web browser for macOS, Windows and Linux, made for people who loved the Arc browser. Arc shut down on 22 December 2026. YARC has a vertical-tab sidebar, Spaces, a command bar, split view and Peek, runs Chrome extensions, blocks ads, and imports Arc's spaces, profiles, favorites, pinned tabs, folders, Today tabs, archive and history in one step. It collects nothing: no telemetry, no account, no servers.
 
-YARC is an independent project, not affiliated with The Browser Company. It was called Arc Shell until November 2026. It is not related to the YARC Launcher of the game YARG.
+YARC is an independent project, not affiliated with The Browser Company. It is not related to the YARC Launcher of the game YARG.
 
 ## Pages
 
@@ -10,6 +10,17 @@ YARC is an independent project, not affiliated with The Browser Company. It was 
 - [Features](https://yarc.app/features): every feature with a picture
 - [Import from Arc](https://yarc.app/import-from-arc): what moves from Arc to YARC and what doesn't
 - [Arc alternative](https://yarc.app/arc-alternative): Arc's features and their names in YARC, what YARC adds and lacks
+- [Migrate from Arc](https://yarc.app/migrate-from-arc): the move from Arc to YARC step by step, after the shutdown
+- [Arc for Windows](https://yarc.app/arc-for-windows): YARC on Windows 10 and 11 (x64 and Arm), install steps, winget, the Ctrl shortcuts
+- [Arc for Linux](https://yarc.app/arc-for-linux): AppImage, .deb with an apt repository, Arch package, with the install commands
+- [Open-source Chromium with Spaces](https://yarc.app/open-source-chromium-arc): licence, engine, extensions, no telemetry, how sync works without a YARC server
+- [Arc Boosts alternative](https://yarc.app/arc-boosts-alternative): Bends, and how Arc's Boosts import as Bends
+- [Compare browsers](https://yarc.app/vs): YARC next to Zen, Dia, Ardia and Cra at a glance, with links to each comparison
+- [YARC vs Zen](https://yarc.app/vs/zen): comparison table with sources, as of December 2026
+- [YARC vs Dia](https://yarc.app/vs/dia): comparison table with sources, as of December 2026
+- [YARC vs Ardia](https://yarc.app/vs/ardia): comparison table with sources, as of December 2026
+- [YARC vs Cra](https://yarc.app/vs/cra): comparison table with sources, as of December 2026
+- [What's new](https://yarc.app/whats-new): release notes of the latest versions, with dates
 - [Questions](https://yarc.app/faq)
 - [Download](https://yarc.app/download): installers for macOS, Windows and Linux, and how to install
 - [Privacy](https://yarc.app/privacy.html)

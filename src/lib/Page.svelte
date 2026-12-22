@@ -1,11 +1,11 @@
 <script>
 	import Head from '$lib/Head.svelte';
-	import { repo, pages, breadcrumbs } from '$lib/site.js';
+	import { repo, pages, more, related as relatedPages, breadcrumbs } from '$lib/site.js';
 
-	let { title, description, path, name, chip, heading, lede, ld = [], children } = $props();
+	let { title, description, path, name, chip, heading, lede, ld = [], related = [], parent, children } = $props();
 </script>
 
-<Head {title} {description} {path} ld={[breadcrumbs(name, path), ...ld]} />
+<Head {title} {description} {path} ld={[breadcrumbs(name, path, parent), ...ld]} />
 
 <div class="doc">
 	<nav class="band">
@@ -23,7 +23,19 @@
 		</div>
 	</header>
 
-	<main>{@render children()}</main>
+	<main>
+		{@render children()}
+		{#if related.length}
+			<section class="band">
+				<div class="wrap">
+					<h2>Related pages</h2>
+					<ul class="grid">
+						{#each relatedPages(related) as [href, label, blurb]}<li><h3><a {href}>{label}</a></h3><p>{blurb}</p></li>{/each}
+					</ul>
+				</div>
+			</section>
+		{/if}
+	</main>
 
 	<section class="band closing">
 		<div class="wrap">
@@ -39,7 +51,7 @@
 		<div class="wrap row">
 			<span>YARC, say it like a pirate. Made by one person in their spare time. GPL-3.0-or-later. Not affiliated with The Browser Company; "Arc" is their trademark.</span>
 			<span class="links">
-				{#each pages as [href, label]}<a {href}>{label}</a>{/each}
+				{#each [...pages, ...more] as [href, label]}<a {href}>{label}</a>{/each}
 				<a href="/privacy.html">Privacy</a>
 				<a href="/terms.html">Terms</a>
 			</span>
