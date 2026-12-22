@@ -19,7 +19,7 @@
 		['Collected', yarc.collected, 'Crash reports and usage counts are on by default after setup and can be turned off. A daily anonymous "opened today" count is always sent'],
 		['Netflix and other DRM video', yarc.drm, 'On the Mac, streaming sites play in WebKit. On Linux, Widevine works'],
 		['Signed', yarc.signed, 'Signed and notarized by Apple on the Mac. The Windows installer is not signed yet'],
-		['Phone app', yarc.phone, 'iPhone and Android apps are on its download page'],
+		['Phone app', yarc.phone, 'Not in the app stores. The iPhone and iPad app is a TestFlight beta, and the Android app is a signed APK downloaded from GitHub'],
 		['Price', yarc.price, 'Free, with donations']
 	];
 	const questions = [
@@ -37,7 +37,7 @@
 	description="YARC and Ardia are open-source Chromium browsers for Arc users. Ardia is strongest on the Mac; its Windows and Linux builds are nightlies. With sources."
 	lede="Two open-source, Chromium-based browsers made for people leaving Arc. Neither needs an account, and both sync without a server of their own. They differ in where they are finished and in what they send home."
 	summary={[
-		'Ardia is the better pick on a Mac if you want a signed and notarized app, streaming sites that play, your Arc passwords imported, or a phone app.',
+		'Ardia is the better pick on a Mac if you want a signed and notarized app, streaming sites that play, your Arc passwords imported, or a phone app you can try as a beta.',
 		'YARC is the better pick on Windows and Linux today, and if you want a browser that sends nothing at all, or want your Arc history and Boosts to come along.'
 	]}
 	{rows}
@@ -45,7 +45,8 @@
 		'You are on a Mac and want Netflix, Disney+ or Spotify to play in your browser.',
 		"You want an app signed and notarized by Apple, with no first-launch warning.",
 		'You want your Arc passwords and cookies brought over on the Mac.',
-		'You want a phone app, or a Flatpak, rpm or NixOS package on Linux.',
+		'You want a phone app and are fine with a TestFlight beta on iPhone or an APK on Android.',
+		'You want a Flatpak, rpm or NixOS package on Linux.',
 		'You want uBlock Origin itself built in.'
 	]}
 	pickYarc={[

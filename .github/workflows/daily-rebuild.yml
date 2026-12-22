@@ -1,0 +1,39 @@
+# /whats-new reads YARC's releases when the site is built, and the site is only built on a push.
+# YARC releases daily (cut at 04:17 UTC), so this asks Vercel for a fresh production build once a day.
+#
+# Needs a repository secret VERCEL_DEPLOY_HOOK holding a Vercel deploy hook URL for the main branch
+# (Vercel project > Settings > Git > Deploy Hooks). Without the secret the run ends with a notice.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Vercel to rebuild production
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK is not set, so no rebuild was requested."
+            exit 0
+          fi
+          # The URL is the credential: no --verbose, no response body, and curl's own errors are silenced.
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 60 --retry 3 --request POST "$VERCEL_DEPLOY_HOOK") || status=000
+          if [ "$status" -ge 200 ] && [ "$status" -lt 300 ]; then
+            echo "Vercel accepted the rebuild (HTTP $status)."
+          else
+            echo "::error::Vercel did not accept the rebuild (HTTP $status)."
+            exit 1
+          fi
