@@ -24,6 +24,7 @@ const { name, legend, frames } = Astro.props;
 							src={`/linux/${file}.webp`}
 							width="1440"
 							height="900"
+							loading="lazy"
 							fetchpriority="low"
 							alt={description}
 						/>

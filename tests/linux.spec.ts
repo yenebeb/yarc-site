@@ -4,8 +4,33 @@ import { pathToFileURL } from 'node:url';
 test.describe('Linux field guide without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 
+	test('compare five browsers and jump straight to each short review', async ({ page }) => {
+		await page.goto('/vs/linux');
+		const table = page.getByRole('table', { name: 'Five Arc alternatives for Linux' });
+		await expect(table.getByRole('row')).toHaveCount(6);
+		await expect(page.locator('article details[open]')).toHaveCount(0);
+		for (const name of ['YARC', 'Stedding', 'Ardia', 'Magnetite', 'Zen']) {
+			const row = table.getByRole('row', { name: new RegExp(name) });
+			await expect(row.getByRole('cell').last()).toHaveText(name === 'Zen' ? 'Firefox' : 'Chrome');
+			await row.getByRole('link', { name }).click();
+			const review = page.locator('section[data-browser="' + name + '"]');
+			await expect(review.getByRole('heading', { name })).toBeInViewport();
+			await expect(review.locator('p')).toHaveCount(1);
+		}
+		await expect(page.locator('article details[open]')).toHaveCount(0);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+	});
+
+	test('open the relevant notes from Linux guide links', async ({ page }) => {
+		for (const id of ['support', 'arm', 'ardia-windows']) {
+			await page.goto('/vs/linux#' + id);
+			await expect(page.locator('#' + id)).toBeInViewport();
+		}
+	});
+
 	test('change screenshots with the keyboard and keep the examples independent', async ({ page }) => {
 		await page.goto('/vs/linux');
+		await page.getByText('How we tested the five picks', { exact: true }).click();
 		const example = page.getByRole('group', { name: /fourth tab/ });
 		const ardia = page.getByRole('group', { name: /Ardia 0/ });
 		const peek = page.getByRole('group', { name: /Where did Geology open/ });

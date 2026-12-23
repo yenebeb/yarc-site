@@ -39,3 +39,5 @@ Vercel runs `verify` and publishes `dist/`. Check the preview before merging. Ch
 ## Credits
 
 GPL-3.0-or-later, like YARC. The Harbour layers, icons and browser captures are from YARC. The tour uses the [46f08d2 build](https://github.com/yenebeb/yarc/commit/46f08d2) and fictional travel pages. DM Sans and Instrument Serif are served locally with their licenses in `static/fonts/`.
+
+The Linux comparison uses the original app icons from [Stedding](https://github.com/ysalitrynskyi/stedding-browser/blob/v0.7.11/branding/public/svg/icon-tile-slate.svg), [Ardia](https://github.com/ardia-browser/ardia/blob/v0.2.52/apps/site/src/assets/app-icon.png), [Magnetite](https://github.com/magnetite-browser/magnetite/blob/v0.0.34/packaging/icons/magnetite.svg) and [Zen](https://github.com/zen-browser/desktop/blob/1.27.1b/docs/assets/zen-dark.svg) to identify each browser.

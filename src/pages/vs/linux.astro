@@ -1,21 +1,76 @@
 ---
 import Page from '@/components/Page.astro';
-import LinuxCaptures from '@/components/LinuxCaptures.astro';
-import { fieldNotes } from '@/data/linux-browsers.ts';
-import lesson from '@/data/lesson.html?raw';
-import { repo, site } from '@/lib/site.ts';
+import LinuxTestNotes from '@/components/LinuxTestNotes.astro';
+import { site } from '@/lib/site.ts';
 
 const path = '/vs/linux';
 const headline = 'Which Linux browser feels closest to Arc?';
 const description =
-	'Compare Arc alternatives for Linux. See how YARC, Stedding, Ardia and Magnetite handle pinned tabs, Peek and a hidden sidebar. We tried 21 browsers.';
+	'Five Arc alternatives for Linux, compared at a glance. See why we picked YARC, Stedding, Ardia, Magnetite and Zen, and which ones take Chrome extensions.';
+const picks = [
+	{
+		name: 'YARC',
+		icon: '/icon.svg',
+		reason: 'Moving from Arc',
+		extensions: 'Chrome',
+		review:
+			'When you teach, your students can see just the lesson. Bring the sidebar back and your fourth tab is still fourth. YARC imports your Arc Spaces and pins directly on Linux, with updates alongside macOS and Windows.',
+		link: '/arc-for-linux#install',
+		action: 'Install YARC on Linux',
+		shot: 'sidebar'
+	},
+	{
+		name: 'Stedding',
+		icon: '/linux/stedding.svg',
+		reason: 'Switching tabs by icon',
+		extensions: 'Chrome',
+		review:
+			'Stedding folds the sidebar down to a strip of icons. You get more room to read on a small screen and can still switch sites in one click. Anyone watching can see the icons too.',
+		link: 'https://www.stedding.dev/linux/',
+		action: 'Get Stedding',
+		shot: 'stedding'
+	},
+	{
+		name: 'Ardia',
+		icon: '/linux/ardia.png',
+		reason: 'Built-in ad blocking',
+		extensions: 'Chrome',
+		review:
+			'Ardia blocks ads with uBlock Origin and lets you hide all the controls while you read. In one of our Linux tests, maximizing the window cut off the edge of the page.',
+		link: 'https://ardia.dev/downloads/',
+		action: 'Get Ardia',
+		shot: 'ardia-biology'
+	},
+	{
+		name: 'Magnetite',
+		icon: '/linux/magnetite.svg',
+		reason: 'Previewing links',
+		extensions: 'Chrome',
+		review:
+			'You can check a footnote without losing your place. Magnetite opened the link over the page, and closing the preview took us right back. The top bar stayed visible when we hid the tabs.',
+		link: 'https://magnetitebrowser.org/',
+		action: 'Visit Magnetite',
+		shot: 'magnetite-peek'
+	},
+	{
+		name: 'Zen',
+		icon: '/linux/zen.svg',
+		reason: 'Customizing your layout',
+		extensions: 'Firefox',
+		review:
+			'Zen lets you choose which toolbars disappear in Compact Mode. It’s our pick if you already use Firefox add-ons. If you’re coming from Arc, check whether your favorite extensions have Firefox versions.',
+		link: 'https://zen-browser.app/download/',
+		action: 'Get Zen',
+		shot: 'zen-setting'
+	}
+];
 const article = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
 	headline,
 	description,
 	mainEntityOfPage: site + path,
-	image: [site + '/tour/doble.webp', site + '/linux/sidebar.webp', site + '/linux/lesson.webp'],
+	image: [site + '/linux/sidebar.webp', site + '/linux/lesson.webp'],
 	author: { '@type': 'Organization', name: 'YARC Browser', url: site + '/' },
 	dateModified: '2026-12-23',
 	inLanguage: 'en'
@@ -23,544 +78,143 @@ const article = {
 ---
 
 <Page
-	title="Arc alternatives for Linux | Which feels closest to Arc?"
+	title="5 Arc alternatives for Linux | Which feels closest to Arc?"
 	{description}
 	{path}
 	name="Arc alternatives for Linux"
-	chip="Linux field guide · 23 December 2026"
+	chip="23 December 2026"
 	parent={['Compare browsers', '/vs']}
 	heading="Which Linux browser"
-	lede="If you still have your Arc folder, we’d start with YARC. It brings your Spaces and pins to Linux, runs Chrome extensions and lets you hide everything but the page when you teach."
+	lede="We tried 21 browsers on Linux. These five stood out for the things we miss about Arc, from tabs that stay put to a sidebar that disappears."
 	ld={[article]}
-	related={['/arc-for-linux', '/migrate-from-arc', '/vs/zen', '/vs/ardia']}
 >
 	<em slot="accent"> feels closest to Arc?</em>
-	<div class="cta" slot="actions">
-		<a href="#browsers" class="btn">Compare the browsers</a>
-		<a href="#arm">Using Linux on ARM?</a>
-	</div>
-	<figure slot="illustration">
-		<img
-			class="shot"
-			src="/tour/doble.webp"
-			width="1120"
-			height="700"
-			alt="A trail guide and the weather forecast in split view with the YARC sidebar on Linux"
-		/>
-		<figcaption>Two pages, one sidebar. Split view in YARC on Linux.</figcaption>
-	</figure>
+	<table slot="illustration" id="browsers" aria-label="Five Arc alternatives for Linux">
+		<thead>
+			<tr><th scope="col">Browser</th><th scope="col">Why try it?</th><th scope="col">Extensions</th></tr>
+		</thead>
+		<tbody>
+			{
+				picks.map(({ name, reason, extensions }) => (
+					<tr>
+						<th scope="row">
+							<a href={'#' + name.toLowerCase()}>{name}</a>
+						</th>
+						<td>{reason}</td>
+						<td>{extensions}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+
 	<article class="band">
-		<div class="wrap reading">
-			<aside>
-				<h2>In this guide</h2>
-				<ul>
-					<li><a href="#browsers">Pins and Peek</a></li>
-					<li><a href="#screen">The view in class</a></li>
-					<li><a href="#yarc">YARC</a></li>
-					<li><a href="#stedding">Stedding</a></li>
-					<li><a href="#ardia">Ardia</a></li>
-					<li><a href="#magnetite">Magnetite</a></li>
-					<li><a href="#zen">Zen on Firefox</a></li>
-					<li><a href="#support">Linux updates</a></li>
-					<li><a href="#more">16 more we tried</a></li>
-					<li><a href="#other">Five we couldn’t verify</a></li>
-					<li><a href="#arm">Linux on ARM</a></li>
-					<li><a href="#method">Repeat the test</a></li>
-				</ul>
-			</aside>
-			<div class="story">
-				<p class="opening">
-					You know where the fourth tab is without reading its title. Your students don’t need to read the
-					other three.
-				</p>
-				<p>
-					One of us used Arc to teach technology. He could hide his tabs, extensions and even the title of the
-					page he was showing. When a student asked a question, he knew just where to find the next tab.
-				</p>
-				<p>
-					Try setting up a Space for a course. Pin the syllabus, then open a dozen links while you teach.
-					Vertical tabs give you room to read their titles. What we miss about Arc is knowing exactly where
-					the syllabus will be next week.
-				</p>
-				<p class="note">
-					We make YARC. One of us has also submitted fixes to Ardia. We reviewed 26 browsers, tried 21 on
-					Linux and took a closer look at four that use Chromium and support Chrome extensions. You can <a
-						href="#method">repeat the exercise</a
-					> with our sample page.
-				</p>
-
-				<h2 id="browsers">What happens when you close a pin?</h2>
-				<p>
-					In <a href={repo + '/blob/v0.4.26/docs/arc-reference.md#4-pinned-tab-semantics'}>Arc</a>, a pinned
-					tab remembered where you started. We pinned Biology, followed a link to Geology in the same tab and
-					pressed <kbd>Ctrl+W</kbd>. The pin stayed put in YARC, Stedding, Ardia and Magnetite. Clicking it
-					took us back to Biology in all four.
-				</p>
-				<p>
-					Did the title change back, too? In <a href="/linux/stedding-pin.webp">Stedding</a> and{' '}
-					<a href="/linux/ardia-pin.webp">Ardia</a>, the pin already said Biology. In{' '}
-					<a href="/linux/yarc-pin.webp">YARC</a> and <a href="/linux/magnetite-pin.webp">Magnetite</a>, it
-					still said Geology. This is where knowing the position by heart helps.
-				</p>
-				<p>
-					Now imagine a student asks about a rock in the river. You want a minute with the Geology notes
-					without losing your place in Biology. That’s what Arc’s Peek was for. We held <kbd>Shift</kbd>{' '}
-					and clicked the same link.
-				</p>
-				<LinuxCaptures
-					name="peek"
-					legend="Where did Geology open?"
-					frames={[
-						['YARC', 'yarc-peek', 'YARC opened Geology over Biology. Esc put us back in the lesson.'],
-						['Stedding', 'stedding-peek', 'Stedding opened a preview with its own toolbar. Esc closed it.'],
-						[
-							'Ardia',
-							'ardia-link',
-							'Ardia gave Geology a separate tab below the pin. Esc left us on Geology.'
-						],
-						[
-							'Magnetite',
-							'magnetite-peek',
-							'Magnetite opened Geology over the page. Esc returned us to Biology.'
-						]
-					]}
-				/>
-				<p>
-					<a href="https://ardia.dev/arc/">Ardia describes Peek</a> for this shortcut too. We got a new tab with
-					this same-site link on both X11 and Wayland in 0.2.52.
-				</p>
-
-				<h2 id="screen">What can the class see?</h2>
-				<p>
-					Look at the top edge of the page. We moved the address into the sidebar in both YARC and Ardia. With
-					the sidebar open, YARC shows the name of the Space above Biology. Ardia puts the window controls in
-					a row of their own. Hide the sidebar and both leave just the page and a thin frame.
-				</p>
-				<LinuxCaptures
-					name="layout"
-					legend="The same lesson with the sidebar open and hidden"
-					frames={[
-						[
-							'YARC open',
-							'yarc-biology',
-							'YARC with the address, Space and pinned lesson together on the left.'
-						],
-						[
-							'Ardia open',
-							'ardia-biology',
-							'Ardia with the address in the sidebar, under the window and navigation buttons.'
-						],
-						[
-							'YARC hidden',
-							'yarc-hidden',
-							'After Ctrl+S in YARC, the blue frame stays and the lesson fills the window.'
-						],
-						[
-							'Ardia hidden',
-							'ardia-hidden',
-							'After Ctrl+S in Ardia, the lesson fills the window inside a pink frame.'
-						]
-					]}
-				/>
-
-				<h3 id="yarc" data-browser="YARC">YARC</h3>
-				<p>
-					In <a href={repo + '/releases/tag/v0.4.26'}>YARC 0.4.26</a>, <kbd>Ctrl+S</kbd> hid our tabs. The address
-					bar was still there. We turned on <strong>Address in the sidebar</strong> under Settings → General and
-					tried again with four tabs open. This time, only the lesson remained.
-				</p>
-				<LinuxCaptures
-					name="lesson"
-					legend="What happens to the fourth tab?"
-					frames={[
-						['Before class', 'sidebar', 'Geology is the fourth of four tabs. The address sits above them.'],
-						[
-							'After Ctrl+S',
-							'lesson',
-							'Only the lesson is visible. Press Ctrl+S again and Geology is still fourth.'
-						]
-					]}
-				/>
-				<p>
-					There’s a reason to start here if you’ve already moved to Linux. We put YARC’s{' '}
-					<a href={repo + '/blob/v0.4.26/docs/fixtures/StorableSidebar.sample.json'}>sample Arc sidebar</a>{
-						' '
-					}
-					in a folder and ran <strong>Import from Arc → Choose Folder…</strong> on Linux. YARC reported{' '}
-					<a href="/linux/import.webp">two Spaces, six pinned tabs and three favorites</a>. After a restart,
-					we found the Project X and Reading folders in their respective Spaces. We didn’t test passwords or
-					history. <a href="/arc-for-linux#move">Bring your own Arc folder</a>.
-				</p>
-				<p>
-					YARC uses Chromium through Electron and installs extensions from the Chrome Web Store. On Linux you
-					need x86-64. Use APT on Debian, Ubuntu or Mint, or <code>yarc-update</code> with the Arch package. The
-					AppImage tells you when to download a replacement. YARC doesn’t ship Widevine, so keep another browser
-					for Netflix.
-				</p>
-				<a href="/arc-for-linux#install">Install YARC on Linux →</a>
-
-				<h3 id="stedding" data-browser="Stedding">Stedding</h3>
-				<p>
-					In <a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11"
-						>Stedding 0.7.11</a
-					>,{' '}
-					<kbd>Ctrl+S</kbd> hid the titles but left <a href="/linux/stedding.webp">a strip of icons</a>.
-					That’s handy if you want to switch tabs while presenting. The icons can still tell the class which
-					sites are open.
-				</p>
-				<p>
-					Stedding runs Chrome extensions. Its Debian and RPM packages add repositories so you can update with
-					the rest of your system. Its{' '}
-					<a href="https://www.stedding.dev/linux/">Arc migration instructions</a> start on the old Mac or Windows
-					PC. You then export or sync the Spaces to Linux.
-				</p>
-
-				<h3 id="ardia" data-browser="Ardia">Ardia</h3>
-				<p>
-					To get the layout above in Ardia 0.2.52, open Settings → Appearance → Toolbar and set{' '}
-					<strong>Address bar</strong> to <strong>In the sidebar</strong>.
-				</p>
-				<p>
-					Before moving your tabs, check your Linux desktop session. We tried{' '}
-					<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">0.2.52</a> and{' '}
-					<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a
-					>. Both hid the sidebar and reopened a closed tab. Maximizing the window gave different results on
-					X11 and Wayland.
-				</p>
-				<p>
-					Look at the purple square in the bottom right. On X11, we restored the window to a smaller size and
-					maximized it again. The window manager reported 1440 × 900, but the right and bottom edges were cut
-					off. The square disappeared on all three attempts in each build. On Wayland it stayed visible all
-					six times.
-				</p>
-				<LinuxCaptures
-					name="ardia"
-					legend="Ardia 0.2.52 on the same virtual display"
-					frames={[
-						['Before', 'ardia-before', 'At launch on X11, the purple square is visible in the corner.'],
-						[
-							'X11',
-							'ardia-x11',
-							'After maximizing on X11, the desktop shows through and the square is missing.'
-						],
-						['Wayland', 'ardia-wayland', 'After maximizing on Wayland, the square is still visible.']
-					]}
-				/>
-				<p>
-					We saw the same difference in Nightly on <a href="/linux/nightly-x11.webp">X11</a> and{' '}
-					<a href="/linux/nightly-wayland.webp">Wayland</a>. The project has a{' '}
-					<a href="https://github.com/ardia-browser/ardia/issues/9536">report of this X11 behavior</a>. If
-					your desktop uses X11, try resizing before you move your tabs. On Wayland, Ardia is worth a look if
-					you need Flatpak or ARM64. The <a href="https://ardia.dev/downloads/">Linux download</a>{' '}
-					points to Nightly. Read the <a href="https://ardia.dev/docs/install">channel guide</a> before switching
-					a profile between Stable and Nightly.
-				</p>
-				<h3 id="magnetite" data-browser="Magnetite">Magnetite</h3>
-				<p>
-					<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.34">Magnetite 0.0.34</a>{
-						' '
-					}
-					brought back the closed lesson and <a href="/linux/magnetite.webp">hid the sidebar</a> with{' '}
-					<kbd>Ctrl+S</kbd>. We couldn’t confirm a size change with <kbd>Alt+F10</kbd>. Its Debian and RPM
-					packages take system updates. A recent{' '}
-					<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.23">Wayland fix</a>{' '}
-					addressed full-screen pages.
-				</p>
-
-				<h2 id="zen" data-browser="Zen">Zen, if you’re open to Firefox</h2>
-				<p>
-					<a href="https://zen-browser.app/">Zen</a> has its own take on familiar habits. You can group tabs into
-					Workspaces, open a link in Glance and tuck the controls away in Compact Mode. Zen uses{' '}
-					<a href="https://docs.zen-browser.app/user-manual/extensions">Firefox add-ons</a>. If your class
-					depends on an extension from the Chrome Web Store, check for a Firefox version first.
-				</p>
-				<p>
-					<a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">Zen 1.27.1b</a> kept the passage
-					in view when we returned from the second lesson. <kbd>Ctrl+S</kbd> put us in{' '}
-					<a href="/linux/zen.webp">Compact Mode with the top bar visible</a>. We also tried{' '}
-					<a href="https://docs.zen-browser.app/user-manual/compact-mode">Multiple toolbars</a> with{' '}
-					<a href="/linux/zen-setting.webp">Hide both selected</a>. Zen{' '}
-					<a href="/linux/zen-local.webp">hid both bars</a> when we opened the lesson as a file. When we served
-					it from localhost, <a href="/linux/zen-both.webp">the address stayed visible</a>. If you teach web
-					development, try the exact page you plan to show.
-				</p>
-				<p>
-					Zen also offers Linux ARM64 builds and a package on <a href="https://zen-browser.app/download/"
-						>Flathub</a
-					>. <a href="/vs/zen">Compare YARC and Zen</a>.
-				</p>
-
-				<h2 id="support">Do Linux users have to wait for updates?</h2>
-				<p>
-					When a YARC build fails on Linux, the Mac and Windows releases wait too. We run{' '}
-					<a href={repo + '/blob/v0.4.26/.github/workflows/ci.yml'}>tests on all three desktops</a> and{' '}
-					<a href={repo + '/blob/v0.4.26/.github/workflows/release.yml#L12-L14'}
-						>publish the three builds together</a
-					>. That’s what we mean by first-class Linux support.
-				</p>
-				<p>
-					We checked five consecutive releases each for YARC, Zen, Magnetite and Stedding, skipping tags
-					marked as prereleases. All five had packages for all three desktops in{' '}
-					<a href={repo + '/releases'}>YARC 0.4.22–0.4.26</a>,{' '}
-					<a href="https://github.com/zen-browser/desktop/releases">Zen 1.25b–1.27.1b</a> and{' '}
-					<a href="https://github.com/magnetite-browser/magnetite/releases">Magnetite 0.0.29–0.0.34</a>.
-					Stedding shipped all three in 0.7.8 through 0.7.11.
-				</p>
-				<p>
-					When Stedding stopped launching on GNOME, XFCE and COSMIC, the team shipped{' '}
-					<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.7"
-						>0.7.7 for Linux alone</a
-					>. <a href={repo + '/releases/tag/v0.4.21'}>YARC 0.4.21</a>{' '}
-					improved default browser registration. <a
-						href="https://github.com/zen-browser/desktop/releases/tag/1.25.1b">Zen 1.25.1b</a
-					>{' '}
-					fixed a clipped address bar on some Wayland desktops.
-				</p>
-
-				<h2 id="more">16 more browsers we tried</h2>
-				<p>
-					Each version links to its source. These screenshots show what the shortcuts did in the layout we
-					used. We didn’t test pins or Peek in this group. Other layouts and custom shortcuts can give
-					different results.
-				</p>
-				{
-					fieldNotes.map(({ heading, items }) => (
-						<section class="notebook">
-							<h3>{heading}</h3>
-							<ul>
-								{items.map(({ name, version, note, source }) => (
-									<li id={name.toLowerCase()} data-browser={name}>
-										<a href={source}>
-											<strong>{name}</strong> {version}
-										</a>{' '}
-										{note}{' '}
-										<a
-											class="proof"
-											href={`/linux/${name.toLowerCase()}.webp`}
-											aria-label={`See the ${name} screenshot`}
-										>
-											Screenshot
-										</a>{' '}
-										{name === 'Pola' && (
-											<a class="proof" href="/linux/pola-find.webp">
-												Slower typing
-											</a>
-										)}
-									</li>
-								))}
-							</ul>
-						</section>
-					))
-				}
-
-				<h2 id="other">Five browsers outside the hands-on results</h2>
-				<p>We checked the Linux downloads for these five. We couldn’t run the same two lessons in them.</p>
-				<ul class="limits">
-					<li id="bay" data-browser="Bay">
-						<a href="https://github.com/krishkalaria12/bay/releases/tag/linux-v1.1.3">Bay 1.1.3</a> opened. We couldn’t
-						get past setup on our offline virtual desktop, even after retrying on Wayland.
-					</li>
-					<li id="journey" data-browser="Journey">
-						<a href="https://journey.pulse-it.kr/en/download">Journey 0.1.5</a> offers AppImage installers for x64
-						and ARM64. We stopped at the download agreement.
-					</li>
-					<li id="melon" data-browser="Melon">
-						<a href="https://melon.surf/">Melon 1.0.19</a> launched. We stopped at the terms screen. The project’s{
-							' '
-						}
-						<a href="https://github.com/ybouane/melon/blob/main/docs/PLATFORM-FEATURES.md">own Linux tests</a
-						>{' '}
-						describe an ARM64 Ubuntu virtual machine running Wayland.
-					</li>
-					<li id="tarn" data-browser="Tarn">
-						Tarn uses WebKitGTK on Linux. The Ubuntu 26.04 package of <a
-							href="https://github.com/Quavon-dev/tarn-browser/releases/tag/v0.2.0">Tarn 0.2.0</a
-						>{' '}
-						needed a newer system library (glibc 2.43) than our desktop had. Check the{' '}
-						<a href="https://tarnbrowser.com/guides/arc-for-linux">supported distributions</a> first.
-					</li>
-					<li id="woven" data-browser="woven">
-						<a href="https://wovenbrowser.com/linux">woven</a> still linked to its earlier release, ilo 0.3.0. The
-						x64 Flatpak needed a runtime we didn’t have in the test environment.
-					</li>
-				</ul>
-
-				<p class="note">
-					Three familiar names fall outside this list. <a href="https://alerse.app/">Alerse</a> offers an older
-					Linux build. <a href="https://crabrowser.app/roadmap">Cra</a> lists Linux on its roadmap.{' '}
-					<a href="https://www.diabrowser.com/">Dia</a> lists macOS and Windows.
-				</p>
-
-				<h2 id="arm">Which browsers run on Linux ARM64?</h2>
-				<p>
-					Zen, Stedding, Ardia, Magnetite, myArc, Camber, Yalqen and the Blanc Chromium beta offered Linux
-					ARM64 packages in the releases linked above. YARC runs on Apple silicon and Windows on Arm, but
-					Linux packages are x86-64 only. We checked the download files. All our hands-on tests used x86-64.
-				</p>
-
-				<h2 id="method">Try it with your own desktop</h2>
-				<p>
-					We checked everyday Linux behavior across 21 browsers. Find brought the passage into view in all 21.
-					In 20, <kbd>Ctrl+Shift+T</kbd> brought back the second lesson. We added the pinned tab and link preview
-					tests for YARC, Stedding, Ardia and Magnetite.
-				</p>
-				<p>
-					<a download="lesson.html" href={'data:text/html;charset=utf-8,' + encodeURIComponent(lesson)}
-						>Download the two lessons</a
-					>{' '}
-					as one HTML file. Open it locally in a fresh browser profile. This copy uses a local link in place of
-					our test server.
-				</p>
-				<ol>
-					<li>
-						Click the page, press <kbd>Ctrl+F</kbd> and type <strong>kingfisher</strong>. Does the sentence
-						come into view?
-					</li>
-					<li>
-						Press <kbd>Esc</kbd>. Use <kbd>Alt+F10</kbd> twice to switch window sizes. Can you still see the purple
-						square at the bottom right?
-					</li>
-					<li>
-						Go back to the top. Open “Next lesson” in a new tab, close it with <kbd>Ctrl+W</kbd> and try <kbd
-							>Ctrl+Shift+T</kbd
-						>. Does Geology come back?
-					</li>
-					<li>
-						With the pointer over the page, try <kbd>Ctrl+S</kbd> or the sidebar shortcut. Tangent uses <kbd
-							>Ctrl+B</kbd
-						>. Check what someone watching your screen could read.
-					</li>
-				</ol>
-				<p>
-					We started with the 25 Linux entries on <a href="https://byearc.com/">byearc</a> on 23 December 2026 and
-					added Melon. We counted Ardia once, even though we ran two versions. We used the published Linux binaries,
-					unpacked in isolation on Zorin OS 18.2, with software graphics, Mutter 46.2 and a virtual 1440 × 900 display.
-					The lessons ran on localhost with no outside network access. We sent keyboard and mouse input, recorded
-					what the page loaded and checked screenshots.
-				</p>
-				<p>
-					For the extra tests, pin Biology from the tab menu. Follow “Next lesson” in that tab, close it and
-					click the pin. Then hold <kbd>Shift</kbd> as you click the link and try <kbd>Esc</kbd>. Our test
-					used two pages on the same site. The download switches lessons inside a single file, so your browser
-					may handle that link differently.
-				</p>
-				<p>
-					We ran the main exercise on X11, skipping Ardia’s onboarding with <code>--no-onboarding</code>. We
-					repeated the window check three times per session on X11 and nested Wayland for both Ardia builds
-					and three other browsers. The corner stayed visible in YARC (<a href="/linux/yarc-x11.webp">X11</a>, <a
-						href="/linux/yarc-wayland.webp">Wayland</a
-					>), Zen (<a href="/linux/zen-x11.webp">X11</a>, <a href="/linux/zen-wayland.webp">Wayland</a>) and
-					Stedding (<a href="/linux/stedding-x11.webp">X11</a>, <a href="/linux/stedding-wayland.webp"
-						>Wayland</a
-					>).
-				</p>
-				<p class="note">
-					These short tests show what was visible in the browser window. We didn’t use a physical projector,
-					install extensions, test sync or measure stability over a workweek. Package and update details come
-					from the projects’ release files and guides. If you see a different result, <a
-						href="https://github.com/yenebeb/yarc-site/issues">tell us your version, desktop and steps</a
-					>.
-				</p>
-			</div>
+		<div class="wrap guide">
+			{
+				picks.map(({ name, icon, review, link, action, shot }) => (
+					<section class="review" id={name.toLowerCase()} data-browser={name}>
+						<img src={icon} width="64" height="64" alt="" />
+						<h2>{name}</h2>
+						<p>{review}</p>
+						<div class="links">
+							<a href={link}>{action} →</a>
+							<a href={'/linux/' + shot + '.webp'} aria-label={'See the ' + name + ' screenshot'}>
+								Screenshot
+							</a>
+						</div>
+					</section>
+				))
+			}
+			<LinuxTestNotes />
 		</div>
 	</article>
 </Page>
 
 <style>
-	.reading {
-		display: grid;
-		grid-template-columns: minmax(160px, 1fr) minmax(0, 72ch);
-		gap: clamp(28px, 6vw, 94px);
-		align-items: start;
-		border-top: 1px solid var(--line);
-		padding-top: clamp(26px, 4vw, 52px);
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: clamp(14px, 1.25vw, 16px);
+		line-height: 1.35;
+		text-align: left;
 	}
-	.reading aside {
-		position: sticky;
-		top: 24px;
-	}
-	.reading aside h2 {
-		font-size: 20px;
-		font-weight: 600;
-	}
-	.reading aside ul {
-		list-style: none;
-	}
-	.reading aside ul:not(.grid) {
-		padding-left: 0;
-	}
-	.reading aside a {
-		text-decoration: none;
-	}
-	.reading a:hover {
-		text-decoration: underline;
-	}
-	.story {
-		font-size: clamp(16px, 1.35vw, 18px);
-		line-height: 1.72;
-	}
-	.story p {
-		color: #c7c4d7;
-	}
-	.story .opening {
-		margin: 0;
-		font:
-			400 clamp(27px, 2.65vw, 38px)/1.24 SerifY,
-			Georgia,
-			serif;
-		color: var(--ink);
-	}
-	.story h2 {
-		margin-top: 1.65em;
-		font-size: clamp(28px, 3vw, 38px);
-	}
-	.story h3 {
-		margin-top: 1.8em;
-		font-size: 25px;
-		color: #ffcb9f;
-	}
-	.story :is(ol, .limits) {
-		padding-left: 1.3em;
-	}
-	.story li {
-		color: #c7c4d7;
-		margin-bottom: 1em;
-		scroll-margin-top: 1em;
-	}
-	.notebook ul {
-		list-style: none;
-		padding: 0;
-	}
-	.notebook li {
+	th,
+	td {
+		padding: 13px 0;
 		border-bottom: 1px solid var(--line);
-		padding-bottom: 1em;
 	}
-	.proof {
-		display: inline-block;
-		margin-right: 0.6em;
-		font-size: 0.88em;
-	}
-	.story .note {
+	thead th {
+		font-size: 0.92em;
+		font-weight: 500;
 		color: var(--muted);
 	}
-	.story a {
+	td:nth-child(2),
+	th:nth-child(2) {
+		padding-inline: clamp(8px, 2vw, 24px);
+	}
+	td:last-child,
+	th:last-child {
+		text-align: right;
+	}
+	td {
+		color: #dedbea;
+	}
+	.guide.wrap {
+		max-width: 850px;
+	}
+	.review {
+		display: grid;
+		grid-template-columns: 64px 1fr;
+		grid-template-rows: auto auto auto;
+		column-gap: clamp(18px, 3vw, 36px);
+		padding-block: clamp(24px, 3vw, 36px);
+		border-top: 1px solid var(--line);
+	}
+	.review img {
+		grid-row: 1 / -1;
+	}
+	.review h2 {
+		margin: 0;
+		font-size: clamp(24px, 2vw, 28px);
+	}
+	.review p {
+		margin: 10px 0 14px;
+		color: #d3cfe2;
+		font-size: clamp(16px, 1.35vw, 18px);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 20px;
+		font-size: 15px;
+	}
+	.links a {
+		color: #ffcb9f;
+		font-weight: 600;
+		text-decoration: none;
 		text-underline-offset: 4px;
 	}
-	.story :is(h2, h3) {
-		scroll-margin-top: 24px;
+	.links a + a {
+		color: var(--muted);
+		font-weight: 500;
 	}
-	@media (max-width: 760px) {
-		.reading {
-			display: block;
+	.links a:hover {
+		text-decoration: underline;
+	}
+	@media (max-width: 540px) {
+		.review {
+			grid-template-columns: 40px 1fr;
+			column-gap: 13px;
+			align-items: center;
 		}
-		.reading aside {
-			position: static;
-			margin-bottom: 28px;
+		.review img {
+			width: 40px;
+			height: 40px;
+			grid-row: 1;
 		}
-		.reading aside ul {
-			display: flex;
-			gap: 4px 20px;
-			flex-wrap: wrap;
+		.review p,
+		.links {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

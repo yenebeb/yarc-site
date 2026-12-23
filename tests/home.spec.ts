@@ -112,7 +112,7 @@ test.describe('without JavaScript', () => {
 		}
 		await page.locator('header a[href="/vs/linux"]').click();
 		await expect(page).toHaveURL('/vs/linux');
-		await page.locator('article a[href="#ardia"]').click();
+		await page.getByRole('table').getByRole('link', { name: 'Ardia' }).click();
 		await expect(page.locator('#ardia')).toBeInViewport();
 		await page.locator('article a[href="/arc-for-linux#install"]').click();
 		await expect(page.locator('#install')).toBeInViewport();

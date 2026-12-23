@@ -36,8 +36,7 @@ const blurbs: Record<string, string> = {
 	'/arc-boosts-alternative': "Bends: zap, restyle and script a site. Arc's Boosts import.",
 	'/open-source-chromium-arc': 'GPL-3.0, Chromium, Spaces and a command bar.',
 	'/vs': 'YARC next to Zen, Dia, Ardia and Cra.',
-	'/vs/linux':
-		'Which Linux browser feels closest to Arc? Compare pinned tabs, link previews and what stays on screen when you hide the sidebar.',
+	'/vs/linux': 'Five Linux browsers for people who miss Arc. See which one fits the way you browse.',
 	'/vs/zen': 'Chromium or Firefox underneath.',
 	'/vs/dia': "The Browser Company's own successor to Arc.",
 	'/vs/ardia': 'Another Arc replacement, compared.',
