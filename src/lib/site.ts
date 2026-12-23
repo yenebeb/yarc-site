@@ -37,7 +37,7 @@ const blurbs: Record<string, string> = {
 	'/open-source-chromium-arc': 'GPL-3.0, Chromium, Spaces and a command bar.',
 	'/vs': 'YARC next to Zen, Dia, Ardia and Cra.',
 	'/vs/linux':
-		'26 browsers reviewed, 21 tried on Linux. See what happens when you hide tabs or resize a window.',
+		'Which Linux browser feels closest to Arc? Compare pinned tabs, link previews and what stays on screen when you hide the sidebar.',
 	'/vs/zen': 'Chromium or Firefox underneath.',
 	'/vs/dia': "The Browser Company's own successor to Arc.",
 	'/vs/ardia': 'Another Arc replacement, compared.',

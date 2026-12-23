@@ -4,10 +4,19 @@ import { pathToFileURL } from 'node:url';
 test.describe('Linux field guide without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 
-	test('change screenshots with the keyboard and keep the two examples independent', async ({ page }) => {
+	test('change screenshots with the keyboard and keep the examples independent', async ({ page }) => {
 		await page.goto('/vs/linux');
 		const example = page.getByRole('group', { name: /fourth tab/ });
-		const ardia = page.getByRole('group', { name: /Ardia/ });
+		const ardia = page.getByRole('group', { name: /Ardia 0/ });
+		const peek = page.getByRole('group', { name: /Where did Geology open/ });
+		const layout = page.getByRole('group', { name: /same lesson with the sidebar/ });
+		await expect(peek.locator('figure:visible img')).toHaveAttribute('src', '/linux/yarc-peek.webp');
+		await peek.getByRole('radio', { name: 'Ardia' }).check();
+		await layout.getByRole('radio', { name: 'Ardia hidden' }).check();
+		await expect(layout.locator('figure:visible img')).toHaveAttribute('src', '/linux/ardia-hidden.webp');
+		await layout.getByRole('radio', { name: 'Ardia hidden' }).press('ArrowLeft');
+		await expect(layout.locator('figure:visible img')).toHaveAttribute('src', '/linux/yarc-hidden.webp');
+		await expect(peek.locator('figure:visible img')).toHaveAttribute('src', '/linux/ardia-link.webp');
 		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/sidebar.webp');
 		await example.getByRole('radio', { name: 'After Ctrl+S' }).check();
 		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/lesson.webp');
