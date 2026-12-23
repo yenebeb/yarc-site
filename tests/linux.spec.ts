@@ -9,12 +9,19 @@ test.describe('Linux field guide without JavaScript', () => {
 		const table = page.getByRole('table', { name: 'Five Arc alternatives for Linux' });
 		await expect(table.getByRole('row')).toHaveCount(6);
 		await expect(page.locator('article details[open]')).toHaveCount(0);
-		for (const name of ['YARC', 'Stedding', 'Ardia', 'Magnetite', 'Zen']) {
+		const names = ['YARC', 'Stedding', 'Ardia', 'Magnetite', 'Zen'];
+		await expect(page.locator('article section[data-browser] h2')).toHaveText(names);
+		for (const name of names) {
 			const row = table.getByRole('row', { name: new RegExp(name) });
 			await expect(row.getByRole('cell').last()).toHaveText(name === 'Zen' ? 'Firefox' : 'Chrome');
 			await row.getByRole('link', { name }).click();
 			const review = page.locator('section[data-browser="' + name + '"]');
 			await expect(review.getByRole('heading', { name })).toBeInViewport();
+			const shot = review.getByRole('img', { name: new RegExp(name) });
+			await expect(shot).toBeInViewport();
+			await expect
+				.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+				.toBeGreaterThan(0);
 			await expect(review.locator('p')).toHaveCount(1);
 		}
 		await expect(page.locator('article details[open]')).toHaveCount(0);
@@ -31,10 +38,10 @@ test.describe('Linux field guide without JavaScript', () => {
 	test('change screenshots with the keyboard and keep the examples independent', async ({ page }) => {
 		await page.goto('/vs/linux');
 		await page.getByText('How we tested the five picks', { exact: true }).click();
-		const example = page.getByRole('group', { name: /fourth tab/ });
+		const example = page.getByRole('group', { name: /hide the whole toolbar/ });
 		const ardia = page.getByRole('group', { name: /Ardia 0/ });
-		const peek = page.getByRole('group', { name: /Where did Geology open/ });
-		const layout = page.getByRole('group', { name: /same lesson with the sidebar/ });
+		const peek = page.getByRole('group', { name: /How do links open/ });
+		const layout = page.getByRole('group', { name: /sidebar in YARC and Ardia/ });
 		await expect(peek.locator('figure:visible img')).toHaveAttribute('src', '/linux/yarc-peek.webp');
 		await peek.getByRole('radio', { name: 'Ardia' }).check();
 		await layout.getByRole('radio', { name: 'Ardia hidden' }).check();
@@ -44,28 +51,28 @@ test.describe('Linux field guide without JavaScript', () => {
 		await expect(peek.locator('figure:visible img')).toHaveAttribute('src', '/linux/ardia-link.webp');
 		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/sidebar.webp');
 		await example.getByRole('radio', { name: 'After Ctrl+S' }).check();
-		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/lesson.webp');
+		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/page-only.webp');
 		await ardia.getByRole('radio', { name: 'X11' }).check();
 		await expect(ardia.locator('figure:visible img')).toHaveAttribute('src', '/linux/ardia-x11.webp');
 		await ardia.getByRole('radio', { name: 'X11' }).press('ArrowRight');
 		await expect(ardia.locator('figure:visible img')).toHaveAttribute('src', '/linux/ardia-wayland.webp');
-		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/lesson.webp');
+		await expect(example.locator('figure:visible img')).toHaveAttribute('src', '/linux/page-only.webp');
 	});
 
-	test('download the exercise and open both lessons offline', async ({ page }, testInfo) => {
+	test('download and open both test pages offline', async ({ page }, testInfo) => {
 		await page.goto('/vs/linux#method');
 		const pending = page.waitForEvent('download');
-		await page.getByRole('link', { name: 'Download the two lessons' }).click();
+		await page.getByRole('link', { name: 'Download the test pages' }).click();
 		const file = await pending;
-		expect(file.suggestedFilename()).toBe('lesson.html');
-		const local = testInfo.outputPath('lesson.html');
+		expect(file.suggestedFilename()).toBe('test-pages.html');
+		const local = testInfo.outputPath('test-pages.html');
 		await file.saveAs(local);
 		await page.goto(pathToFileURL(local).href);
-		await expect(page.locator('article h1')).toHaveText('Biology notes', { useInnerText: true });
-		await expect(page.getByText('kingfisher')).not.toBeInViewport();
-		await page.getByText('kingfisher').scrollIntoViewIfNeeded();
+		await expect(page.locator('article h1')).toHaveText('First light', { useInnerText: true });
+		await expect(page.getByText('horizon')).not.toBeInViewport();
+		await page.getByText('horizon').scrollIntoViewIfNeeded();
 		await expect(page.locator('i')).toBeInViewport();
-		await page.getByRole('link', { name: 'Next lesson' }).click();
-		await expect(page.locator('article h1')).toHaveText('Geology notes', { useInnerText: true });
+		await page.getByRole('link', { name: /Next page/ }).click();
+		await expect(page.locator('article h1')).toHaveText('Afterglow', { useInnerText: true });
 	});
 });

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>First light</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font:
+					20px/1.5 system-ui,
+					sans-serif;
+				color: #25203c;
+				background: #fffbf6;
+			}
+			article {
+				height: 2280px;
+			}
+			header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				height: 76px;
+				margin: 0 6%;
+				border-bottom: 1px solid #25203c25;
+			}
+			header b {
+				font:
+					italic bold 27px Georgia,
+					serif;
+				letter-spacing: -1px;
+			}
+			small {
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				font-size: 13px;
+				font-weight: 600;
+			}
+			section {
+				margin: 36px 6%;
+			}
+			h1 {
+				font:
+					normal clamp(52px, 7vw, 96px)/1 Georgia,
+					serif;
+				letter-spacing: -0.055em;
+				margin: 12px 0 22px;
+			}
+			a {
+				color: inherit;
+				text-underline-offset: 6px;
+				text-decoration-thickness: 1px;
+				display: inline-block;
+				padding: 12px 0;
+			}
+			figure {
+				margin: 32px 0 0;
+				height: clamp(320px, 51vh, 600px);
+				position: relative;
+				overflow: hidden;
+				border-radius: 12px;
+				--sky: #969dd4;
+				--glow: #ffb18f;
+				--sea: #8b8cc2;
+				--shore: #4d518b;
+				background: linear-gradient(var(--sky), var(--glow) 51%, #fee2ae 62%, var(--sea) 62%, var(--shore));
+			}
+			figure::before {
+				content: '';
+				position: absolute;
+				bottom: 38%;
+				left: 64%;
+				height: 34%;
+				aspect-ratio: 1;
+				border-radius: 50%;
+				background: #fff0bd;
+				box-shadow: 0 0 65px #fff4ab66;
+			}
+			figure::after {
+				content: '';
+				position: absolute;
+				inset: 62% 0 0;
+				background: repeating-linear-gradient(179deg, transparent 0 7px, #fff3ce55 8px, transparent 9px 11px);
+				mask-image: linear-gradient(90deg, transparent 58%, #000 73%, transparent 84%);
+			}
+			svg {
+				position: absolute;
+				bottom: 0;
+				width: 100%;
+				height: 66%;
+				color: var(--shore);
+			}
+			body:target figure {
+				--sky: #53588c;
+				--glow: #f48c82;
+				--sea: #a678a0;
+				--shore: #33305a;
+			}
+			body:target span:first-child,
+			body:not(:target) span:last-child {
+				display: none;
+			}
+			i {
+				position: fixed;
+				bottom: 2px;
+				right: 2px;
+				width: 29px;
+				height: 29px;
+				background: #982ca3;
+				border-radius: 3px;
+			}
+		</style>
+	</head>
+	<body id="two">
+		<article>
+			<header><b>Daylight</b><small>Coastal views</small></header>
+			<section>
+				<h1><span>First light</span><span>Afterglow</span></h1>
+				<a href="#two">Next page →</a>
+				<figure>
+					<svg viewBox="0 0 1200 300" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+						<path opacity=".38" d="M0 100 Q200 -11 390 99 T720 125 L0 131Z M930 125 Q1060 98 1200 53 V125Z" />
+						<path
+							opacity=".74"
+							d="M0 27 C128 5 166 129 381 122 L511 144 H0Z M1200 75 Q1083 105 1045 130 L1200 142Z"
+						/>
+						<path
+							d="M0 92 C112 99 166 152 268 159 L360 177 Q220 177 0 190Z M1200 129 L1180 130 Q1126 159 1028 177 L1200 190Z"
+						/>
+						<path
+							opacity=".66"
+							d="M0 199 Q85 190 160 225 L274 260 Q322 275 540 300 H0Z M1200 232 Q1096 238 1032 268 L900 300 H1200Z"
+						/>
+					</svg>
+				</figure>
+			</section>
+		</article>
+		<section>
+			<p>The sun meets the <strong>horizon</strong>.</p>
+		</section>
+		<i></i>
+		<script>
+			function nameTab() {
+				document.title = location.hash === '#two' ? 'Afterglow' : 'First light';
+			}
+			nameTab();
+			addEventListener('hashchange', nameTab);
+		</script>
+	</body>
+</html>

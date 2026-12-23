@@ -4,31 +4,33 @@ import LinuxTestNotes from '@/components/LinuxTestNotes.astro';
 import { site } from '@/lib/site.ts';
 
 const path = '/vs/linux';
-const headline = 'Which Linux browser feels closest to Arc?';
+const headline = '5 Arc alternatives for Linux';
 const description =
-	'Five Arc alternatives for Linux, compared at a glance. See why we picked YARC, Stedding, Ardia, Magnetite and Zen, and which ones take Chrome extensions.';
+	'Compare YARC, Stedding, Ardia, Magnetite and Zen on Linux. See their sidebars, how they handle pinned tabs and which ones support Chrome extensions.';
 const picks = [
 	{
 		name: 'YARC',
 		icon: '/icon.svg',
-		reason: 'Moving from Arc',
+		reason: 'Importing Arc Spaces on Linux',
 		extensions: 'Chrome',
 		review:
-			'When you teach, your students can see just the lesson. Bring the sidebar back and your fourth tab is still fourth. YARC imports your Arc Spaces and pins directly on Linux, with updates alongside macOS and Windows.',
+			'YARC lets you import your Arc sidebar directly on Linux. In our test, the Spaces, folders and pinned tabs were right where we left them. You also get Split View, Peek and Chrome extensions. Linux gets updates alongside macOS and Windows.',
 		link: '/arc-for-linux#install',
 		action: 'Install YARC on Linux',
-		shot: 'sidebar'
+		shot: '/tour/doble.webp',
+		alt: 'YARC’s sidebar with favorites and a travel folder beside two tabs in Split View.'
 	},
 	{
 		name: 'Stedding',
 		icon: '/linux/stedding.svg',
-		reason: 'Switching tabs by icon',
+		reason: 'A narrow sidebar',
 		extensions: 'Chrome',
 		review:
-			'Stedding folds the sidebar down to a strip of icons. You get more room to read on a small screen and can still switch sites in one click. Anyone watching can see the icons too.',
+			'Stedding shrinks the sidebar to a strip of icons, so you can switch tabs with one click. To bring your Spaces over from Arc, you start on your Mac or Windows PC, then sync or export them to Linux.',
 		link: 'https://www.stedding.dev/linux/',
 		action: 'Get Stedding',
-		shot: 'stedding'
+		shot: '/linux/stedding.webp',
+		alt: 'Stedding with the sidebar collapsed to a single column of site icons.'
 	},
 	{
 		name: 'Ardia',
@@ -36,32 +38,35 @@ const picks = [
 		reason: 'Built-in ad blocking',
 		extensions: 'Chrome',
 		review:
-			'Ardia blocks ads with uBlock Origin and lets you hide all the controls while you read. In one of our Linux tests, maximizing the window cut off the edge of the page.',
+			'Ardia comes with uBlock Origin. Move the address bar into the sidebar and one shortcut hides both. When we maximized the window, part of the page got cut off on X11. The whole page stayed visible on Wayland.',
 		link: 'https://ardia.dev/downloads/',
 		action: 'Get Ardia',
-		shot: 'ardia-biology'
+		shot: '/linux/ardia.webp',
+		alt: 'Ardia’s new tab page with the address bar and open tabs on the left.'
 	},
 	{
 		name: 'Magnetite',
 		icon: '/linux/magnetite.svg',
-		reason: 'Previewing links',
+		reason: 'Link previews',
 		extensions: 'Chrome',
 		review:
-			'You can check a footnote without losing your place. Magnetite opened the link over the page, and closing the preview took us right back. The top bar stayed visible when we hid the tabs.',
+			'Magnetite brings back Arc’s Peek. Shift-click a link to preview it over the page, then press Escape to return to the same spot. When you hide the sidebar, the top bar stays in view.',
 		link: 'https://magnetitebrowser.org/',
 		action: 'Visit Magnetite',
-		shot: 'magnetite-peek'
+		shot: '/linux/magnetite-peek.webp',
+		alt: 'Magnetite showing a link preview in a floating window over the original page.'
 	},
 	{
 		name: 'Zen',
 		icon: '/linux/zen.svg',
-		reason: 'Customizing your layout',
+		reason: 'Customizable toolbars',
 		extensions: 'Firefox',
 		review:
-			'Zen lets you choose which toolbars disappear in Compact Mode. It’s our pick if you already use Firefox add-ons. If you’re coming from Arc, check whether your favorite extensions have Firefox versions.',
+			'Zen has its own take on Spaces, called Workspaces. Compact Mode lets you choose which toolbars to hide. Zen runs on Firefox, so you’ll need Firefox versions of any Chrome extensions you want to keep.',
 		link: 'https://zen-browser.app/download/',
 		action: 'Get Zen',
-		shot: 'zen-setting'
+		shot: '/linux/zen-command.webp',
+		alt: 'Zen in Compact Mode with the sidebar hidden and the search box open over the page.'
 	}
 ];
 const article = {
@@ -70,7 +75,7 @@ const article = {
 	headline,
 	description,
 	mainEntityOfPage: site + path,
-	image: [site + '/linux/sidebar.webp', site + '/linux/lesson.webp'],
+	image: picks.map(({ shot }) => site + shot),
 	author: { '@type': 'Organization', name: 'YARC Browser', url: site + '/' },
 	dateModified: '2026-12-23',
 	inLanguage: 'en'
@@ -84,53 +89,127 @@ const article = {
 	name="Arc alternatives for Linux"
 	chip="23 December 2026"
 	parent={['Compare browsers', '/vs']}
-	heading="Which Linux browser"
-	lede="We tried 21 browsers on Linux. These five stood out for the things we miss about Arc, from tabs that stay put to a sidebar that disappears."
+	heading="5 Arc alternatives"
+	lede="We tried 21 browsers on Linux. Here’s how five alternatives to Arc handle sidebars, pinned tabs and extensions."
 	ld={[article]}
 >
-	<em slot="accent"> feels closest to Arc?</em>
-	<table slot="illustration" id="browsers" aria-label="Five Arc alternatives for Linux">
-		<thead>
-			<tr><th scope="col">Browser</th><th scope="col">Why try it?</th><th scope="col">Extensions</th></tr>
-		</thead>
-		<tbody>
-			{
-				picks.map(({ name, reason, extensions }) => (
-					<tr>
-						<th scope="row">
-							<a href={'#' + name.toLowerCase()}>{name}</a>
-						</th>
-						<td>{reason}</td>
-						<td>{extensions}</td>
-					</tr>
-				))
-			}
-		</tbody>
-	</table>
-
+	<em slot="accent" class="linux-title"> for Linux</em>
 	<article class="band">
 		<div class="wrap guide">
 			{
-				picks.map(({ name, icon, review, link, action, shot }) => (
+				picks.map(({ name, icon, review, link, action, shot, alt }, index) => (
 					<section class="review" id={name.toLowerCase()} data-browser={name}>
-						<img src={icon} width="64" height="64" alt="" />
-						<h2>{name}</h2>
+						<h2>
+							<img src={icon} width="38" height="38" alt="" />
+							{name}
+						</h2>
+						<a class="shot" href={shot}>
+							<img src={shot} alt={alt} width="1440" height="900" loading={index === 0 ? 'eager' : 'lazy'} />
+						</a>
 						<p>{review}</p>
-						<div class="links">
-							<a href={link}>{action} →</a>
-							<a href={'/linux/' + shot + '.webp'} aria-label={'See the ' + name + ' screenshot'}>
-								Screenshot
-							</a>
-						</div>
+						<a class="download" href={link}>
+							{action} →
+						</a>
 					</section>
 				))
 			}
+			<section id="browsers">
+				<h2>At a glance</h2>
+				<table aria-label="Five Arc alternatives for Linux">
+					<thead>
+						<tr
+							><th scope="col">Browser</th><th scope="col">Why try it?</th><th scope="col">Extensions</th></tr
+						>
+					</thead>
+					<tbody>
+						{
+							picks.map(({ name, reason, extensions }) => (
+								<tr>
+									<th scope="row">
+										<a href={'#' + name.toLowerCase()}>{name}</a>
+									</th>
+									<td>{reason}</td>
+									<td>{extensions}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</section>
 			<LinuxTestNotes />
 		</div>
 	</article>
 </Page>
 
 <style>
+	:global(.doc header .wrap:has(.linux-title)),
+	.guide.wrap {
+		max-width: 740px;
+	}
+	:global(.doc header .wrap:has(.linux-title) h1) {
+		max-width: none;
+		font:
+			400 clamp(36px, 6vw, 58px)/1.08 SerifY,
+			Georgia,
+			serif;
+	}
+	.linux-title {
+		color: #ffc595;
+		white-space: nowrap;
+	}
+	:global(.doc header .wrap:has(.linux-title) .chip) {
+		padding: 0;
+		background: none;
+		border: none;
+		color: var(--muted);
+		margin-bottom: 12px;
+	}
+	:global(.doc header .wrap:has(.linux-title) .lede) {
+		max-width: none;
+		margin-top: 16px;
+		color: #d3cfe2;
+	}
+	article.band {
+		padding-top: clamp(28px, 4vw, 40px);
+	}
+	.guide > section {
+		scroll-margin-top: 24px;
+		margin-bottom: clamp(36px, 5vw, 56px);
+	}
+	.guide h2 {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-size: clamp(26px, 3vw, 32px);
+		margin: 0 0 16px;
+	}
+	.shot,
+	.shot img {
+		display: block;
+		border-radius: 12px;
+	}
+	.shot img {
+		width: 100%;
+		height: auto;
+		cursor: zoom-in;
+	}
+	.review p {
+		margin: 18px 0 10px;
+		color: #dedbea;
+		font-size: clamp(16px, 1.6vw, 18px);
+		line-height: 1.6;
+	}
+	.review .download,
+	#browsers a {
+		color: #ffcb9f;
+		font-weight: 600;
+		text-decoration: none;
+		text-underline-offset: 4px;
+	}
+	.review .download:hover,
+	#browsers a:hover {
+		text-decoration: underline;
+	}
 	table {
 		border-collapse: collapse;
 		width: 100%;
@@ -158,63 +237,5 @@ const article = {
 	}
 	td {
 		color: #dedbea;
-	}
-	.guide.wrap {
-		max-width: 850px;
-	}
-	.review {
-		display: grid;
-		grid-template-columns: 64px 1fr;
-		grid-template-rows: auto auto auto;
-		column-gap: clamp(18px, 3vw, 36px);
-		padding-block: clamp(24px, 3vw, 36px);
-		border-top: 1px solid var(--line);
-	}
-	.review img {
-		grid-row: 1 / -1;
-	}
-	.review h2 {
-		margin: 0;
-		font-size: clamp(24px, 2vw, 28px);
-	}
-	.review p {
-		margin: 10px 0 14px;
-		color: #d3cfe2;
-		font-size: clamp(16px, 1.35vw, 18px);
-	}
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px 20px;
-		font-size: 15px;
-	}
-	.links a {
-		color: #ffcb9f;
-		font-weight: 600;
-		text-decoration: none;
-		text-underline-offset: 4px;
-	}
-	.links a + a {
-		color: var(--muted);
-		font-weight: 500;
-	}
-	.links a:hover {
-		text-decoration: underline;
-	}
-	@media (max-width: 540px) {
-		.review {
-			grid-template-columns: 40px 1fr;
-			column-gap: 13px;
-			align-items: center;
-		}
-		.review img {
-			width: 40px;
-			height: 40px;
-			grid-row: 1;
-		}
-		.review p,
-		.links {
-			grid-column: 1 / -1;
-		}
 	}
 </style>

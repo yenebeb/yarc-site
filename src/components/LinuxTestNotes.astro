@@ -1,7 +1,7 @@
 ---
 import LinuxCaptures from './LinuxCaptures.astro';
 import { fieldNotes } from '@/data/linux-browsers.ts';
-import lesson from '@/data/lesson.html?raw';
+import testPages from '@/data/test-pages.html?raw';
 import { repo } from '@/lib/site.ts';
 ---
 
@@ -9,131 +9,104 @@ import { repo } from '@/lib/site.ts';
 	<p class="note">We make YARC. One of us has also submitted fixes to Ardia.</p>
 	<details>
 		<summary>How we tested the five picks</summary>
-		<h2>What happens when you close a pin?</h2>
+		<h2>Moving from Arc</h2>
 		<p>
-			In <a href={repo + '/blob/v0.4.26/docs/arc-reference.md#4-pinned-tab-semantics'}>Arc</a>, a pinned tab
-			remembered where you started. We pinned Biology, followed a link to Geology in the same tab and pressed <kbd
-				>Ctrl+W</kbd
-			>. The pin stayed put in YARC, Stedding, Ardia and Magnetite. Clicking it took us back to Biology in all
-			four.
+			We used <strong>Import from Arc → Choose Folder</strong> in <a href={repo + '/releases/tag/v0.4.26'}
+				>YARC 0.4.26</a
+			> on Linux with a <a href={repo + '/blob/v0.4.26/docs/fixtures/StorableSidebar.sample.json'}
+				>sample Arc sidebar</a
+			>. The <a href="/linux/import.webp">import summary</a> showed two Spaces, six pinned tabs and three favorites.
+			After a restart, we found the Reading folder in <a href="/linux/import-personal.webp">Personal</a> and Project
+			X in <a href="/linux/import-work.webp">Work</a>. We didn’t test passwords or history.
 		</p>
 		<p>
-			Did the title change back, too? In <a href="/linux/stedding-pin.webp">Stedding</a> and{' '}
-			<a href="/linux/ardia-pin.webp">Ardia</a>, the pin already said Biology. In{' '}
-			<a href="/linux/yarc-pin.webp">YARC</a> and <a href="/linux/magnetite-pin.webp">Magnetite</a>, it still
-			said Geology. This is where knowing the position by heart helps.
+			<a href="/arc-for-linux#move">Move your Arc sidebar to YARC</a> or follow <a
+				href="https://www.stedding.dev/linux/">Stedding’s migration guide</a
+			> to start the import on macOS or Windows.
+		</p>
+
+		<p>
+			YARC installs extensions from the Chrome Web Store. It doesn’t ship Widevine, so you’ll need another
+			browser for Netflix. See the <a href="/arc-for-linux">Linux compatibility notes</a>.
+		</p>
+
+		<h2>Pinned tabs and link previews</h2>
+		<p>
+			We pinned a page, followed a link in the same tab and pressed <kbd>Ctrl+W</kbd>. Clicking the pin took
+			us back to the original page in <a href="/linux/yarc-pin.webp">YARC</a>, <a
+				href="/linux/stedding-pin.webp">Stedding</a
+			>, <a href="/linux/ardia-pin.webp">Ardia</a> and <a href="/linux/magnetite-pin.webp">Magnetite</a>.
 		</p>
 		<p>
-			To try Peek, we held <kbd>Shift</kbd> and clicked the same link.
+			We also tried <kbd>Shift</kbd> plus a click on a link to another page on the same site. <a
+				href="https://ardia.dev/arc/">Ardia lists Peek</a
+			> for this shortcut, but we got a new tab on both X11 and Wayland.
 		</p>
 		<LinuxCaptures
 			name="peek"
-			legend="Where did Geology open?"
+			legend="How do links open?"
 			frames={[
-				['YARC', 'yarc-peek', 'YARC opened Geology over Biology. Esc put us back in the lesson.'],
-				['Stedding', 'stedding-peek', 'Stedding opened a preview with its own toolbar. Esc closed it.'],
-				['Ardia', 'ardia-link', 'Ardia gave Geology a separate tab below the pin. Esc left us on Geology.'],
-				['Magnetite', 'magnetite-peek', 'Magnetite opened Geology over the page. Esc returned us to Biology.']
+				['YARC', 'yarc-peek', 'YARC opened a preview over the current page.'],
+				['Stedding', 'stedding-peek', 'Stedding opened a preview with its own toolbar.'],
+				['Ardia', 'ardia-link', 'Ardia opened a new tab below the pin.'],
+				['Magnetite', 'magnetite-peek', 'Magnetite opened a preview. Escape closed it.']
 			]}
 		/>
-		<p>
-			<a href="https://ardia.dev/arc/">Ardia describes Peek</a> for this shortcut too. We got a new tab with this
-			same-site link on both X11 and Wayland in 0.2.52.
-		</p>
 
-		<h2 id="screen">What can the class see?</h2>
+		<h2 id="screen">Hiding the sidebar</h2>
 		<p>
-			Look at the top edge of the page. We moved the address into the sidebar in both YARC and Ardia. With the
-			sidebar open, YARC shows the name of the Space above Biology. Ardia puts the window controls in a row of
-			their own. Hide the sidebar and both leave just the page and a thin frame.
+			We moved the address bar into the sidebar in YARC and Ardia. In both browsers, <kbd>Ctrl+S</kbd> then hid
+			everything except the page and a narrow frame.
 		</p>
 		<LinuxCaptures
 			name="layout"
-			legend="The same lesson with the sidebar open and hidden"
+			legend="The sidebar in YARC and Ardia"
 			frames={[
-				['YARC open', 'yarc-biology', 'YARC with the address, Space and pinned lesson together on the left.'],
-				[
-					'Ardia open',
-					'ardia-biology',
-					'Ardia with the address in the sidebar, under the window and navigation buttons.'
-				],
-				[
-					'YARC hidden',
-					'yarc-hidden',
-					'After Ctrl+S in YARC, the blue frame stays and the lesson fills the window.'
-				],
-				[
-					'Ardia hidden',
-					'ardia-hidden',
-					'After Ctrl+S in Ardia, the lesson fills the window inside a pink frame.'
-				]
+				['YARC open', 'yarc-open', 'YARC shows the address and the current Space above the pinned tab.'],
+				['Ardia open', 'ardia-open', 'Ardia shows the address below the window controls.'],
+				['YARC hidden', 'yarc-hidden', 'The page fills the window inside a blue frame.'],
+				['Ardia hidden', 'ardia-hidden', 'The page fills the window inside a pink frame.']
 			]}
 		/>
-
-		<h3>YARC</h3>
 		<p>
-			In <a href={repo + '/releases/tag/v0.4.26'}>YARC 0.4.26</a>, <kbd>Ctrl+S</kbd> hid our tabs. The address bar
-			was still there. We turned on <strong>Address in the sidebar</strong> under Settings → General and tried again
-			with four tabs open. This time, only the lesson remained.
+			In YARC, go to Settings → General and turn on <strong>Address in the sidebar</strong>. In Ardia, go to
+			Settings → Appearance → Toolbar and set <strong>Address bar</strong> to <strong>In the sidebar</strong>.
 		</p>
 		<LinuxCaptures
-			name="lesson"
-			legend="What happens to the fourth tab?"
+			name="sidebar"
+			legend="Can you hide the whole toolbar in YARC?"
 			frames={[
-				['Before class', 'sidebar', 'Geology is the fourth of four tabs. The address sits above them.'],
-				[
-					'After Ctrl+S',
-					'lesson',
-					'Only the lesson is visible. Press Ctrl+S again and Geology is still fourth.'
-				]
+				['Sidebar open', 'sidebar', 'The address bar and tabs share the left side of the window.'],
+				['After Ctrl+S', 'page-only', 'Both disappear. Press Ctrl+S again to bring them back.']
 			]}
 		/>
 		<p>
-			We put YARC’s{' '}
-			<a href={repo + '/blob/v0.4.26/docs/fixtures/StorableSidebar.sample.json'}>sample Arc sidebar</a>{' '}
-			in a folder and ran <strong>Import from Arc → Choose Folder…</strong> on Linux. YARC reported{' '}
-			<a href="/linux/import.webp">two Spaces, six pinned tabs and three favorites</a>. After a restart, we
-			found the Project X and Reading folders in their respective Spaces. We didn’t test passwords or history. <a
-				href="/arc-for-linux#move">Bring your own Arc folder</a
+			<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11">Stedding 0.7.11</a> kept{
+				' '
+			}
+			<a href="/linux/stedding.webp">the site icons</a> visible. <a
+				href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.34">Magnetite 0.0.34</a
+			> hid the sidebar and <a href="/linux/magnetite.webp">kept the top bar</a>.
+		</p>
+		<p>
+			<a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">Zen 1.27.1b</a> also <a
+				href="/linux/zen.webp">kept the top bar</a
+			> in Compact Mode. With <a href="/linux/zen-setting.webp">Hide both</a> selected, Zen hid both bars for a{
+				' '
+			}
+			<a href="/linux/zen-local.webp">local file</a> but kept the address visible for a <a
+				href="/linux/zen-both.webp">page served on localhost</a
+			>. See <a href="https://docs.zen-browser.app/user-manual/compact-mode">Compact Mode</a> and <a
+				href="https://docs.zen-browser.app/user-manual/extensions">Firefox add-ons</a
 			>.
 		</p>
-		<p>
-			YARC uses Chromium through Electron and installs extensions from the Chrome Web Store. On Linux you need
-			x86-64. Use APT on Debian, Ubuntu or Mint, or <code>yarc-update</code> with the Arch package. The AppImage
-			tells you when to download a replacement. YARC doesn’t ship Widevine, so keep another browser for Netflix.
-		</p>
 
-		<h3>Stedding</h3>
+		<h2 id="ardia-windows">Maximizing Ardia on Linux</h2>
 		<p>
-			In <a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11">Stedding 0.7.11</a
-			>,{' '}
-			<kbd>Ctrl+S</kbd> hid the titles but left <a href="/linux/stedding.webp">a strip of icons</a>. That’s
-			handy if you want to switch tabs while presenting. The icons can still tell the class which sites are
-			open.
-		</p>
-		<p>
-			Stedding runs Chrome extensions. Its Debian and RPM packages add repositories so you can update with the
-			rest of your system. Its{' '}
-			<a href="https://www.stedding.dev/linux/">Arc migration instructions</a> start on the old Mac or Windows PC.
-			You then export or sync the Spaces to Linux.
-		</p>
-
-		<h3 id="ardia-windows">Ardia</h3>
-		<p>
-			To get the layout above in Ardia 0.2.52, open Settings → Appearance → Toolbar and set{' '}
-			<strong>Address bar</strong> to <strong>In the sidebar</strong>.
-		</p>
-		<p>
-			Before moving your tabs, check your Linux desktop session. We tried{' '}
-			<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">0.2.52</a> and{' '}
-			<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a>.
-			Both hid the sidebar and reopened a closed tab. Maximizing the window gave different results on X11 and
-			Wayland.
-		</p>
-		<p>
-			Look at the purple square in the bottom right. On X11, we restored the window to a smaller size and
-			maximized it again. The window manager reported 1440 × 900, but the right and bottom edges were cut off.
-			The square disappeared on all three attempts in each build. On Wayland it stayed visible all six times.
+			We tested <a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">Ardia 0.2.52</a> and <a
+				href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a
+			>. On X11, maximizing the window clipped the bottom and right edges on all three attempts per build. On
+			Wayland the purple square in the corner stayed visible every time.
 		</p>
 		<LinuxCaptures
 			name="ardia"
@@ -153,84 +126,33 @@ import { repo } from '@/lib/site.ts';
 			points to Nightly. Read the <a href="https://ardia.dev/docs/install">channel guide</a> before switching a
 			profile between Stable and Nightly.
 		</p>
-		<h3>Magnetite</h3>
-		<p>
-			<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.34">Magnetite 0.0.34</a>{' '}
-			brought back the closed lesson and <a href="/linux/magnetite.webp">hid the sidebar</a> with{' '}
-			<kbd>Ctrl+S</kbd>. We couldn’t confirm a size change with <kbd>Alt+F10</kbd>. Its Debian and RPM
-			packages take system updates. A recent{' '}
-			<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.23">Wayland fix</a>{' '}
-			addressed full-screen pages.
-		</p>
 
-		<h3>Zen</h3>
+		<h2 id="method">How to repeat the tests</h2>
 		<p>
-			<a href="https://zen-browser.app/">Zen</a> has its own take on familiar habits. You can group tabs into Workspaces,
-			open a link in Glance and tuck the controls away in Compact Mode. Zen uses{' '}
-			<a href="https://docs.zen-browser.app/user-manual/extensions">Firefox add-ons</a>. If your class depends
-			on an extension from the Chrome Web Store, check for a Firefox version first.
+			We started with the 25 Linux entries on <a href="https://byearc.com/">byearc</a> on 23 December 2026 and added
+			Melon. We ran 21 browsers in isolated profiles on Zorin OS 18.2 (x86-64) with software graphics, Mutter 46.2
+			and a virtual 1440 × 900 display. The screenshots show sample pages. The download below uses a new example
+			to repeat the same checks. We ran the tests offline using a local server.
 		</p>
 		<p>
-			<a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">Zen 1.27.1b</a> kept the passage in
-			view when we returned from the second lesson. <kbd>Ctrl+S</kbd> put us in{' '}
-			<a href="/linux/zen.webp">Compact Mode with the top bar visible</a>. We also tried{' '}
-			<a href="https://docs.zen-browser.app/user-manual/compact-mode">Multiple toolbars</a> with{' '}
-			<a href="/linux/zen-setting.webp">Hide both selected</a>. Zen{' '}
-			<a href="/linux/zen-local.webp">hid both bars</a> when we opened the lesson as a file. When we served it from
-			localhost, <a href="/linux/zen-both.webp">the address stayed visible</a>. If you teach web development,
-			try the exact page you plan to show.
-		</p>
-		<p>
-			Zen also offers Linux ARM64 builds and a package on <a href="https://zen-browser.app/download/"
-				>Flathub</a
-			>. <a href="/vs/zen">Compare YARC and Zen</a>.
-		</p>
-		<h2 id="method">Try it with your own desktop</h2>
-		<p>
-			We checked everyday Linux behavior across 21 browsers. Find brought the passage into view in all 21. In
-			20, <kbd>Ctrl+Shift+T</kbd> brought back the second lesson. We added the pinned tab and link preview tests
-			for YARC, Stedding, Ardia and Magnetite.
-		</p>
-		<p>
-			<a download="lesson.html" href={'data:text/html;charset=utf-8,' + encodeURIComponent(lesson)}
-				>Download the two lessons</a
-			>{' '}
-			as one HTML file. Open it locally in a fresh browser profile. This copy uses a local link in place of our
-			test server.
+			<a download="test-pages.html" href={'data:text/html;charset=utf-8,' + encodeURIComponent(testPages)}
+				>Download the test pages</a
+			> and open the file in a fresh browser profile. The download uses two views in one file, so link previews
+			may differ from those on a website.
 		</p>
 		<ol>
 			<li>
-				Click the page, press <kbd>Ctrl+F</kbd> and type <strong>kingfisher</strong>. Does the sentence come
-				into view?
+				Use <kbd>Ctrl+F</kbd> to find “horizon”. All 21 browsers scrolled to the match in our search test.
 			</li>
 			<li>
-				Press <kbd>Esc</kbd>. Use <kbd>Alt+F10</kbd> twice to switch window sizes. Can you still see the purple
-				square at the bottom right?
+				Press <kbd>Esc</kbd>, then <kbd>Alt+F10</kbd> twice. Check the purple square in the bottom right.
 			</li>
 			<li>
-				Go back to the top. Open “Next lesson” in a new tab, close it with <kbd>Ctrl+W</kbd> and try <kbd
-					>Ctrl+Shift+T</kbd
-				>. Does Geology come back?
+				Open “Next page” in a new tab. Close it and press <kbd>Ctrl+Shift+T</kbd>. In our tests, 20 browsers
+				restored the tab.
 			</li>
-			<li>
-				With the pointer over the page, try <kbd>Ctrl+S</kbd> or the sidebar shortcut. Tangent uses <kbd
-					>Ctrl+B</kbd
-				>. Check what someone watching your screen could read.
-			</li>
+			<li>Try the sidebar shortcut. Check which controls stay visible.</li>
 		</ol>
-		<p>
-			We started with the 25 Linux entries on <a href="https://byearc.com/">byearc</a> on 23 December 2026 and added
-			Melon. We counted Ardia once, even though we ran two versions. We used the published Linux binaries, unpacked
-			in isolation on Zorin OS 18.2, with software graphics, Mutter 46.2 and a virtual 1440 × 900 display. The lessons
-			ran on localhost with no outside network access. We sent keyboard and mouse input, recorded what the page
-			loaded and checked screenshots.
-		</p>
-		<p>
-			For the extra tests, pin Biology from the tab menu. Follow “Next lesson” in that tab, close it and click
-			the pin. Then hold <kbd>Shift</kbd> as you click the link and try <kbd>Esc</kbd>. Our test used two
-			pages on the same site. The download switches lessons inside a single file, so your browser may handle
-			that link differently.
-		</p>
 		<p>
 			We ran the main exercise on X11, skipping Ardia’s onboarding with <code>--no-onboarding</code>. We
 			repeated the window check three times per session on X11 and nested Wayland for both Ardia builds and
@@ -241,10 +163,10 @@ import { repo } from '@/lib/site.ts';
 			>).
 		</p>
 		<p class="note">
-			These short tests show what was visible in the browser window. We didn’t use a physical projector,
-			install extensions, test sync or measure stability over a workweek. Package and update details come from
-			the projects’ release files and guides. If you see a different result, <a
-				href="https://github.com/yenebeb/yarc-site/issues">tell us your version, desktop and steps</a
+			These short tests show what was visible in the browser window. We didn’t install extensions, test sync
+			or measure stability over a workweek. Package and update details come from the projects’ release files
+			and guides. If you see a different result, <a href="https://github.com/yenebeb/yarc-site/issues"
+				>tell us your version, desktop and steps</a
 			>.
 		</p>
 	</details>
@@ -278,8 +200,8 @@ import { repo } from '@/lib/site.ts';
 		<h2 id="arm">Which browsers run on Linux ARM64?</h2>
 		<p>
 			Zen, Stedding, Ardia, Magnetite, myArc, Camber, Yalqen and the Blanc Chromium beta offered Linux ARM64
-			packages in the releases linked above. YARC runs on Apple silicon and Windows on Arm, but Linux packages
-			are x86-64 only. We checked the download files. All our hands-on tests used x86-64.
+			packages when we checked. YARC runs on Apple silicon and Windows on Arm, but Linux packages are x86-64
+			only. We only tested the x86-64 builds.
 		</p>
 	</details>
 	<details>
@@ -321,7 +243,7 @@ import { repo } from '@/lib/site.ts';
 		}
 
 		<h2 id="other">Five browsers outside the hands-on results</h2>
-		<p>We checked these five downloads but couldn’t run the lessons.</p>
+		<p>We checked these five downloads but couldn’t finish the tests.</p>
 		<ul class="limits">
 			<li id="bay" data-browser="Bay">
 				<a href="https://github.com/krishkalaria12/bay/releases/tag/linux-v1.1.3">Bay 1.1.3</a> opened. We couldn’t

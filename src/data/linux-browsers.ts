@@ -12,7 +12,7 @@ export const fieldNotes = [
 				name: 'Compass',
 				version: '20261222.2244',
 				source: 'https://github.com/Compass-Browser/Compass/releases/tag/v20261222.2244',
-				note: 'Ctrl+S hid the sidebar. The first lesson returned to the top after we closed Find. This prerelease offers a tarball and Flatpak.'
+				note: 'Ctrl+S hid the sidebar. The first page returned to the top after we closed Find. This prerelease offers a tarball and Flatpak.'
 			},
 			{
 				name: 'Tangent',
@@ -36,13 +36,13 @@ export const fieldNotes = [
 				name: '1zero',
 				version: '2.1.3',
 				source: 'https://www.1zero.app/browser',
-				note: 'Reopening the tab worked and triggered an achievement that covered the lesson. Something to check before you present.'
+				note: 'Reopening the tab worked and triggered an achievement that covered the page.'
 			},
 			{
 				name: 'Nova',
 				version: '1.5.3',
 				source: 'https://github.com/unitybtw/nova-browser/releases/tag/v1.5.3',
-				note: 'We ran the Debian build. The second lesson reopened in a horizontal tab strip. The address and tab titles were still on screen after Ctrl+S.'
+				note: 'We ran the Debian build. The second tab reopened in a horizontal tab strip. The address and tab titles were still on screen after Ctrl+S.'
 			},
 			{
 				name: 'Pola',
@@ -60,7 +60,7 @@ export const fieldNotes = [
 				name: 'Swell',
 				version: '0.55.0-alpha',
 				source: 'https://github.com/ivantacca/swell/releases/tag/v0.55.0-alpha',
-				note: 'Ctrl+Shift+T opened a command bar. The second lesson stayed closed in our test. Swell lists tab restore among its features.'
+				note: 'Ctrl+Shift+T opened a command bar. The second tab stayed closed in our test. Swell lists tab restore among its features.'
 			}
 		]
 	},
@@ -89,7 +89,7 @@ export const fieldNotes = [
 				name: 'Ressac',
 				version: '0.1.43',
 				source: 'https://github.com/kodolaHQ/Ressac/releases/tag/v0.1.43',
-				note: 'The AppImage opened the lesson with a sidebar and a bottom search bar. The match was still in view when we returned to the tab.'
+				note: 'The AppImage opened the page with a sidebar and a bottom search bar. The match was still in view when we returned to the tab.'
 			},
 			{
 				name: 'Sval',
@@ -107,7 +107,7 @@ export const fieldNotes = [
 				name: 'Yalqen',
 				version: '0.5.32',
 				source: 'https://github.com/YSamed/yalqen/releases/tag/v0.5.32',
-				note: 'The AppImage restored the second lesson. The save dialog offered an offline copy. Both x64 and ARM64 builds are available.'
+				note: 'The AppImage restored the second tab. The save dialog offered an offline copy. Both x64 and ARM64 builds are available.'
 			}
 		]
 	}
