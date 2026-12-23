@@ -1,0 +1,76 @@
+---
+import { frames, stars } from '@/data/frames.json';
+const { postcard = false } = Astro.props;
+const asset = (name: string) => `/harbour/${name}.svg`;
+const views = postcard ? frames.filter((f) => f.id === 'night') : frames;
+---
+
+{
+	views.map(({ id, captain, birds, ships }) => {
+		const night = id === 'night';
+		return (
+			<div class={'view ' + id}>
+				<img class="plate heavens" src={asset('sky-' + id)} alt="" draggable="false" />
+				<div class="mist" />
+				<img class="orb" src={asset(night ? 'moon' : 'sun')} alt="" draggable="false" />
+				{night && (
+					<svg class="constellations" viewBox="-252 -152 504 304" fill="currentColor" aria-hidden="true">
+						<g opacity=".82" transform="rotate(-164)">
+							{stars.map(([x, y]) => (
+								<circle cx={x} cy={y} r="1.65" />
+							))}
+						</g>
+						<path d="M0-10C1-2 1-1 6 0C1 1 1 2 0 7C-1 2-1 1-6 0C-1-1-1-2 0-10Z" />
+					</svg>
+				)}
+				{birds && <img class="gulls" src={asset('gulls')} alt="" draggable="false" />}
+				<div class="coast">
+					<img class="plate" src={asset('bay-' + id)} alt="" draggable="false" />
+					<img class="plate" src={asset('shore-' + id)} alt="" draggable="false" />
+					{night &&
+						['neighbours', 'home'].map((name) => (
+							<img class="plate" src={asset(name)} alt="" draggable="false" />
+						))}
+				</div>
+				<div class="waters">
+					{!postcard && <img class="plate shimmer" src={asset('ripples')} alt="" draggable="false" />}
+					<img class="glint" src={asset(night ? 'path-night' : 'path-sunset')} alt="" draggable="false" />
+					{ships.map(({ index, left, waterline, scale, opacity, facingLeft, wake, foam }) => {
+						const hull = wake
+							? 'sailing-' + (index + 1)
+							: 'boat-' + (index + 1) + (night ? '-night' : '-sunset');
+						// Map the 1586 x 992 illustration to the water below its 644px horizon.
+						const style = {
+							'--x': left / 15.86 + '%',
+							'--y': (waterline - 644) / 3.48 + '%',
+							'--size': (256 * scale) / 15.86 + '%',
+							'--face': facingLeft ? -1 : 1,
+							'--phase': -1.4 * index + 's',
+							opacity
+						};
+						return (
+							<div class="boat" style={style}>
+								<div>
+									{foam > 0.008 && !postcard && (
+										<img
+											class="foam"
+											src={asset(facingLeft ? 'wake-in-breeze' : 'wake-out-breeze')}
+											alt=""
+											draggable="false"
+										/>
+									)}
+									<img class="hull" src={asset(hull)} alt="" draggable="false" />
+								</div>
+							</div>
+						);
+					})}
+				</div>
+				<div class="dock">
+					<img class="plate" src={asset('pier-' + id)} alt="" draggable="false" />
+					{night && <img class="plate" src={asset('lantern-night')} alt="" draggable="false" />}
+					<img class="captain" src={asset(captain + (postcard ? '' : '-breeze'))} alt="" draggable="false" />
+				</div>
+			</div>
+		);
+	})
+}

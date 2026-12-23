@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import questions from '@/data/questions.json';
+const ai = questions[questions.length - 1];
+---
+
+<section id="faq" aria-labelledby="faqtitle">
+	<h2 id="faqtitle">Good to <em>know.</em></h2>
+	<div class="questions">
+		{
+			questions.slice(0, -1).map(({ id, q, paragraphs, link }) => (
+				<details id={id}>
+					<>
+						<summary>
+							{q} <Icon name="plus" />
+						</summary>
+						<div class="answer">
+							{paragraphs.map((line, i) => (
+								<p>
+									{line}
+									{link && i === paragraphs.length - 1 && (
+										<a href={link[0]}>
+											{' '}
+											{link[1]} <Icon name="external" />
+										</a>
+									)}
+								</p>
+							))}
+						</div>
+					</>
+				</details>
+			))
+		}
+		<details id="ai">
+			<summary>{ai.q} <Icon name="plus" /></summary><div class="answer">
+				<p>{ai.paragraphs[0]}</p>
+				<div class="lab" role="group" aria-label="Interactive example of access in the Travel Space">
+					<div class="labtop"><span><Icon name="spark" /> AI demo</span><span>Travel Space</span></div>
+					<div class="ask">“Which day should I hike this weekend? Show the forecast next to my guide.”</div>
+					<div class="level" role="group" aria-label="Choose what the sample app can do in Travel">
+						<button type="button" aria-pressed="true">Nothing</button>
+						<button type="button" aria-pressed="false">Read</button>
+						<button type="button" aria-pressed="false">Act</button>
+					</div>
+					<div class="reply" aria-live="polite">
+						<p>The app can’t see the tabs in Travel. This is how every Space starts.</p>
+						<p hidden>
+							Saturday looks best at 20°C with sun. The app can read both tabs, but can’t rearrange them.
+						</p>
+						<p hidden>Saturday is sunny at 20°C. The app puts the forecast and guide side by side in YARC.</p>
+					</div>
+					<div class="labfoot">
+						<span>Example only · No app connected</span><button
+							type="button"
+							hidden
+							class="hold"
+							aria-pressed="false"><Icon name="pause" /> <span>Pause</span></button
+						>
+					</div>
+					<button
+						type="button"
+						class="enlarge sample"
+						aria-haspopup="dialog"
+						aria-label="Enlarge the Travel example"
+						><img
+							width="1120"
+							height="700"
+							src="/tour/travelsunset.webp"
+							loading="lazy"
+							alt="Travel with no app connected."
+						/><span><Icon name="zoom" /></span></button
+					>
+				</div>
+				<p>
+					Connected apps share permissions. An app can send what it reads to its provider. With <strong
+						>Act</strong
+					>, it can use sites where you’re signed in. You can pause, send a note or stop access. <a
+						href="https://github.com/yenebeb/yarc/blob/main/docs/agents.md"
+						target="_blank"
+						rel="noopener">Connection guide <Icon name="external" /></a
+					>
+				</p>
+				<p>
+					A separate setting, <strong>Hint at AI-written sites</strong>, is on by default. It checks domains
+					against a public list on your computer. It doesn’t analyze the text of a page.
+				</p>
+			</div>
+		</details>
+	</div>
+</section>

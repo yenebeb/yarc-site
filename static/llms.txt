@@ -6,7 +6,7 @@ YARC is an independent project, not affiliated with The Browser Company. It is n
 
 ## Pages
 
-- [Home](https://yarc.app/): what YARC is, your data, features, other browsers that may suit you better
+- [Home](https://yarc.app/): interactive browser tour, a feature guide, migration from Arc and privacy questions
 - [Features](https://yarc.app/features): every feature with a picture
 - [Import from Arc](https://yarc.app/import-from-arc): what moves from Arc to YARC and what doesn't
 - [Arc alternative](https://yarc.app/arc-alternative): Arc's features and their names in YARC, what YARC adds and lacks
@@ -16,14 +16,15 @@ YARC is an independent project, not affiliated with The Browser Company. It is n
 - [Open-source Chromium with Spaces](https://yarc.app/open-source-chromium-arc): licence, engine, extensions, no telemetry, how sync works without a YARC server
 - [Arc Boosts alternative](https://yarc.app/arc-boosts-alternative): Bends, and how Arc's Boosts import as Bends
 - [Compare browsers](https://yarc.app/vs): YARC next to Zen, Dia, Ardia and Cra at a glance, with links to each comparison
-- [YARC vs Zen](https://yarc.app/vs/zen): comparison table with sources, as of December 2026
-- [YARC vs Dia](https://yarc.app/vs/dia): comparison table with sources, as of December 2026
-- [YARC vs Ardia](https://yarc.app/vs/ardia): comparison table with sources, as of December 2026
-- [YARC vs Cra](https://yarc.app/vs/cra): comparison table with sources, as of December 2026
+- [YARC vs Zen](https://yarc.app/vs/zen): comparison with sources, as of December 2026
+- [YARC vs Dia](https://yarc.app/vs/dia): comparison with sources, as of December 2026
+- [YARC vs Ardia](https://yarc.app/vs/ardia): comparison with sources, as of December 2026
+- [YARC vs Cra](https://yarc.app/vs/cra): comparison with sources, as of December 2026
 - [What's new](https://yarc.app/whats-new): release notes of the latest versions, with dates
 - [Questions](https://yarc.app/faq)
 - [Download](https://yarc.app/download): installers for macOS, Windows and Linux, and how to install
 - [Privacy](https://yarc.app/privacy.html)
+- [Terms](https://yarc.app/terms.html)
 
 ## Source
 

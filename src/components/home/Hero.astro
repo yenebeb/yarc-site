@@ -1,0 +1,149 @@
+---
+import Icon from './Icon.astro';
+import { systems } from '@/lib/downloads.ts';
+import { latest } from '@/lib/site.ts';
+import Clock from './Clock.astro';
+import Harbour from './Harbour.astro';
+---
+
+<section class="hero" id="top" aria-labelledby="headline">
+	<div class="intro">
+		<div class="scene" aria-hidden="true"><Harbour /></div>
+		<header>
+			<a class="brand" href="#top" aria-label="YARC home"
+				><span class="mark"><img id="appmark" src="/tour/1745.png" alt="" /></span>YARC</a
+			>
+			<nav id="navigation" aria-label="Main">
+				<a href="#features">Features</a><a href="#arc">Move from Arc</a><a href="#faq">FAQ</a>
+			</nav>
+			<div class="tools">
+				<a
+					class="repo"
+					href="https://github.com/yenebeb/yarc"
+					aria-label="YARC on GitHub"
+					target="_blank"
+					rel="noopener"><Icon name="git" /> <span>GitHub</span> <Icon name="external" /></a
+				>
+				<Clock compact />
+				<button type="button" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"
+					><Icon name="bars" /></button
+				>
+			</div>
+		</header><p id="secret" role="status" hidden>
+			<strong>Yen Arc</strong> — you found it. Built by Yen, so it's Yen's Arc too.
+		</p>
+		<div class="pitch">
+			<h1 id="headline">A browser <em>no one</em> will <span>take away from you.</span></h1>
+			<p>
+				YARC is a free, open-source browser with vertical tabs, <br />Spaces and split view. No account. No
+				telemetry.
+			</p>
+			<div class="actions">
+				<div class="chooser">
+					<button class="cta" aria-expanded="false" aria-controls="options"
+						><Icon name="down" /> Download YARC</button
+					>
+					<div id="options" hidden>
+						<strong>Download YARC <span data-version></span></strong>
+						{
+							systems.map(({ icon, name, installers }) => (
+								<div>
+									<Icon name={icon} />
+									<b>{name}</b>
+									{installers.map((file) => (
+										<a href={latest} data-asset={file.suffix}>
+											{file.label}
+										</a>
+									))}
+								</div>
+							))
+						}
+						<small><a href="/download">Install help and package managers</a></small>
+						<a href="https://github.com/yenebeb/yarc/releases/latest"
+							>Latest release on GitHub <Icon name="external" /></a
+						>
+					</div>
+				</div>
+				<button class="tour" type="button" aria-controls="features"
+					><Icon name="play" /> <span>Take a tour</span></button
+				>
+			</div>
+			<div class="systems">
+				<span><Icon name="apple" /> macOS</span><span><Icon name="win" /> Windows</span><span
+					><Icon name="linux" /> Linux</span
+				>
+			</div>
+		</div>
+	</div>
+	<div class="theater" tabindex="-1" id="features" role="region" aria-label="YARC browser tour">
+		<button
+			type="button"
+			class="screen enlarge"
+			aria-haspopup="dialog"
+			aria-label="Enlarge the current browser screenshot"
+		>
+			<img
+				fetchpriority="high"
+				src="/tour/travelsunset.webp"
+				width="1120"
+				height="700"
+				alt="YARC’s Travel Space with saved places, train tickets and a guide to the Dolomites."
+			/>
+			<img
+				loading="lazy"
+				src="/tour/buscar.webp"
+				width="1120"
+				height="700"
+				alt="Searching for weather in the command bar finds the open tab for Ortisei."
+				hidden
+			/>
+			<img
+				loading="lazy"
+				src="/tour/peek.webp"
+				width="1120"
+				height="700"
+				alt="A Peek card with the weather in Ortisei over the travel guide."
+				hidden
+			/>
+			<img
+				loading="lazy"
+				src="/tour/doble.webp"
+				width="1120"
+				height="700"
+				alt="The trail guide and the forecast side by side in split view."
+				hidden
+			/>
+			<img
+				loading="lazy"
+				src="/tour/harboursunset.webp"
+				width="1120"
+				height="700"
+				alt="The Harbour start page with Captain on the pier and fishing boats coming home at sunset."
+				hidden
+			/>
+			<span><Icon name="zoom" /></span>
+		</button>
+		<div class="scenes" role="group" aria-label="Choose a feature">
+			<button aria-pressed="true"><Icon name="stack" /> <span>Spaces</span></button>
+			<button aria-pressed="false"><Icon name="search" /> <span>Command bar</span></button>
+			<button aria-pressed="false"><Icon name="peek" /> <span>Peek</span></button>
+			<button aria-pressed="false"><Icon name="split" /> <span>Split view</span></button>
+			<button aria-pressed="false"><Icon name="home" /> <span>Start page</span></button>
+			<button id="control" hidden aria-label="Pause tour"><Icon name="pause" /></button>
+		</div>
+		<div class="captions" aria-live="polite">
+			<p>Give each trip, project or job its own sidebar. Pin the tabs you need most.</p>
+			<p hidden>Type “weather” to jump to the forecast you already have open.</p>
+			<p hidden>Shift-click a link for a quick look. Press Escape to return to your guide.</p>
+			<p hidden>Check the forecast alongside the trail guide. Put up to four tabs in one view.</p>
+			<p hidden>Harbour · Captain watches the boats return as the sun sets.</p>
+		</div>
+		<div class="hours" hidden>
+			<div class="landscapes" role="group" aria-label="Choose your Space background">
+				<button data-backdrop="sea" aria-pressed="false">The Sea</button>
+				<button data-backdrop="harbour" aria-pressed="true">Harbour</button>
+			</div>
+			<Clock />
+		</div>
+	</div>
+</section>

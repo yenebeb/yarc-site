@@ -26,6 +26,7 @@ body {
 }
 
 nav, main, footer {
+  overflow-wrap: anywhere;
   max-width: 720px;
   margin: 0 auto;
 }

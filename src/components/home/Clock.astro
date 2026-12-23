@@ -1,0 +1,24 @@
+---
+import { frames } from '@/data/frames.json';
+import Icon from './Icon.astro';
+const { compact = false } = Astro.props;
+const names = ['Morning', 'Noon', 'Sunset', 'Night'];
+const icons = ['rise', 'sun', 'set', 'moon'];
+---
+
+<div class="clock" role="group" aria-label={compact ? 'Harbour light' : 'Start page light'}>
+	{
+		frames.map(({ id }, i) => (
+			<button
+				type="button"
+				data-at={id}
+				aria-pressed={id === 'sunset'}
+				title={names[i]}
+				aria-label={names[i]}
+			>
+				<Icon name={icons[i]} />
+				{!compact && <span>{names[i]}</span>}
+			</button>
+		))
+	}
+</div>

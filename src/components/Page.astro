@@ -1,0 +1,94 @@
+---
+import Head from './Head.astro';
+import { repo, pages, more, related as relatedPages, breadcrumbs } from '@/lib/site.ts';
+
+import '@/lib/site.css';
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	name: string;
+	chip?: string;
+	heading: string;
+	lede: string;
+	ld?: object[];
+	related?: string[];
+	parent?: [string, string];
+}
+const { title, description, path, name, chip, heading, lede, ld = [], related = [], parent } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head><Head {title} {description} {path} ld={[breadcrumbs(name, path, parent), ...ld]} /></head><body>
+		<div class="doc">
+			<nav class="band">
+				<div class="wrap row">
+					<a class="mark" href="/"><img src="/icon.svg" alt="" width="32" height="32" />YARC</a>
+					{
+						pages.map(([href, label]) => (
+							<a {href} aria-current={href === path ? 'page' : undefined}>
+								{label}
+							</a>
+						))
+					}
+					<a href={repo}>GitHub</a>
+				</div>
+			</nav>
+
+			<header class="band">
+				<div class="wrap">
+					<h1>{chip && <span class="chip">{chip}</span>}{heading}</h1>
+					<p class="lede">{lede}</p>
+				</div>
+			</header>
+
+			<main>
+				<slot />
+				{
+					related.length > 0 && (
+						<section class="band">
+							<div class="wrap">
+								<h2>Related pages</h2>
+								<ul class="grid">
+									{relatedPages(related).map(([href, label, blurb]) => (
+										<li>
+											<h3>
+												<a {href}>{label}</a>
+											</h3>
+											<p>{blurb}</p>
+										</li>
+									))}
+								</ul>
+							</div>
+						</section>
+					)
+				}
+			</main>
+
+			<section class="band closing">
+				<div class="wrap">
+					<h2>Step aboard.</h2>
+					<div class="cta">
+						<a class="btn main" href="/download">Download YARC</a>
+						<a class="btn" href={repo}>Read the source</a>
+					</div>
+				</div>
+			</section>
+
+			<footer class="band">
+				<div class="wrap row">
+					<span
+						>YARC, say it like a pirate. Made by one person in their spare time. GPL-3.0-or-later. Not
+						affiliated with The Browser Company; "Arc" is their trademark.</span
+					>
+					<span class="links">
+						{[...pages, ...more].map(([href, label]) => <a {href}>{label}</a>)}
+						<a href="/privacy.html">Privacy</a>
+						<a href="/terms.html">Terms</a>
+					</span>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,7 @@
+static/
+pnpm-lock.yaml
+.astro/
+dist/
+test-results/
+playwright-report/
+.vercel/

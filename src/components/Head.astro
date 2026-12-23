@@ -1,0 +1,38 @@
+---
+import { site } from '@/lib/site.ts';
+import '@/styles/fonts.css';
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	ld?: object[];
+}
+const { title, description, path, ld = [] } = Astro.props;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={site + path} />
+<link rel="icon" href="/icon.svg" />
+<link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="YARC Browser" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={site + path} />
+<meta property="og:image" content={site + '/og.png'} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="YARC Browser on its Harbour background at sunset" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={site + '/og.png'} />
+<meta name="twitter:image:alt" content="YARC Browser on its Harbour background at sunset" />
+<meta name="twitter:card" content="summary_large_image" />
+{
+	ld.map((data) => (
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+	))
+}
