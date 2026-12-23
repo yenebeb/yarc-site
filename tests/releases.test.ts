@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadReleases } from '../src/lib/releases.ts';
+import { desktopRelease, loadReleases } from '../src/lib/releases.ts';
 import { installers } from '../src/lib/downloads.ts';
 
 const tag_name = 'v1.2.3';
@@ -62,4 +62,23 @@ test('publishes stable releases with curated notes, then human titles if the cha
 test('allows the release archive link to render if the API is rate limited', async (t) => {
 	t.mock.method(console, 'warn', () => {});
 	assert.deepEqual(await loadReleases(async () => new Response(null, { status: 429 })), []);
+});
+
+test('only credits a joint release when all six official packages match its public tag', async () => {
+	const full = { ...release, assets, draft: false, prerelease: false };
+	const read = (data: unknown) => desktopRelease(async () => Response.json(data));
+	assert.deepEqual(await read(full), { version: '1.2.3', date: '2026-12-22', url: release.html_url });
+	for (const missing of assets) {
+		assert.equal(await read({ ...full, assets: assets.filter((file) => file !== missing) }), undefined);
+	}
+	for (const change of [
+		{ draft: true },
+		{ prerelease: true },
+		{ tag_name: 'v1.2.4' },
+		{ published_at: null },
+		{ published_at: 'invalid' }
+	]) {
+		assert.equal(await read({ ...full, ...change }), undefined);
+	}
+	assert.equal(await desktopRelease(async () => new Response(null, { status: 429 })), undefined);
 });

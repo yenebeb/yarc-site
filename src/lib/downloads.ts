@@ -37,13 +37,13 @@ interface Asset {
 	name: string;
 	browser_download_url: string;
 }
-interface Release {
+export interface InstallerRelease {
 	tag_name: string;
 	assets: Asset[];
 }
 
 // Keep the link to GitHub's latest release if an installer is missing or unexpected.
-export function installers({ tag_name: version, assets }: Release) {
+export function installers({ tag_name: version, assets }: InstallerRelease) {
 	const links = new Map<string, string>();
 	if (typeof version !== 'string' || !/^v\d+\.\d+\.\d+$/.test(version) || !Array.isArray(assets))
 		return links;

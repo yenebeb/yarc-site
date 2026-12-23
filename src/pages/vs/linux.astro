@@ -1,0 +1,273 @@
+---
+import Page from '@/components/Page.astro';
+import { repo, site } from '@/lib/site.ts';
+
+const path = '/vs/linux';
+const headline = 'Which Arc alternatives run on Linux?';
+const description =
+	'Compare eight Arc-style browsers on Linux. Check desktop releases, Chrome extensions, ARM builds, package managers and how updates reach you.';
+const article = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline,
+	description,
+	mainEntityOfPage: site + path,
+	image: site + '/tour/doble.webp',
+	author: { '@type': 'Organization', name: 'YARC Browser', url: site + '/' },
+	dateModified: '2026-12-23',
+	inLanguage: 'en'
+};
+---
+
+<Page
+	title="Arc alternatives for Linux | Eight browsers compared"
+	{description}
+	{path}
+	name="Arc alternatives for Linux"
+	chip="Linux field guide · 23 December 2026"
+	parent={['Compare browsers', '/vs']}
+	heading="Which Arc alternatives"
+	lede="YARC, Zen, Stedding, Ardia and Tarn all have Linux packages. Alerse offers an older build. Cra and Dia don’t list a Linux download. The differences show up when you need a particular extension or the next update."
+	ld={[article]}
+	related={['/arc-for-linux', '/migrate-from-arc', '/vs/zen', '/vs/ardia']}
+>
+	<em slot="accent"> run on Linux?</em>
+	<div class="cta" slot="actions">
+		<a href="#browsers" class="btn">Compare the browsers</a>
+		<a href="#arm">Using Linux on ARM?</a>
+	</div>
+	<figure slot="illustration">
+		<img
+			class="shot"
+			src="/tour/doble.webp"
+			width="1120"
+			height="700"
+			alt="A trail guide and the weather forecast in split view with the YARC sidebar on Linux"
+		/>
+		<figcaption>Two pages, one sidebar. Split view in YARC on Linux.</figcaption>
+	</figure>
+	<article class="band">
+		<div class="wrap reading">
+			<aside>
+				<h2>In this guide</h2>
+				<ul>
+					<li><a href="#yarc">YARC</a></li>
+					<li><a href="#zen">Zen</a></li>
+					<li><a href="#stedding">Stedding</a></li>
+					<li><a href="#ardia">Ardia</a></li>
+					<li><a href="#tarn">Tarn</a></li>
+					<li><a href="#other">Alerse, Cra and Dia</a></li>
+					<li><a href="#arm">Linux on ARM</a></li>
+				</ul>
+			</aside>
+			<div class="story">
+				<p class="opening">
+					You’ve lined up five tabs for a class. You know exactly where the fourth one is. When you plug in
+					the projector, you want to hide the sidebar and show just the page.
+				</p>
+				<p>
+					For years, moving to Linux meant leaving that Arc setup behind. Today you can bring your sidebar
+					with you. The harder question is whether the next update will reach your Linux machine when it
+					reaches your Mac.
+				</p>
+				<p class="note">
+					We make YARC. On 23 December 2026 we checked the projects’ download pages, release files and
+					installation guides. These are the packages and update paths we could verify. We haven’t run the
+					same reliability tests on all eight browsers.
+				</p>
+
+				<h2 id="browsers">What happens after you install it?</h2>
+				<h3 id="yarc">YARC</h3>
+				<p>
+					On a Mac, press <kbd>⌘S</kbd> to hide the sidebar. On Windows or Linux, press <kbd>Ctrl+S</kbd>.
+					Open it again and your pinned tabs are still in place. If you’ve moved to Linux, you can{' '}
+					<a href="/arc-for-linux#move">import a copy of your old Arc folder</a> there, even if Arc no longer opens.
+				</p>
+				<p>
+					YARC uses Chromium through Electron. It runs natively on all three desktops and installs extensions
+					from the Chrome Web Store. Our <a href={repo + '/blob/main/.github/workflows/ci.yml'}>tests</a>{' '}
+					run the app on macOS, Windows and Ubuntu. Our <a
+						href={repo + '/blob/main/.github/workflows/release.yml'}>release process</a
+					>{' '}
+					waits for all three builds. You can see the installers together in{' '}
+					<a href={repo + '/releases/tag/v0.4.26'}>YARC 0.4.26</a>.
+				</p>
+				<p>
+					On Linux you need an x86-64 machine. Updates come through APT on Debian, Ubuntu and Mint, or{' '}
+					<code>yarc-update</code> with the Arch package. If you use the AppImage, the sidebar tells you when to
+					download a replacement. YARC doesn’t ship Widevine, so keep another browser for Netflix.
+				</p>
+				<a href="/arc-for-linux#install">Install YARC on Linux →</a>
+
+				<h3 id="zen">Zen</h3>
+				<p>
+					If you use Firefox add-ons, start here. Zen pairs a vertical sidebar and Workspaces with Firefox.
+					Its <a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">1.27.1b release</a>{' '}
+					includes Linux on both x86-64 and ARM64 alongside macOS and Windows.{' '}
+					<a href="https://zen-browser.app/download/">Zen also offers Flathub</a>, so you can update with
+					Flatpak.
+				</p>
+				<p>
+					Check for a <a href="https://docs.zen-browser.app/user-manual/extensions">Firefox version</a>{' '}
+					of any Chrome extension you depend on. If you find one, you may have little reason to stay on Chromium.
+				</p>
+
+				<h3 id="stedding">Stedding</h3>
+				<p>
+					For Chrome extensions on Fedora, Stedding has a practical advantage. Its RPM adds a repository, so
+					the browser updates with the rest of your system. The Debian package does the same with APT.{' '}
+					<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11">Version 0.7.11</a>{
+						' '
+					}
+					includes Linux x86-64 and ARM64, Windows and macOS.
+				</p>
+				<p>
+					One difference if you’re moving from Arc is where the import happens.{' '}
+					<a href="https://www.stedding.dev/linux/">Stedding’s Linux guide</a> starts on the Mac or Windows PC that
+					had Arc, then moves your Spaces to Linux by export or sync. YARC can read the copied Arc folder on the
+					Linux machine itself.
+				</p>
+
+				<h3 id="ardia">Ardia</h3>
+				<p>
+					Check the update channel before you install. <a href="https://ardia.dev/downloads"
+						>Ardia’s Linux download button</a
+					> points to Nightly, which gets changes early and less testing. Its{' '}
+					<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">0.2.52 release</a> also contains
+					Linux packages for x86-64 and ARM64. The <a href="https://ardia.dev/docs/install">install guide</a>{
+						' '
+					}
+					explains how to select Stable and how updates work on Arch.
+				</p>
+				<p>
+					This distinction matters if the browser holds your work. Ardia says that after trying Nightly you
+					may have to wait for Stable to catch up before it can open your profile. The project merged fixes
+					for <a href="https://github.com/ardia-browser/ardia/pull/6750">keeping an existing Linux profile</a> and{
+						' '
+					}
+					<a href="https://github.com/ardia-browser/ardia/pull/6778">transparent windows</a>.
+				</p>
+				<p>
+					On Linux, pressing <kbd>Ctrl+F</kbd> with a page in focus could open Chromium’s find bar instead of Ardia’s.
+					On 23 December the{' '}
+					<a href="https://github.com/ardia-browser/ardia/pull/15371">proposed fix</a> was still open.
+				</p>
+
+				<h3 id="tarn">Tarn</h3>
+				<p>
+					Tarn uses WebKitGTK on Linux. Its <a
+						href="https://github.com/Quavon-dev/tarn-browser/releases/tag/v0.2.0">0.2.0 release</a
+					>{' '}
+					has Debian, Ubuntu and Fedora packages. The <a href="https://tarnbrowser.com/guides/arc-for-linux"
+						>Linux guide</a
+					>{' '}
+					also lists APT and DNF repositories and an Arch package. Tarn says testing on real desktops is still limited.
+					It lacks Chrome Web Store extensions and sync on Linux.
+				</p>
+
+				<h3 id="other">Alerse, Cra and Dia</h3>
+				<p>
+					<a href="https://alerse.app/">Alerse</a> labels its Linux AppImage as an older release.{' '}
+					<a href="https://crabrowser.app/roadmap">Cra</a> lists Linux as future work.{' '}
+					<a href="https://www.diabrowser.com/">Dia</a> lists macOS and Windows. If your next computer runs Linux,
+					check for a current installer before you move your profile.
+				</p>
+
+				<h2 id="arm">Which browsers run on Linux ARM64?</h2>
+				<p>
+					Zen, Stedding and Ardia have ARM64 Linux downloads in the releases above. YARC has ARM builds for
+					Apple silicon and Windows on Arm. Its Linux packages are x86-64 only.
+				</p>
+				<h2>Before you make the switch</h2>
+				<p>
+					Try your daily routine in a spare profile. Install the extension you rely on, hide the sidebar while
+					sharing a window, reopen your pinned tabs after a restart and check how you’ll get the next update.
+					Keep a copy of your old profile until you’re happy.
+				</p>
+				<p class="note">
+					If a package or update channel has changed, <a href="https://github.com/yenebeb/yarc-site/issues"
+						>send us the release link</a
+					> so we can check it.
+				</p>
+			</div>
+		</div>
+	</article>
+</Page>
+
+<style>
+	.reading {
+		display: grid;
+		grid-template-columns: minmax(160px, 1fr) minmax(0, 72ch);
+		gap: clamp(28px, 6vw, 94px);
+		align-items: start;
+		border-top: 1px solid var(--line);
+		padding-top: clamp(26px, 4vw, 52px);
+	}
+	.reading aside {
+		position: sticky;
+		top: 24px;
+	}
+	.reading aside h2 {
+		font-size: 20px;
+		font-weight: 600;
+	}
+	.reading aside ul {
+		list-style: none;
+	}
+	.reading aside ul:not(.grid) {
+		padding-left: 0;
+	}
+	.reading aside a {
+		text-decoration: none;
+	}
+	.reading a:hover {
+		text-decoration: underline;
+	}
+	.story {
+		font-size: clamp(16px, 1.35vw, 18px);
+		line-height: 1.72;
+	}
+	.story p {
+		color: #c7c4d7;
+	}
+	.story .opening {
+		margin: 0;
+		font:
+			400 clamp(27px, 2.65vw, 38px)/1.24 SerifY,
+			Georgia,
+			serif;
+		color: var(--ink);
+	}
+	.story h2 {
+		margin-top: 1.65em;
+		font-size: clamp(28px, 3vw, 38px);
+	}
+	.story h3 {
+		margin-top: 1.8em;
+		font-size: 25px;
+		color: #ffcb9f;
+	}
+	.story .note {
+		color: var(--muted);
+	}
+	.story a {
+		text-underline-offset: 4px;
+	}
+	.story :is(h2, h3) {
+		scroll-margin-top: 24px;
+	}
+	@media (max-width: 760px) {
+		.reading {
+			display: block;
+		}
+		.reading aside {
+			position: static;
+			margin-bottom: 28px;
+		}
+		.reading aside ul {
+			display: flex;
+			gap: 4px 20px;
+			flex-wrap: wrap;
+		}
+	}
+</style>

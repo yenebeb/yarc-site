@@ -20,10 +20,15 @@ const browsers = [
 		'macOS on Apple silicon, Windows',
 		'An Atlassian account is required'
 	],
-	['Ardia', '/vs/ardia', 'Chromium', 'GPL-3.0', 'macOS; Windows and Linux as nightly builds', 'None'],
+	['Ardia', '/vs/ardia', 'Chromium', 'GPL-3.0', 'macOS, Windows and Linux. Check the update channel', 'None'],
 	['Cra', '/vs/cra', 'Chromium', 'MIT', 'macOS only, plus an iPhone app', 'None']
 ];
 const picks = [
+	[
+		'/vs/linux',
+		'Arc alternatives for Linux',
+		'Compare eight browsers by Linux packages, update channels, extension support and processor architecture.'
+	],
 	[
 		'/vs/zen',
 		'YARC vs Zen',
@@ -37,7 +42,7 @@ const picks = [
 	[
 		'/vs/ardia',
 		'YARC vs Ardia',
-		'Ardia on a Mac if you want a notarized app and streaming sites that play. YARC on Windows and Linux, where Ardia is still a nightly.'
+		'Ardia for a notarized Mac app or Flatpak on Linux. YARC for one release across macOS, Windows and Linux, with a direct import of your Arc folder.'
 	],
 	['/vs/cra', 'YARC vs Cra', 'Cra if all your computers are Macs. YARC if one of them runs Windows or Linux.']
 ];
@@ -52,11 +57,11 @@ const questions = [
 	],
 	[
 		'Which Arc alternatives run on Windows and Linux?',
-		"YARC and Zen have regular releases for macOS, Windows and Linux. Ardia's Windows and Linux builds are nightlies as of December 2026. Dia runs on macOS and Windows. Cra is for the Mac and iPhone."
+		'YARC and Zen have regular releases for macOS, Windows and Linux. Ardia directs Windows and Linux users to Nightly, though its 0.2.52 release also includes Linux packages. Dia runs on macOS and Windows. Cra is for the Mac and iPhone.'
 	],
 	[
 		'Where do these comparisons come from?',
-		"From each browser's own website and repository, read on 22 December 2026. Every comparison page lists its sources, and anything that could not be confirmed there is left out."
+		"From each browser's own website and repository, reviewed on 22–23 December 2026. Each comparison page lists its sources, and anything that could not be confirmed there is left out."
 	]
 ];
 const list = {
@@ -129,9 +134,9 @@ const list = {
 				}
 			</dl>
 			<p class="note">
-				Checked on 22 December 2026 against each browser's own website and repository; the sources are on each
-				comparison page. For many more browsers, <a href="https://byearc.com" rel="noopener">byearc</a> compares
-				about 90 Arc-style browsers feature by feature.
+				We checked the browsers’ websites and repositories on 22–23 December 2026. Each comparison links to
+				its sources. For many more browsers, <a href="https://byearc.com" rel="noopener">byearc</a> compares about
+				90 Arc-style browsers feature by feature.
 			</p>
 		</div>
 	</section>

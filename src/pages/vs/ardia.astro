@@ -9,16 +9,16 @@ const rows = [
 		"Its own Chromium build with Helium's privacy patches, in an app written in Rust. On the Mac it uses WebKit for sites that need it"
 	],
 	['Licence', yarc.licence, "GPL-3.0; Ardia's own source files are Apache 2.0"],
-	['macOS', 'macOS 13+, Apple silicon and Intel', 'macOS 14+, Apple silicon. The Intel build is a nightly'],
+	['macOS', 'macOS 13+, Apple silicon and Intel', 'macOS 14+, with Apple silicon and Intel downloads'],
 	[
 		'Windows',
 		'Windows 10 and 11, x64 and Arm, in every release',
-		'Windows 10 and 11, x64 and Arm, as nightly builds. Ardia calls them an early (alpha) build'
+		'Windows 10 and 11, x64 and Arm. Ardia lists Windows as Nightly.'
 	],
 	[
 		'Linux',
 		'x86-64: AppImage, .deb with an apt repository, Arch package, in every release',
-		'x86-64 nightly builds: tarball, packages for Debian, Fedora and Arch, Flatpak, NixOS'
+		'The downloads page offers Nightly. Release 0.2.52 includes x86-64 and ARM64 Linux packages, including Flatpak and RPM.'
 	],
 	['Extensions', yarc.extensions, 'Chrome Web Store. uBlock Origin is built in'],
 	['Spaces', 'Spaces, each with its own profile', 'Profiles: an Arc space becomes an Ardia profile'],
@@ -65,7 +65,7 @@ const questions = [
 	],
 	[
 		'Which is better on Windows and Linux?',
-		"As of 22 December 2026, Ardia's Windows and Linux builds are nightlies, and Ardia calls the Windows one an early alpha. YARC's Windows and Linux builds are part of every release and are covered by its end-to-end tests. Ardia has more Linux package formats, a Flatpak among them."
+		'Ardia lists Windows as Nightly. On Linux its downloads page also points to Nightly, but Ardia 0.2.52 includes Linux packages and its install guide describes a Stable channel. YARC ships Linux x86-64 and Windows alongside macOS. Ardia also offers Linux ARM64 and Flatpak.'
 	],
 	[
 		'Which is better on a Mac?',
@@ -80,10 +80,11 @@ const questions = [
 
 <Versus
 	other="Ardia"
+	checked="23 December 2026"
 	path="/vs/ardia"
 	title="YARC Browser vs Ardia, compared (December 2026)"
-	description="YARC and Ardia are open-source Chromium browsers for Arc users. Ardia is strongest on the Mac; its Windows and Linux builds are nightlies. With sources."
-	lede="Two open-source, Chromium-based browsers made for people leaving Arc. Neither needs an account, and both sync without a server of their own. They differ in where they are finished and in what they send home."
+	description="YARC and Ardia are open-source Chromium browsers for Arc users. Compare desktop releases, Linux packages, Arc imports and extensions."
+	lede="Two open-source, Chromium-based browsers made for people leaving Arc. Neither needs an account, and both sync without a server of their own. They differ in update channels and in what they send home."
 	summary={[
 		'Ardia is the better pick on a Mac if you want a signed and notarized app, streaming sites that play, your Arc passwords imported, or a phone app you can try as a beta.',
 		'YARC is the better pick on Windows and Linux today, and if you want a browser that sends nothing at all, or want your Arc history and Boosts to come along.'
@@ -98,7 +99,7 @@ const questions = [
 		'You want uBlock Origin itself built in.'
 	]}
 	pickYarc={[
-		'You are on Windows or Linux and want a regular release, not a nightly.',
+		'You want the same release on your Windows PC, Mac and x86-64 Linux desktop.',
 		'You want nothing sent by default: no usage counts, no crash reports, no daily count.',
 		'You want your Arc history and Boosts to come along.',
 		'You use Bends or Canvases, the answers to Boosts and Easels.',
@@ -106,8 +107,9 @@ const questions = [
 	]}
 	sources={[
 		['Ardia: home page and FAQ', 'https://ardia.dev/'],
-		['Ardia: downloads', 'https://ardia.dev/downloads'],
-		['Ardia: install guide (signing, Windows alpha)', 'https://ardia.dev/docs/install'],
+		['Ardia downloads', 'https://ardia.dev/downloads'],
+		['Ardia 0.2.52 packages', 'https://github.com/ardia-browser/ardia/releases/tag/v0.2.52'],
+		['Ardia installation and update channels', 'https://ardia.dev/docs/install'],
 		['Ardia: release notes', 'https://ardia.dev/release-notes/'],
 		['Ardia: moving from Arc', 'https://ardia.dev/arc/'],
 		['Ardia: sync', 'https://ardia.dev/docs/sync'],
@@ -119,5 +121,5 @@ const questions = [
 		]
 	]}
 	{questions}
-	related={['/vs/cra', '/vs/zen', '/vs/dia', '/arc-for-windows']}
+	related={['/vs/cra', '/vs/zen', '/vs/dia', '/vs/linux', '/arc-for-windows']}
 />

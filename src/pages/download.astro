@@ -11,11 +11,11 @@ import { files } from '@/lib/downloads.ts';
 	name="Download"
 	chip="Free · GPL-3.0"
 	heading="Download YARC."
-	lede="For macOS, Windows and Linux. No account, nothing to sign up for."
+	lede="YARC runs natively on macOS, Windows and Linux. We test the browser on all three and publish the installers together. No account needed."
 >
 	<section class="band">
 		<div class="wrap">
-			<h2>Pick your computer <span data-version></span></h2>
+			<h2 id="macos">Pick your computer <span data-version></span></h2>
 			<dl class="facts">
 				{
 					files.map((file) => (
@@ -35,7 +35,7 @@ import { files } from '@/lib/downloads.ts';
 				}
 			</dl>
 			<p>
-				Which Mac? Apple menu → About This Mac: <em>Chip</em> means Apple silicon, <em>Processor</em>
+				Which Mac? Apple menu → About This Mac: <em>Chip</em> means Apple silicon, <em>Processor</em>{' '}
 				means Intel. <a href={latest}>All files of the newest release</a>.
 			</p>
 		</div>
@@ -89,7 +89,9 @@ import { files } from '@/lib/downloads.ts';
 			<p>
 				YARC checks for a new version at startup and every hour; you can turn that off in Settings. On macOS
 				and Windows an update downloads in the background and installs when you quit. Updates are signed and
-				checked before they install. On Linux a pill in the sidebar tells you a new version is out.
+				checked before they install. On Linux the sidebar lets you know when to update through APT, run <code
+					>yarc-update</code
+				> on Arch or download a new AppImage.
 			</p>
 			<p>
 				Coming from Arc? <a href="/import-from-arc">Bring your sidebar along</a>. More on{' '}

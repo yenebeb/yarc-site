@@ -1,5 +1,8 @@
+import { files, installers, type InstallerRelease } from './downloads.ts';
+import { repo } from './site.ts';
+
 // Build once a day from the public API. A rate limit must not prevent publishing the website.
-const api = 'https://api.github.com/repos/yenebeb/yarc/releases?per_page=30';
+const api = 'https://api.github.com/repos/yenebeb/yarc/releases';
 const changelog = 'https://github.com/yenebeb/yarc/releases/latest/download/changelog.json';
 
 interface Release {
@@ -20,6 +23,25 @@ async function get<T>(request: typeof fetch, url: string): Promise<T> {
 	return response.json();
 }
 
+// Only name a release if the same tag has every installer in the download picker.
+export async function desktopRelease(request = fetch) {
+	try {
+		const release = await get<Release & InstallerRelease>(request, api + '/latest');
+		if (release.draft || release.prerelease || typeof release.published_at !== 'string') return;
+		if (installers(release).size !== files.length) return;
+		const published = new Date(release.published_at);
+		if (!Number.isFinite(published.getTime())) return;
+		return {
+			version: release.tag_name.slice(1),
+			date: published.toISOString().slice(0, 10),
+			url: repo + '/releases/tag/' + release.tag_name
+		};
+	} catch {
+		// The page still links to GitHub when release metadata is unavailable.
+		return;
+	}
+}
+
 // Use human PR titles if the release has no curated notes.
 function changes(body: string | null) {
 	return ((body ?? '').split("## What's Changed")[1] ?? '')
@@ -33,7 +55,7 @@ function changes(body: string | null) {
 
 export async function loadReleases(request = fetch) {
 	try {
-		const releases = await get<Release[]>(request, api);
+		const releases = await get<Release[]>(request, api + '?per_page=30');
 		const notes: Record<string, string[]> = await get<Record<string, string[]>>(request, changelog).catch(
 			() => ({})
 		);

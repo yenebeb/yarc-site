@@ -124,7 +124,7 @@ html {
 .brand,
 .actions,
 .systems,
-.systems span,
+.systems a,
 .scenes,
 #yarc footer,
 footer > div {
@@ -331,8 +331,13 @@ footer > div {
 	font-size: clamp(12px, 0.94vw, 16px);
 	font-weight: 560;
 }
-.systems span {
+#yarc .systems a {
 	gap: 0.38em;
+	line-height: inherit;
+}
+#yarc .systems a:is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 #yarc .systems .linux {
 	height: 1.4em;

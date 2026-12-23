@@ -1,15 +1,21 @@
 ---
 import Page from '@/components/Page.astro';
-import { faqLd, latest } from '@/lib/site.ts';
+import { desktopRelease } from '@/lib/releases.ts';
+import { faqLd, latest, repo } from '@/lib/site.ts';
 
+const release = await desktopRelease();
 const questions = [
+	[
+		'Is YARC actively maintained on Linux?',
+		'Yes. We build and test YARC on Linux, macOS and Windows. All three desktop builds have to succeed before we publish a release. Linux packages currently support x86-64.'
+	],
 	[
 		'Is there an Arc browser for Linux?',
 		'Arc itself never shipped for Linux, and it shut down on 22 December 2026. YARC is a free, open-source browser with the same kind of sidebar, Spaces, command bar and split view, and it runs on Linux.'
 	],
 	[
 		'Which Linux packages does YARC have?',
-		'An AppImage for any x86-64 distribution, a .deb with an apt repository for Debian, Ubuntu 22.04 and newer and Mint, and a PKGBUILD for Arch Linux and Omarchy.'
+		'An AppImage for x86-64 Linux, a .deb with an apt repository for Debian, Ubuntu 22.04 and newer and Mint, and a PKGBUILD for Arch Linux and Omarchy.'
 	],
 	[
 		'How does YARC update on Linux?',
@@ -31,37 +37,74 @@ const questions = [
 ---
 
 <Page
-	title="Arc browser for Linux: YARC Browser (AppImage, deb, Arch)"
-	description="Arc never came to Linux. YARC is a free, open-source browser with Arc's sidebar, Spaces and command bar. AppImage, .deb with apt repository, Arch package."
+	title="YARC Browser for Linux | Open-source Arc alternative"
+	description="Install YARC on Linux with APT, an Arch PKGBUILD or an AppImage. Get vertical tabs, Spaces and Chrome extensions on the same release as macOS and Windows."
 	path="/arc-for-linux"
-	name="Arc for Linux"
-	chip="AppImage · apt · Arch"
-	heading="The Arc browser Linux never got."
-	lede="Arc was made for macOS and later Windows, never for Linux. YARC is a free, open-source, Chromium-based browser with Arc's sidebar, Spaces, command bar and split view, and Linux gets the same browser as the other two."
+	name="YARC for Linux"
+	chip="YARC for Linux · x86-64"
+	heading="Arc never shipped on Linux."
+	lede="YARC is a free, open-source Chromium browser with vertical tabs, Spaces, split view and Chrome extensions. Bring your Arc sidebar over from a Mac or Windows PC."
 	ld={[faqLd(questions)]}
-	related={['/open-source-chromium-arc', '/arc-for-windows', '/migrate-from-arc', '/features']}
+	related={['/vs/linux', '/arc-for-windows', '/migrate-from-arc', '/features']}
 >
-	<section class="band">
-		<div class="wrap">
-			<figure>
-				<img
-					class="shot"
-					src="/tour/buscar.webp"
-					alt="Typing in the YARC command bar to switch to an open tab"
-					width="1120"
-					height="700"
-				/>
-				<figcaption>
-					YARC on Linux. Open the command bar with <kbd>Ctrl+T</kbd> to find an open tab.
-				</figcaption>
-			</figure>
+	<em slot="accent"> YARC doesn’t ship without it.</em>
+	<div slot="actions" class="cta">
+		<a class="btn" href="#install">Install on Linux</a>
+		<a href="/vs/linux">Compare browsers for Linux →</a>
+	</div>
+	<figure slot="illustration">
+		<img
+			class="shot"
+			src="/tour/buscar.webp"
+			alt="The YARC command bar finding an open weather tab on Linux"
+			width="1120"
+			height="700"
+		/>
+		<figcaption>Press <kbd>Ctrl</kbd> + <kbd>T</kbd> to find a tab without leaving the keyboard.</figcaption>
+	</figure>
+
+	<section class="band release">
+		<div class="wrap joint">
+			<div>
+				<h2>One release for macOS, Windows and Linux.</h2>
+				<p>
+					YARC runs natively on all three. Our <a href={repo + '/blob/main/.github/workflows/ci.yml'}
+						>automated tests</a
+					> open the actual browser on each one. If any desktop build fails, <a
+						href={repo + '/blob/main/.github/workflows/release.yml'}>the release waits</a
+					> for everyone.
+				</p>
+			</div>
+			<aside>
+				{
+					release ? (
+						<div>
+							<a href={release.url}>YARC {release.version} ↗</a>
+							<time datetime={release.date}>
+								{new Date(release.date).toLocaleDateString('en-GB', {
+									day: 'numeric',
+									month: 'long',
+									year: 'numeric',
+									timeZone: 'UTC'
+								})}
+							</time>
+						</div>
+					) : (
+						<a href={latest}>See releases on GitHub ↗</a>
+					)
+				}
+			</aside>
 		</div>
 	</section>
 
 	<section class="band">
 		<div class="wrap">
-			<h2>Install</h2>
-
+			<h2 id="install">Install YARC on Linux</h2>
+			<p>
+				Choose the package for your x86-64 computer. For ARM, see <a href="/vs/linux#arm"
+					>browsers with Linux ARM builds</a
+				>.
+			</p>
 			<h3>Debian, Ubuntu (22.04+), Mint</h3>
 			<p>Add YARC's apt repository once, and it updates with the rest of your system.</p>
 			<pre><code>sudo curl -fLo /etc/apt/sources.list.d/yarc.sources https://github.com/yenebeb/yarc/releases/latest/download/yarc.sources && sudo apt update && sudo apt install yarc</code></pre>
@@ -77,7 +120,7 @@ const questions = [
 			</p>
 			<pre><code>curl -LO https://github.com/yenebeb/yarc/releases/latest/download/PKGBUILD && makepkg -si</code></pre>
 
-			<h3 style="margin-top: 28px">Any distribution: AppImage</h3>
+			<h3 style="margin-top: 28px">AppImage for x86-64 Linux</h3>
 			<p>
 				Download <code>YARC-&lt;version&gt;-x86_64.AppImage</code> from <a href={latest}>the newest release</a
 				>, make it executable and run it.
@@ -89,7 +132,8 @@ const questions = [
 			<p>
 				To make YARC your default browser, press <kbd>Ctrl+T</kbd> and run <strong
 					>Make YARC the Default Browser</strong
-				>.
+				>. Since <a href={repo + '/releases/tag/v0.4.21'}>YARC 0.4.21</a>, YARC checks whether your desktop
+				accepted the change.
 			</p>
 		</div>
 	</section>
@@ -121,7 +165,9 @@ const questions = [
 				</li>
 				<li>
 					<h3>Tested on Linux</h3><p>
-						The end-to-end tests drive the real app on Linux and Windows before a release goes out.
+						Our Linux tests run on Ubuntu with X11. That test run doesn’t cover Wayland. <a
+							href={repo + '/issues'}>Report a Linux issue</a
+						> with your distribution and desktop environment.
 					</p>
 				</li>
 			</ul>
@@ -130,7 +176,7 @@ const questions = [
 
 	<section class="band">
 		<div class="wrap">
-			<h2>Updates</h2>
+			<h2>How Linux updates work</h2>
 			<dl class="facts">
 				<div>
 					<dt>apt repository</dt><dd>
@@ -150,10 +196,10 @@ const questions = [
 
 	<section class="band">
 		<div class="wrap">
-			<h2>Bringing Arc along from a Mac or a Windows PC</h2>
+			<h2 id="move">Bringing Arc along from a Mac or a Windows PC</h2>
 			<p>
 				Arc kept your sidebar in a folder on the computer it ran on. Copy that folder to your Linux machine
-				(on a Mac it is <code>~/Library/Application Support/Arc</code>), press <kbd>Ctrl+T</kbd>, run
+				(on a Mac it is <code>~/Library/Application Support/Arc</code>), press <kbd>Ctrl+T</kbd>, run{' '}
 				<strong>Import from Arc</strong> and pick <strong>Use a Different Copy…</strong>. Your spaces,
 				profiles, favorites, pinned tabs, folders, Today tabs, archive and history appear in the sidebar.
 			</p>
@@ -195,3 +241,61 @@ const questions = [
 		</div>
 	</section>
 </Page>
+
+<style>
+	.joint {
+		display: flex;
+		gap: clamp(24px, 5vw, 64px);
+		align-items: center;
+		justify-content: space-between;
+		border-block: 1px solid #ffffff26;
+		padding-block: 30px;
+	}
+	.joint h2 {
+		font:
+			400 clamp(30px, 3.2vw, 42px)/1.1 SerifY,
+			Georgia,
+			serif;
+		margin-bottom: 10px;
+	}
+	.joint p {
+		margin: 0;
+		color: #cbc5e2;
+	}
+	.joint a {
+		color: #ffcb9f;
+		text-underline-offset: 3px;
+	}
+	.joint aside {
+		flex: none;
+		border-inline-start: 1px solid #ffffff26;
+		padding-inline: clamp(24px, 4vw, 56px);
+	}
+	.joint aside a {
+		color: var(--ink);
+		font-size: 20px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.joint aside a:hover {
+		text-decoration: underline;
+	}
+	.joint time {
+		display: block;
+		color: #c8beda;
+		font-size: 15px;
+	}
+	.band.release {
+		padding-bottom: 0;
+	}
+	@media (max-width: 760px) {
+		.joint {
+			display: grid;
+			gap: 18px;
+		}
+		.joint aside {
+			padding: 0;
+			border: none;
+		}
+	}
+</style>
