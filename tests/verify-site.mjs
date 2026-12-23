@@ -28,6 +28,11 @@ for (const [path, html] of pages) {
 		if (path === '/vs/linux') {
 			const article = schemas.find((s) => s['@type'] === 'Article');
 			assert.equal(article?.mainEntityOfPage, site + path);
+			const h1 = html
+				.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1]
+				.replace(/<[^>]+>/g, '')
+				.trim();
+			assert.equal(article?.headline, h1);
 		}
 		assert.ok(
 			schemas.some((s) => s['@type'] === (path === '/' ? 'SoftwareApplication' : 'BreadcrumbList')),
@@ -44,6 +49,11 @@ for (const [path, html] of pages) {
 }
 const comparison = pages.get('/vs/linux');
 assert.ok(comparison);
+const browsers = [...comparison.matchAll(/data-browser="([^"]+)"/g)].map(([, name]) => name);
+assert.equal(browsers.length, 26);
+const incomplete = comparison.match(/<ul class="limits"[^>]*>(.*?)<\/ul>/s)?.[1];
+assert.equal(incomplete?.match(/data-browser=/g)?.length, 5);
+assert.equal(new Set(browsers).size, browsers.length);
 assert.match(comparison, /property="og:type" content="article"/);
 assert.ok(read('llms.txt').includes(site + '/vs/linux'));
 for (const alias of ['features', 'arc', 'data', 'others', 'faq'])

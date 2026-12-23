@@ -1,18 +1,21 @@
 ---
 import Page from '@/components/Page.astro';
+import LinuxCaptures from '@/components/LinuxCaptures.astro';
+import { fieldNotes } from '@/data/linux-browsers.ts';
+import lesson from '@/data/lesson.html?raw';
 import { repo, site } from '@/lib/site.ts';
 
 const path = '/vs/linux';
-const headline = 'Which Arc alternatives run on Linux?';
+const headline = 'Which Arc alternatives actually work on Linux?';
 const description =
-	'Compare eight Arc-style browsers on Linux. Check desktop releases, Chrome extensions, ARM builds, package managers and how updates reach you.';
+	'We reviewed 26 Arc alternatives and tried 21 on Linux. See how YARC, Zen, Stedding and Ardia handle tabs and window resizing on X11 and Wayland.';
 const article = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
 	headline,
 	description,
 	mainEntityOfPage: site + path,
-	image: site + '/tour/doble.webp',
+	image: [site + '/tour/doble.webp', site + '/linux/sidebar.webp', site + '/linux/lesson.webp'],
 	author: { '@type': 'Organization', name: 'YARC Browser', url: site + '/' },
 	dateModified: '2026-12-23',
 	inLanguage: 'en'
@@ -20,18 +23,18 @@ const article = {
 ---
 
 <Page
-	title="Arc alternatives for Linux | Eight browsers compared"
+	title="Arc alternatives for Linux | 26 browsers reviewed"
 	{description}
 	{path}
 	name="Arc alternatives for Linux"
 	chip="Linux field guide · 23 December 2026"
 	parent={['Compare browsers', '/vs']}
 	heading="Which Arc alternatives"
-	lede="YARC, Zen, Stedding, Ardia and Tarn all have Linux packages. Alerse offers an older build. Cra and Dia don’t list a Linux download. The differences show up when you need a particular extension or the next update."
+	lede="We reviewed 26 browsers and tried 21 on Linux. Start with YARC if you still have your Arc folder, Zen if you use Firefox add-ons, or Stedding if you want Chrome extensions and updates through Fedora."
 	ld={[article]}
 	related={['/arc-for-linux', '/migrate-from-arc', '/vs/zen', '/vs/ardia']}
 >
-	<em slot="accent"> run on Linux?</em>
+	<em slot="accent"> actually work on Linux?</em>
 	<div class="cta" slot="actions">
 		<a href="#browsers" class="btn">Compare the browsers</a>
 		<a href="#arm">Using Linux on ARM?</a>
@@ -54,140 +57,314 @@ const article = {
 					<li><a href="#yarc">YARC</a></li>
 					<li><a href="#zen">Zen</a></li>
 					<li><a href="#stedding">Stedding</a></li>
-					<li><a href="#ardia">Ardia</a></li>
-					<li><a href="#tarn">Tarn</a></li>
-					<li><a href="#other">Alerse, Cra and Dia</a></li>
+					<li><a href="#ardia">Ardia on X11 and Wayland</a></li>
+					<li><a href="#magnetite">Magnetite</a></li>
+					<li><a href="#support">Linux updates</a></li>
+					<li><a href="#more">16 more we tried</a></li>
+					<li><a href="#other">Five we couldn’t verify</a></li>
 					<li><a href="#arm">Linux on ARM</a></li>
+					<li><a href="#method">Repeat the test</a></li>
 				</ul>
 			</aside>
 			<div class="story">
 				<p class="opening">
-					You’ve lined up five tabs for a class. You know exactly where the fourth one is. When you plug in
-					the projector, you want to hide the sidebar and show just the page.
+					You know where the fourth tab is without reading its title. Your students don’t need to read the
+					other three.
 				</p>
 				<p>
-					For years, moving to Linux meant leaving that Arc setup behind. Today you can bring your sidebar
-					with you. The harder question is whether the next update will reach your Linux machine when it
-					reaches your Mac.
+					One of us used Arc to teach technology. He could hide his tabs, extensions and even the title of the
+					page he was showing. When a student asked a question, he knew just where to find the next tab.
+				</p>
+				<p>
+					We took two lessons to a Linux desktop. Could we find a passage halfway through class, maximize the
+					window, get back a tab we’d closed and leave just the lesson on screen?
 				</p>
 				<p class="note">
-					We make YARC. On 23 December 2026 we checked the projects’ download pages, release files and
-					installation guides. These are the packages and update paths we could verify. We haven’t run the
-					same reliability tests on all eight browsers.
+					We make YARC. One of us has also submitted fixes to Ardia. We used public builds with fresh
+					profiles. You can <a href="#method">repeat the exercise</a> with our sample page.
 				</p>
 
-				<h2 id="browsers">What happens after you install it?</h2>
-				<h3 id="yarc">YARC</h3>
+				<h2 id="browsers">What did the class see?</h2>
 				<p>
-					On a Mac, press <kbd>⌘S</kbd> to hide the sidebar. On Windows or Linux, press <kbd>Ctrl+S</kbd>.
-					Open it again and your pinned tabs are still in place. If you’ve moved to Linux, you can{' '}
-					<a href="/arc-for-linux#move">import a copy of your old Arc folder</a> there, even if Arc no longer opens.
+					Find brought the passage into view in all 21 browsers. In 20, <kbd>Ctrl+Shift+T</kbd> brought back the
+					second lesson. Then we pressed <kbd>Ctrl+S</kbd>. In some browsers the sidebar disappeared. In
+					others, a column of icons stayed behind or a save dialog covered the page.
+				</p>
+				<h3 id="yarc" data-browser="YARC">YARC</h3>
+				<p>
+					In <a href={repo + '/releases/tag/v0.4.26'}>YARC 0.4.26</a>, <kbd>Ctrl+S</kbd> hid our tabs. The address
+					bar was still there. We turned on <strong>Address in the sidebar</strong> under Settings → General and
+					tried again with four tabs open. This time, only the lesson remained.
+				</p>
+				<LinuxCaptures
+					name="lesson"
+					legend="What happens to the fourth tab?"
+					frames={[
+						['Before class', 'sidebar', 'Geology is the fourth of four tabs. The address sits above them.'],
+						[
+							'After Ctrl+S',
+							'lesson',
+							'Only the lesson is visible. Press Ctrl+S again and Geology is still fourth.'
+						]
+					]}
+				/>
+				<p>
+					There’s a reason to start here if you’ve already moved to Linux. We put YARC’s{' '}
+					<a href={repo + '/blob/v0.4.26/docs/fixtures/StorableSidebar.sample.json'}>sample Arc sidebar</a>{
+						' '
+					}
+					in a folder and ran <strong>Import from Arc → Choose Folder…</strong> on Linux. YARC reported{' '}
+					<a href="/linux/import.webp">two Spaces, six pinned tabs and three favorites</a>. After a restart,
+					we found the Project X and Reading folders in their respective Spaces. We didn’t test passwords or
+					history. <a href="/arc-for-linux#move">Bring your own Arc folder</a>.
 				</p>
 				<p>
-					YARC uses Chromium through Electron. It runs natively on all three desktops and installs extensions
-					from the Chrome Web Store. Our <a href={repo + '/blob/main/.github/workflows/ci.yml'}>tests</a>{' '}
-					run the app on macOS, Windows and Ubuntu. Our <a
-						href={repo + '/blob/main/.github/workflows/release.yml'}>release process</a
-					>{' '}
-					waits for all three builds. You can see the installers together in{' '}
-					<a href={repo + '/releases/tag/v0.4.26'}>YARC 0.4.26</a>.
-				</p>
-				<p>
-					On Linux you need an x86-64 machine. Updates come through APT on Debian, Ubuntu and Mint, or{' '}
-					<code>yarc-update</code> with the Arch package. If you use the AppImage, the sidebar tells you when to
-					download a replacement. YARC doesn’t ship Widevine, so keep another browser for Netflix.
+					YARC uses Chromium through Electron and installs extensions from the Chrome Web Store. On Linux you
+					need x86-64. Use APT on Debian, Ubuntu or Mint, or <code>yarc-update</code> with the Arch package. The
+					AppImage tells you when to download a replacement. YARC doesn’t ship Widevine, so keep another browser
+					for Netflix.
 				</p>
 				<a href="/arc-for-linux#install">Install YARC on Linux →</a>
 
-				<h3 id="zen">Zen</h3>
+				<h3 id="zen" data-browser="Zen">Zen</h3>
 				<p>
-					If you use Firefox add-ons, start here. Zen pairs a vertical sidebar and Workspaces with Firefox.
-					Its <a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">1.27.1b release</a>{' '}
-					includes Linux on both x86-64 and ARM64 alongside macOS and Windows.{' '}
-					<a href="https://zen-browser.app/download/">Zen also offers Flathub</a>, so you can update with
-					Flatpak.
+					<a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">Zen 1.27.1b</a> kept the passage
+					in view when we returned from the second lesson. <kbd>Ctrl+S</kbd> put us in{' '}
+					<a href="/linux/zen.webp">Compact Mode with the top bar visible</a>. We also tried{' '}
+					<a href="https://docs.zen-browser.app/user-manual/compact-mode">Multiple toolbars</a> with{' '}
+					<a href="/linux/zen-setting.webp">Hide both selected</a>. Zen{' '}
+					<a href="/linux/zen-local.webp">hid both bars</a> when we opened the lesson as a file. When we served
+					it from localhost, <a href="/linux/zen-both.webp">the address stayed visible</a>. If you teach web
+					development, try the exact page you plan to show.
 				</p>
 				<p>
-					Check for a <a href="https://docs.zen-browser.app/user-manual/extensions">Firefox version</a>{' '}
-					of any Chrome extension you depend on. If you find one, you may have little reason to stay on Chromium.
-				</p>
-
-				<h3 id="stedding">Stedding</h3>
-				<p>
-					For Chrome extensions on Fedora, Stedding has a practical advantage. Its RPM adds a repository, so
-					the browser updates with the rest of your system. The Debian package does the same with APT.{' '}
-					<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11">Version 0.7.11</a>{
-						' '
-					}
-					includes Linux x86-64 and ARM64, Windows and macOS.
-				</p>
-				<p>
-					One difference if you’re moving from Arc is where the import happens.{' '}
-					<a href="https://www.stedding.dev/linux/">Stedding’s Linux guide</a> starts on the Mac or Windows PC that
-					had Arc, then moves your Spaces to Linux by export or sync. YARC can read the copied Arc folder on the
-					Linux machine itself.
+					Choose Zen for Firefox add-ons, Linux ARM64 or <a href="https://zen-browser.app/download/"
+						>Flathub</a
+					>.
 				</p>
 
-				<h3 id="ardia">Ardia</h3>
+				<h3 id="stedding" data-browser="Stedding">Stedding</h3>
 				<p>
-					Check the update channel before you install. <a href="https://ardia.dev/downloads"
-						>Ardia’s Linux download button</a
-					> points to Nightly, which gets changes early and less testing. Its{' '}
-					<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">0.2.52 release</a> also contains
-					Linux packages for x86-64 and ARM64. The <a href="https://ardia.dev/docs/install">install guide</a>{
-						' '
-					}
-					explains how to select Stable and how updates work on Arch.
+					In <a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11"
+						>Stedding 0.7.11</a
+					>,{' '}
+					<kbd>Ctrl+S</kbd> hid the titles but left <a href="/linux/stedding.webp">a strip of icons</a>.
+					That’s handy if you want to switch tabs while presenting. The icons can still tell the class which
+					sites are open.
 				</p>
 				<p>
-					This distinction matters if the browser holds your work. Ardia says that after trying Nightly you
-					may have to wait for Stable to catch up before it can open your profile. The project merged fixes
-					for <a href="https://github.com/ardia-browser/ardia/pull/6750">keeping an existing Linux profile</a> and{
-						' '
-					}
-					<a href="https://github.com/ardia-browser/ardia/pull/6778">transparent windows</a>.
-				</p>
-				<p>
-					On Linux, pressing <kbd>Ctrl+F</kbd> with a page in focus could open Chromium’s find bar instead of Ardia’s.
-					On 23 December the{' '}
-					<a href="https://github.com/ardia-browser/ardia/pull/15371">proposed fix</a> was still open.
+					Stedding runs Chrome extensions. Its Debian and RPM packages add repositories so you can update with
+					the rest of your system. Its{' '}
+					<a href="https://www.stedding.dev/linux/">Arc migration instructions</a> start on the old Mac or Windows
+					PC. You then export or sync the Spaces to Linux.
 				</p>
 
-				<h3 id="tarn">Tarn</h3>
+				<h3 id="ardia" data-browser="Ardia">Ardia</h3>
 				<p>
-					Tarn uses WebKitGTK on Linux. Its <a
-						href="https://github.com/Quavon-dev/tarn-browser/releases/tag/v0.2.0">0.2.0 release</a
+					If you use Ardia, check your desktop session first. We tried{' '}
+					<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">0.2.52</a> and{' '}
+					<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a
+					>. Both found the word and reopened the closed tab. Both hid the sidebar. Maximizing the window was
+					where X11 and Wayland differed.
+				</p>
+				<p>
+					Look at the purple square in the bottom right. On X11, we restored the window to a smaller size and
+					maximized it again. The window manager reported 1440 × 900, but the right and bottom edges were cut
+					off. The square disappeared on all three attempts in each build. On Wayland it stayed visible all
+					six times.
+				</p>
+				<LinuxCaptures
+					name="ardia"
+					legend="Ardia 0.2.52 on the same virtual display"
+					frames={[
+						['Before', 'ardia-before', 'At launch on X11, the purple square is visible in the corner.'],
+						[
+							'X11',
+							'ardia-x11',
+							'After maximizing on X11, the desktop shows through and the square is missing.'
+						],
+						['Wayland', 'ardia-wayland', 'After maximizing on Wayland, the square is still visible.']
+					]}
+				/>
+				<p>
+					We saw the same difference in Nightly on <a href="/linux/nightly-x11.webp">X11</a> and{' '}
+					<a href="/linux/nightly-wayland.webp">Wayland</a>. The project has a{' '}
+					<a href="https://github.com/ardia-browser/ardia/issues/9536">report of this X11 behavior</a>. If
+					your desktop uses X11, try resizing before you move your tabs. On Wayland, Ardia is worth a look if
+					you need Flatpak or ARM64. The <a href="https://ardia.dev/downloads/">Linux download</a>{' '}
+					points to Nightly. Read the <a href="https://ardia.dev/docs/install">channel guide</a> before switching
+					a profile between Stable and Nightly.
+				</p>
+				<h3 id="magnetite" data-browser="Magnetite">Magnetite</h3>
+				<p>
+					<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.34">Magnetite 0.0.34</a>{
+						' '
+					}
+					brought back the closed lesson and <a href="/linux/magnetite.webp">hid the sidebar</a> with{' '}
+					<kbd>Ctrl+S</kbd>. We couldn’t confirm a size change with <kbd>Alt+F10</kbd>. Its Debian and RPM
+					packages take system updates. A recent{' '}
+					<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.23">Wayland fix</a>{' '}
+					addressed full-screen pages.
+				</p>
+
+				<h2 id="support">Do Linux users have to wait for updates?</h2>
+				<p>
+					When a YARC build fails on Linux, the Mac and Windows releases wait too. We run{' '}
+					<a href={repo + '/blob/v0.4.26/.github/workflows/ci.yml'}>tests on all three desktops</a> and{' '}
+					<a href={repo + '/blob/v0.4.26/.github/workflows/release.yml#L12-L14'}
+						>publish the three builds together</a
+					>. That’s what we mean by first-class Linux support.
+				</p>
+				<p>
+					We checked five consecutive releases each for YARC, Zen, Magnetite and Stedding, skipping tags
+					marked as prereleases. All five had packages for all three desktops in{' '}
+					<a href={repo + '/releases'}>YARC 0.4.22–0.4.26</a>,{' '}
+					<a href="https://github.com/zen-browser/desktop/releases">Zen 1.25b–1.27.1b</a> and{' '}
+					<a href="https://github.com/magnetite-browser/magnetite/releases">Magnetite 0.0.29–0.0.34</a>.
+					Stedding shipped all three in 0.7.8 through 0.7.11.
+				</p>
+				<p>
+					When Stedding stopped launching on GNOME, XFCE and COSMIC, the team shipped{' '}
+					<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.7"
+						>0.7.7 for Linux alone</a
+					>. <a href={repo + '/releases/tag/v0.4.21'}>YARC 0.4.21</a>{' '}
+					improved default browser registration. <a
+						href="https://github.com/zen-browser/desktop/releases/tag/1.25.1b">Zen 1.25.1b</a
 					>{' '}
-					has Debian, Ubuntu and Fedora packages. The <a href="https://tarnbrowser.com/guides/arc-for-linux"
-						>Linux guide</a
-					>{' '}
-					also lists APT and DNF repositories and an Arch package. Tarn says testing on real desktops is still limited.
-					It lacks Chrome Web Store extensions and sync on Linux.
+					fixed a clipped address bar on some Wayland desktops.
 				</p>
 
-				<h3 id="other">Alerse, Cra and Dia</h3>
+				<h2 id="more">16 more browsers we tried</h2>
 				<p>
-					<a href="https://alerse.app/">Alerse</a> labels its Linux AppImage as an older release.{' '}
-					<a href="https://crabrowser.app/roadmap">Cra</a> lists Linux as future work.{' '}
-					<a href="https://www.diabrowser.com/">Dia</a> lists macOS and Windows. If your next computer runs Linux,
-					check for a current installer before you move your profile.
+					Each version links to its source. The screenshots show what the shortcuts did in the layout we used.
+					Other layouts and custom shortcuts can give different results.
+				</p>
+				{
+					fieldNotes.map(({ heading, items }) => (
+						<section class="notebook">
+							<h3>{heading}</h3>
+							<ul>
+								{items.map(({ name, version, note, source }) => (
+									<li id={name.toLowerCase()} data-browser={name}>
+										<a href={source}>
+											<strong>{name}</strong> {version}
+										</a>{' '}
+										{note}{' '}
+										<a
+											class="proof"
+											href={`/linux/${name.toLowerCase()}.webp`}
+											aria-label={`See the ${name} screenshot`}
+										>
+											Screenshot
+										</a>{' '}
+										{name === 'Pola' && (
+											<a class="proof" href="/linux/pola-find.webp">
+												Slower typing
+											</a>
+										)}
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+				}
+
+				<h2 id="other">Five browsers outside the hands-on results</h2>
+				<p>We checked the Linux downloads for these five. We couldn’t run the same two lessons in them.</p>
+				<ul class="limits">
+					<li id="bay" data-browser="Bay">
+						<a href="https://github.com/krishkalaria12/bay/releases/tag/linux-v1.1.3">Bay 1.1.3</a> opened. We couldn’t
+						get past setup on our offline virtual desktop, even after retrying on Wayland.
+					</li>
+					<li id="journey" data-browser="Journey">
+						<a href="https://journey.pulse-it.kr/en/download">Journey 0.1.5</a> offers AppImage installers for x64
+						and ARM64. We stopped at the download agreement.
+					</li>
+					<li id="melon" data-browser="Melon">
+						<a href="https://melon.surf/">Melon 1.0.19</a> launched. We stopped at the terms screen. The project’s{
+							' '
+						}
+						<a href="https://github.com/ybouane/melon/blob/main/docs/PLATFORM-FEATURES.md">own Linux tests</a
+						>{' '}
+						describe an ARM64 Ubuntu virtual machine running Wayland.
+					</li>
+					<li id="tarn" data-browser="Tarn">
+						Tarn uses WebKitGTK on Linux. The Ubuntu 26.04 package of <a
+							href="https://github.com/Quavon-dev/tarn-browser/releases/tag/v0.2.0">Tarn 0.2.0</a
+						>{' '}
+						needed a newer system library (glibc 2.43) than our desktop had. Check the{' '}
+						<a href="https://tarnbrowser.com/guides/arc-for-linux">supported distributions</a> first.
+					</li>
+					<li id="woven" data-browser="woven">
+						<a href="https://wovenbrowser.com/linux">woven</a> still linked to its earlier release, ilo 0.3.0. The
+						x64 Flatpak needed a runtime we didn’t have in the test environment.
+					</li>
+				</ul>
+
+				<p class="note">
+					Three familiar names fall outside this list. <a href="https://alerse.app/">Alerse</a> offers an older
+					Linux build. <a href="https://crabrowser.app/roadmap">Cra</a> lists Linux on its roadmap.{' '}
+					<a href="https://www.diabrowser.com/">Dia</a> lists macOS and Windows.
 				</p>
 
 				<h2 id="arm">Which browsers run on Linux ARM64?</h2>
 				<p>
-					Zen, Stedding and Ardia have ARM64 Linux downloads in the releases above. YARC has ARM builds for
-					Apple silicon and Windows on Arm. Its Linux packages are x86-64 only.
+					Zen, Stedding, Ardia, Magnetite, myArc, Camber, Yalqen and the Blanc Chromium beta offered Linux
+					ARM64 packages in the releases linked above. YARC runs on Apple silicon and Windows on Arm, but
+					Linux packages are x86-64 only. We checked the download files. All our hands-on tests used x86-64.
 				</p>
-				<h2>Before you make the switch</h2>
+
+				<h2 id="method">Try it with your own desktop</h2>
 				<p>
-					Try your daily routine in a spare profile. Install the extension you rely on, hide the sidebar while
-					sharing a window, reopen your pinned tabs after a restart and check how you’ll get the next update.
-					Keep a copy of your old profile until you’re happy.
+					<a download="lesson.html" href={'data:text/html;charset=utf-8,' + encodeURIComponent(lesson)}
+						>Download the two lessons</a
+					>{' '}
+					as one HTML file. Open it locally in a fresh browser profile. This copy uses a local link in place of
+					our test server.
+				</p>
+				<ol>
+					<li>
+						Click the page, press <kbd>Ctrl+F</kbd> and type <strong>kingfisher</strong>. Does the sentence
+						come into view?
+					</li>
+					<li>
+						Press <kbd>Esc</kbd>. Use <kbd>Alt+F10</kbd> twice to switch window sizes. Can you still see the purple
+						square at the bottom right?
+					</li>
+					<li>
+						Go back to the top. Open “Next lesson” in a new tab, close it with <kbd>Ctrl+W</kbd> and try <kbd
+							>Ctrl+Shift+T</kbd
+						>. Does Geology come back?
+					</li>
+					<li>
+						With the pointer over the page, try <kbd>Ctrl+S</kbd> or the sidebar shortcut. Tangent uses <kbd
+							>Ctrl+B</kbd
+						>. Check what someone watching your screen could read.
+					</li>
+				</ol>
+				<p>
+					We started with the 25 Linux entries on <a href="https://byearc.com/">byearc</a> on 23 December 2026 and
+					added Melon. We counted Ardia once, even though we ran two versions. We used the published Linux binaries,
+					unpacked in isolation on Zorin OS 18.2, with software graphics, Mutter 46.2 and a virtual 1440 × 900 display.
+					The lessons ran on localhost with no outside network access. We sent keyboard and mouse input, recorded
+					what the page loaded and checked screenshots.
+				</p>
+				<p>
+					We ran the main exercise on X11, skipping Ardia’s onboarding with <code>--no-onboarding</code>. We
+					repeated the window check three times per session on X11 and nested Wayland for both Ardia builds
+					and three other browsers. The corner stayed visible in YARC (<a href="/linux/yarc-x11.webp">X11</a>, <a
+						href="/linux/yarc-wayland.webp">Wayland</a
+					>), Zen (<a href="/linux/zen-x11.webp">X11</a>, <a href="/linux/zen-wayland.webp">Wayland</a>) and
+					Stedding (<a href="/linux/stedding-x11.webp">X11</a>, <a href="/linux/stedding-wayland.webp"
+						>Wayland</a
+					>).
 				</p>
 				<p class="note">
-					If a package or update channel has changed, <a href="https://github.com/yenebeb/yarc-site/issues"
-						>send us the release link</a
-					> so we can check it.
+					These short tests show what was visible in the browser window. We didn’t use a physical projector,
+					install extensions, test sync or measure stability over a workweek. Package and update details come
+					from the projects’ release files and guides. If you see a different result, <a
+						href="https://github.com/yenebeb/yarc-site/issues">tell us your version, desktop and steps</a
+					>.
 				</p>
 			</div>
 		</div>
@@ -246,6 +423,27 @@ const article = {
 		margin-top: 1.8em;
 		font-size: 25px;
 		color: #ffcb9f;
+	}
+	.story :is(ol, .limits) {
+		padding-left: 1.3em;
+	}
+	.story li {
+		color: #c7c4d7;
+		margin-bottom: 1em;
+		scroll-margin-top: 1em;
+	}
+	.notebook ul {
+		list-style: none;
+		padding: 0;
+	}
+	.notebook li {
+		border-bottom: 1px solid var(--line);
+		padding-bottom: 1em;
+	}
+	.proof {
+		display: inline-block;
+		margin-right: 0.6em;
+		font-size: 0.88em;
 	}
 	.story .note {
 		color: var(--muted);

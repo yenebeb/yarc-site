@@ -23,7 +23,7 @@ const questions = [
 	],
 	[
 		'Can I bring my Arc data from a Mac to Linux?',
-		'Yes. Copy the folder ~/Library/Application Support/Arc from the Mac, run Import from Arc in YARC and pick Use a Different Copy. Boosts are not in that folder: import them into YARC on the Mac first, then move them with sync or as files.'
+		'Yes. Copy the folder ~/Library/Application Support/Arc from the Mac, run Import from Arc in YARC on Linux and select Choose Folder. If you only have StorableSidebar.json, select Choose File. Import Boosts on the Mac first, then move them with sync or as files.'
 	],
 	[
 		'Do Chrome extensions work in YARC on Linux?',
@@ -72,7 +72,7 @@ const questions = [
 						>automated tests</a
 					> open the actual browser on each one. If any desktop build fails, <a
 						href={repo + '/blob/main/.github/workflows/release.yml'}>the release waits</a
-					> for everyone.
+					> for everyone. <a href="/vs/linux#support">Compare recent Linux releases</a>.
 				</p>
 			</div>
 			<aside>
@@ -200,8 +200,10 @@ const questions = [
 			<p>
 				Arc kept your sidebar in a folder on the computer it ran on. Copy that folder to your Linux machine
 				(on a Mac it is <code>~/Library/Application Support/Arc</code>), press <kbd>Ctrl+T</kbd>, run{' '}
-				<strong>Import from Arc</strong> and pick <strong>Use a Different Copy…</strong>. Your spaces,
-				profiles, favorites, pinned tabs, folders, Today tabs, archive and history appear in the sidebar.
+				<strong>Import from Arc</strong> and pick <strong>Choose Folder…</strong>. Select the folder
+				containing{' '}
+				<code>StorableSidebar.json</code>. If you only have that file, use <strong>Choose File…</strong> to bring
+				over the sidebar. The file alone doesn’t include browsing history.
 			</p>
 			<p><a href="/migrate-from-arc">The migration, step by step</a></p>
 		</div>

@@ -13,7 +13,7 @@ YARC is an independent project, not affiliated with The Browser Company. It is n
 - [Migrate from Arc](https://yarc.app/migrate-from-arc): the move from Arc to YARC step by step, after the shutdown
 - [Arc for Windows](https://yarc.app/arc-for-windows): YARC on Windows 10 and 11 (x64 and Arm), install steps, winget, the Ctrl shortcuts
 - [YARC for Linux](https://yarc.app/arc-for-linux) — x86-64 AppImage, APT, .deb and Arch PKGBUILD. YARC builds and tests the desktop app on macOS, Windows and Linux and releases all three together.
-- [Arc alternatives for Linux](https://yarc.app/vs/linux) — Linux packages, updates, processor support and extensions across eight browsers, with dated sources
+- [Arc alternatives for Linux](https://yarc.app/vs/linux) — 26 browsers reviewed, 21 tried on Linux. Sidebar shortcuts, tab recovery, X11 and Wayland resizing, Linux ARM64 packages and update channels. Includes screenshots and a repeatable test dated 23 December 2026.
 - [Open-source Chromium with Spaces](https://yarc.app/open-source-chromium-arc): licence, engine, extensions, no telemetry, how sync works without a YARC server
 - [Arc Boosts alternative](https://yarc.app/arc-boosts-alternative): Bends, and how Arc's Boosts import as Bends
 - [Compare browsers](https://yarc.app/vs): YARC next to Zen, Dia, Ardia and Cra at a glance, with links to each comparison

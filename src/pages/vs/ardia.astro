@@ -87,7 +87,7 @@ const questions = [
 	lede="Two open-source, Chromium-based browsers made for people leaving Arc. Neither needs an account, and both sync without a server of their own. They differ in update channels and in what they send home."
 	summary={[
 		'Ardia is the better pick on a Mac if you want a signed and notarized app, streaming sites that play, your Arc passwords imported, or a phone app you can try as a beta.',
-		'YARC is the better pick on Windows and Linux today, and if you want a browser that sends nothing at all, or want your Arc history and Boosts to come along.'
+		'On Linux, we could maximize YARC and Ardia on Wayland. On X11, Ardia clipped the page after resizing. YARC kept the full page visible. Ardia has the edge for Linux ARM64 and Flatpak.'
 	]}
 	{rows}
 	pickOther={[
@@ -107,8 +107,13 @@ const questions = [
 	]}
 	sources={[
 		['Ardia: home page and FAQ', 'https://ardia.dev/'],
+		['Linux window tests with screenshots and steps', '/vs/linux#ardia'],
 		['Ardia downloads', 'https://ardia.dev/downloads'],
 		['Ardia 0.2.52 packages', 'https://github.com/ardia-browser/ardia/releases/tag/v0.2.52'],
+		[
+			'Ardia Nightly tested on Linux',
+			'https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9'
+		],
 		['Ardia installation and update channels', 'https://ardia.dev/docs/install'],
 		['Ardia: release notes', 'https://ardia.dev/release-notes/'],
 		['Ardia: moving from Arc', 'https://ardia.dev/arc/'],

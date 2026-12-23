@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Biology notes</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: #fcf5e3;
+				color: #2f1740;
+				font: 24px/1.55 sans-serif;
+				padding: 60px 64px;
+			}
+			h1 {
+				font:
+					60px Georgia,
+					serif;
+				margin: 18px 0;
+			}
+			b {
+				color: #7932a1;
+			}
+			small {
+				color: #91552d;
+				font: 700 15px sans-serif;
+				letter-spacing: 2px;
+			}
+			i {
+				position: fixed;
+				background: #982ca3;
+				bottom: 2px;
+				right: 2px;
+				width: 29px;
+				height: 29px;
+				border-radius: 3px;
+			}
+			input {
+				width: 70%;
+				font: 25px sans-serif;
+				padding: 9px 16px;
+			}
+			body:target span:first-child,
+			body:not(:target) span:last-child {
+				display: none;
+			}
+			article {
+				height: 2280px;
+			}
+		</style>
+	</head>
+	<body id="two">
+		<article>
+			<small>NATURAL HISTORY &nbsp; / &nbsp; WEEK 4</small>
+			<h1><span>Biology</span><span>Geology</span> notes</h1>
+			<div>Think about the last walk you took by a river.</div>
+			<p><input aria-label="Notes on this page" placeholder="Notes on this page" /></p>
+			<a href="#two">Next lesson</a>
+		</article>
+		<small>FIELD NOTES</small>
+		<h1>The <b>kingfisher</b> by the river.</h1>
+		<p>Look for a flash of blue between the branches.</p>
+		<i></i>
+		<script>
+			function nameTab() {
+				document.title = location.hash === '#two' ? 'Geology notes' : 'Biology notes';
+			}
+			nameTab();
+			addEventListener('hashchange', nameTab);
+		</script>
+	</body>
+</html>

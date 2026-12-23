@@ -1,0 +1,87 @@
+---
+interface Props {
+	name: string;
+	legend: string;
+	frames: [label: string, file: string, description: string][];
+}
+
+const { name, legend, frames } = Astro.props;
+---
+
+<fieldset class="captures">
+	<legend>{legend}</legend>
+	{
+		frames.map(([label, file, description], i) => (
+			<>
+				<label>
+					<input type="radio" {name} checked={i === 0} />
+					{label}
+				</label>
+				<figure>
+					<a href={`/linux/${file}.webp`} aria-label={`Open full-size screenshot. ${description}`}>
+						<img
+							class="shot"
+							src={`/linux/${file}.webp`}
+							width="1440"
+							height="900"
+							fetchpriority="low"
+							alt={description}
+						/>
+					</a>
+					<figcaption>{description}</figcaption>
+				</figure>
+			</>
+		))
+	}
+</fieldset>
+
+<style>
+	.captures {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		min-width: 0;
+		margin: 1.4em 0;
+		padding: 0;
+		border: 0;
+	}
+	legend {
+		margin-bottom: 12px;
+		font-weight: 600;
+	}
+	label {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 7px 13px;
+		border: 1px solid var(--line);
+		border-radius: 30px;
+		font-size: 15px;
+		cursor: pointer;
+	}
+	input {
+		margin: 0;
+		accent-color: #ffc595;
+	}
+	label:hover,
+	label:has(:checked) {
+		border-color: #ffc595;
+		color: #ffc595;
+	}
+	label:has(:focus-visible) {
+		outline: 2px solid var(--ink);
+		outline-offset: 3px;
+	}
+	figure {
+		flex: 0 0 100%;
+		order: 1;
+		padding-top: 6px;
+	}
+	label:has(input:not(:checked)) + figure {
+		display: none;
+	}
+	a {
+		display: block;
+		cursor: zoom-in;
+	}
+</style>
