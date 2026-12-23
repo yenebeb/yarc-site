@@ -71,7 +71,10 @@ import { files } from '@/lib/downloads.ts';
 	<section class="band">
 		<div class="wrap">
 			<h2>From a package manager</h2>
-			<h3>Debian, Ubuntu (22.04+), Mint</h3>
+			<h3>macOS, with Homebrew</h3>
+			<p>The same app as the download above. The first launch still needs <strong>Open Anyway</strong>.</p>
+			<pre><code>brew install --cask yenebeb/yarc/yarc</code></pre>
+			<h3 style="margin-top: 28px">Debian, Ubuntu (22.04+), Mint</h3>
 			<p>Add YARC's apt repository once, and it updates with the rest of your system.</p>
 			<pre><code>sudo curl -fLo /etc/apt/sources.list.d/yarc.sources https://github.com/yenebeb/yarc/releases/latest/download/yarc.sources && sudo apt update && sudo apt install yarc</code></pre>
 			<h3 style="margin-top: 28px">Arch Linux, Omarchy</h3>
