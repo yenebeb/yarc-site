@@ -1,4 +1,7 @@
-node_modules
-.svelte-kit
-.vercel
-build
+node_modules/
+.astro/
+dist/
+.vercel/
+.env*
+test-results/
+playwright-report/

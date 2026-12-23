@@ -1,0 +1,148 @@
+{
+	"frames": [
+		{
+			"id": "dawn",
+			"hours": 7.5,
+			"captain": "watch",
+			"sunScale": 0.9321,
+			"birds": true,
+			"star": 0,
+			"ships": [
+				{
+					"index": 0,
+					"left": 565.258,
+					"waterline": 847.8607,
+					"scale": 0.8522,
+					"facingLeft": false,
+					"wake": 0.2698,
+					"foam": 0.0994,
+					"opacity": 1
+				},
+				{
+					"index": 1,
+					"left": 764.2969,
+					"waterline": 738.5703,
+					"scale": 0.5222,
+					"facingLeft": false,
+					"wake": 0.9751,
+					"foam": 0.8976,
+					"opacity": 1
+				},
+				{
+					"index": 2,
+					"left": 976.618,
+					"waterline": 760.9452,
+					"scale": 0.5106,
+					"facingLeft": false,
+					"wake": 1,
+					"foam": 1,
+					"opacity": 1
+				}
+			]
+		},
+		{
+			"id": "day",
+			"hours": 13,
+			"captain": "rest-day",
+			"sunScale": 0.48,
+			"birds": false,
+			"star": 0,
+			"ships": []
+		},
+		{
+			"id": "sunset",
+			"hours": 17.75,
+			"captain": "watch",
+			"sunScale": 0.8329,
+			"birds": true,
+			"star": 0,
+			"ships": [
+				{
+					"index": 0,
+					"left": 735.5995,
+					"waterline": 731.6735,
+					"scale": 0.4826,
+					"facingLeft": true,
+					"wake": 1,
+					"foam": 1,
+					"opacity": 1
+				},
+				{
+					"index": 1,
+					"left": 903.5371,
+					"waterline": 683.4583,
+					"scale": 0.2921,
+					"facingLeft": true,
+					"wake": 1,
+					"foam": 1,
+					"opacity": 1
+				},
+				{
+					"index": 2,
+					"left": 1074.0379,
+					"waterline": 688.4577,
+					"scale": 0.2724,
+					"facingLeft": true,
+					"wake": 1,
+					"foam": 1,
+					"opacity": 1
+				}
+			]
+		},
+		{
+			"id": "night",
+			"hours": 22.5,
+			"captain": "rest-lit",
+			"sunScale": 0.5875,
+			"birds": false,
+			"star": 1,
+			"ships": [
+				{
+					"index": 0,
+					"left": 534,
+					"waterline": 882.0706,
+					"scale": 0.92,
+					"facingLeft": false,
+					"wake": 0,
+					"foam": 0,
+					"opacity": 1
+				},
+				{
+					"index": 1,
+					"left": 693,
+					"waterline": 782.0706,
+					"scale": 0.64,
+					"facingLeft": true,
+					"wake": 0,
+					"foam": 0,
+					"opacity": 1
+				},
+				{
+					"index": 2,
+					"left": 891,
+					"waterline": 850.0706,
+					"scale": 0.72,
+					"facingLeft": true,
+					"wake": 0,
+					"foam": 0,
+					"opacity": 1
+				}
+			]
+		}
+	],
+	"stars": [
+		[-108, 95],
+		[-128, 116],
+		[-165, 95],
+		[-163, 71],
+		[-185, 55],
+		[-204, 41],
+		[-239, 47],
+		[-10, -15],
+		[-30, -29],
+		[-57, -32],
+		[-81, -23],
+		[-89, -38],
+		[-61, -46]
+	]
+}

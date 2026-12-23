@@ -1,0 +1,49 @@
+[
+	{
+		"q": "What is YARC?",
+		"paragraphs": [
+			"YARC is a free, open-source desktop browser built on Chromium using Electron. It’s an independent alternative to Arc, with Spaces, vertical tabs, split view and built-in ad and tracker blocking."
+		]
+	},
+	{
+		"q": "What can I bring from other browsers?",
+		"paragraphs": [
+			"Bring Spaces, pinned tabs, Essentials and history from Zen. Import bookmarks and history from Chrome, Edge or Brave, or a bookmarks file from any browser. With Export Everything, you can take your Spaces and tabs as bookmarks, history as a CSV file, extension links and Bends with you."
+		]
+	},
+	{
+		"q": "Can I use my Chrome extensions?",
+		"paragraphs": [
+			"Install compatible extensions per profile from the Chrome Web Store. Pin your favorites or open a supported side panel beside the page. Older Manifest V2 extensions and Chrome Sync aren’t supported."
+		],
+		"link": ["https://github.com/yenebeb/yarc#features", "See tested extensions"]
+	},
+	{
+		"q": "Where does my browsing data go?",
+		"paragraphs": [
+			"YARC keeps your data on your computer and collects no telemetry. It blocks ads and trackers by default. You can make exceptions for individual sites."
+		],
+		"id": "data"
+	},
+	{
+		"q": "Can I sync Spaces and history?",
+		"paragraphs": [
+			"Yes. Use your own drive, WebDAV server or local network. Set a sync password for end-to-end encryption. Sync Spaces, pins, favorites, folders, Bends and selected settings. Choose history separately for each profile. Today tabs and canvases stay on each computer."
+		],
+		"link": ["https://github.com/yenebeb/yarc/blob/main/docs/history-sync.md", "How sync works"]
+	},
+	{
+		"q": "Which computers can run YARC?",
+		"paragraphs": [
+			"macOS 13 or later on Apple silicon or Intel, Windows 10 or 11 on x64 or Arm, and Linux on x86-64. There’s no mobile app.",
+			"Mac and Windows may show a warning on first launch. Updates install when you quit. On Linux, use the update notice or your package manager. Sites that need Widevine for protected playback, including Netflix, require another browser."
+		],
+		"link": ["/download", "Installation guide"]
+	},
+	{
+		"q": "Can I connect my own AI apps?",
+		"paragraphs": [
+			"Yes. Access is off by default and turns off when you quit YARC. In Settings → AI Apps, connect Claude Code, Cursor or Codex through the Model Context Protocol. Choose what connected apps can do in each Space."
+		]
+	}
+]

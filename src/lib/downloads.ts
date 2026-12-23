@@ -1,0 +1,57 @@
+import { repo } from './site.ts';
+
+export const systems = [
+	{
+		name: 'macOS',
+		icon: 'apple',
+		installers: [
+			{
+				platform: 'macOS 13+, Apple silicon',
+				suffix: '-arm64.dmg',
+				label: 'Apple silicon',
+				note: '(M1 or newer)'
+			},
+			{ platform: 'macOS 13+, Intel', suffix: '-x64.dmg', label: 'Intel' }
+		]
+	},
+	{
+		name: 'Windows',
+		icon: 'win',
+		installers: [
+			{ platform: 'Windows 10 and 11', suffix: '-x64.exe', label: 'x64' },
+			{ platform: 'Windows on Arm', suffix: '-arm64.exe', label: 'Arm' }
+		]
+	},
+	{
+		name: 'Linux',
+		icon: 'linux',
+		installers: [
+			{ platform: 'Linux, AppImage', suffix: '-x86_64.AppImage', label: 'AppImage' },
+			{ platform: 'Debian and Ubuntu', suffix: '-amd64.deb', label: '.deb' }
+		]
+	}
+];
+export const files = systems.flatMap((system) => system.installers);
+
+interface Asset {
+	name: string;
+	browser_download_url: string;
+}
+interface Release {
+	tag_name: string;
+	assets: Asset[];
+}
+
+// Keep the link to GitHub's latest release if an installer is missing or unexpected.
+export function installers({ tag_name: version, assets }: Release) {
+	const links = new Map<string, string>();
+	if (typeof version !== 'string' || !/^v\d+\.\d+\.\d+$/.test(version) || !Array.isArray(assets))
+		return links;
+	for (const { suffix } of files) {
+		const prefix = suffix.endsWith('.exe') ? 'YARC-Setup-' : 'YARC-';
+		const name = prefix + version.slice(1) + suffix;
+		const url = repo + '/releases/download/' + version + '/' + name;
+		if (assets.some((a) => a.name === name && a.browser_download_url === url)) links.set(suffix, url);
+	}
+	return links;
+}

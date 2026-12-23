@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+import features from '@/data/features.json';
+const topics = features as [string, [string, string][]][];
+---
+
+<section id="more" aria-labelledby="moretitle">
+	<div class="morehead">
+		<h2 id="moretitle">Beyond <em>the tabs.</em></h2><button
+			type="button"
+			class="browse"
+			aria-controls="catalog"
+			aria-expanded="false"><span>Explore features</span> <Icon name="right" /></button
+		>
+	</div>
+	<div class="showcase">
+		<button
+			type="button"
+			class="photos enlarge"
+			aria-haspopup="dialog"
+			aria-label="Enlarge the Canvases screenshot"
+		>
+			<img
+				loading="lazy"
+				src="/tour/canvas.webp"
+				width="1120"
+				height="700"
+				alt="A YARC canvas with a clipped guide, local forecast, route notes and a packing list."
+			/>
+			<img
+				loading="lazy"
+				aria-hidden="true"
+				src="/tour/bends.webp"
+				width="1120"
+				height="700"
+				alt="Bends appearance controls beside the Dolomites guide in YARC."
+			/>
+			<img
+				loading="lazy"
+				aria-hidden="true"
+				src="/tour/feeds.webp"
+				width="1120"
+				height="700"
+				alt="A new Live Folder with GitHub pull requests and feed options."
+			/>
+			<img
+				loading="lazy"
+				aria-hidden="true"
+				src="/tour/player.webp"
+				width="1360"
+				height="860"
+				alt="Video floating above a weather tab in YARC."
+			/>
+			<span><Icon name="zoom" /></span>
+		</button>
+		<div class="stories" role="group" aria-label="More YARC features">
+			<details id="boards" open data-preview>
+				<summary>Canvases<span class="fold" aria-hidden="true"></span></summary>
+				<div class="answer">
+					<p>
+						Clip a trail guide and a forecast onto one board. Add a packing list, then press play on the
+						forecast to see it live.
+					</p>
+				</div>
+			</details>
+			<details id="style">
+				<summary>Bends<span class="fold" aria-hidden="true"></span></summary>
+				<div class="answer">
+					<p>
+						Hide a distracting banner with Zap. Change the colors and type on a site while keeping its photos
+						intact.
+					</p>
+				</div>
+			</details>
+			<details id="live">
+				<summary>Live Folders<span class="fold" aria-hidden="true"></span></summary>
+				<div class="answer">
+					<p>
+						Follow a favorite feed or keep track of GitHub review requests in a folder that updates itself.
+					</p>
+				</div>
+			</details>
+			<details id="media">
+				<summary>Floating Player<span class="fold" aria-hidden="true"></span></summary>
+				<div class="answer">
+					<p>
+						Keep the trail video in view while you check the map, even in another app. Double-click to return
+						to its tab.
+					</p>
+				</div>
+			</details>
+		</div>
+	</div>
+	<details id="catalog">
+		<summary>Browse features by topic <Icon name="plus" /></summary>
+		<div class="catalog-inner">
+			<label class="filter"
+				><Icon name="search" />
+				<input
+					type="search"
+					placeholder="Search features, like sync or shortcuts"
+					aria-label="Search browser features"
+					id="query"
+				/></label
+			>
+			<span class="matches" role="status" aria-live="polite"></span>
+			<button class="jump" hidden type="button"></button>
+			<div class="index">
+				{
+					topics.map(([name, rows]) => (
+						<section>
+							<>
+								<h3>{name}</h3>
+								<dl>
+									{rows.map(([label, copy]) => (
+										<div>
+											<dt>{label}</dt>
+											<dd>{copy}</dd>
+										</div>
+									))}
+								</dl>
+							</>
+						</section>
+					))
+				}
+			</div>
+			<button type="button" class="collapse">Close feature guide <Icon name="right" /></button>
+		</div>
+	</details>
+</section>

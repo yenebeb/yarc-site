@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import Harbour from './Harbour.astro';
+---
+
+<section id="arc">
+	<div class="crossing">
+		<div class="text">
+			<h2>Moving from <em>Arc?</em></h2>
+			<p>
+				Keep your Spaces, folders and pinned tabs. Open YARC and type <strong>Import from Arc</strong> in the command
+				bar.
+			</p>
+			<details>
+				<summary>What moves with you <Icon name="right" /></summary><div>
+					<p>
+						Arc doesn’t need to open. YARC reads your local files and also imports profiles, favorites, Today
+						tabs and your archive. Select the full Arc folder to include browsing history. On the original
+						Mac, you can bring supported Boosts over as Bends.
+					</p><p>
+						Keep separate copies of any passwords or Easels you exported. You’ll need to sign in again. Arc
+						Notes and extensions stay behind. Reinstall your extensions from the Chrome Web Store.
+					</p><a href="/migrate-from-arc">Full migration guide <Icon name="right" /></a>
+				</div>
+			</details>
+		</div>
+		<div class="postcard" aria-hidden="true">
+			<div class="paper one"></div><div class="paper two"></div>
+			<div class="card">
+				<div class="stampview"><Harbour postcard /></div><div class="ticket">
+					<span>From Arc</span>
+					<Icon name="right" />
+					<span>YARC</span>
+				</div>
+				<div class="stamp"><img src="/icon.svg" alt="" /></div>
+				<div class="note">Your tabs are here.</div>
+			</div>
+		</div>
+	</div>
+</section>

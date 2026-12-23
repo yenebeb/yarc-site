@@ -1,0 +1,10 @@
+allowBuilds:
+  sharp: true
+trustPolicy: no-downgrade
+overrides:
+  # Until the CSS selector parser used through Astro/SVGO updates its range.
+  'css-what@<8.1.0': ^8.1.0
+  # Windows fixes for the version pulled in by ESLint.
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.1
+  # Security fixes for the DOM traversal used by SVGO's css-select.
+  'domutils@>=1.3.0 <4.1.0': ^4.1.0

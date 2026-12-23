@@ -11,11 +11,15 @@ body {
 	--panel: #141729;
 	--gold: #ffbe32;
 	--space: #6735c5;
-	--display: 'Space Grotesk', Inter, sans-serif;
+	--display: DM, sans-serif;
 	min-height: 100vh;
 	background: var(--bg);
 	color: var(--ink);
-	font: 16px/1.55 Inter, -apple-system, system-ui, sans-serif;
+	font:
+		16px/1.55 DM,
+		-apple-system,
+		system-ui,
+		sans-serif;
 	overflow-x: clip;
 }
 
@@ -101,7 +105,10 @@ body {
 	border-radius: 6px;
 	background: color-mix(in srgb, var(--gold) 12%, transparent);
 	color: var(--gold);
-	font: 600 14px/1.3 Inter, system-ui, sans-serif;
+	font:
+		600 14px/1.3 DM,
+		system-ui,
+		sans-serif;
 	letter-spacing: 0;
 }
 
@@ -214,35 +221,26 @@ body {
 	gap: 12px;
 }
 
-.doc table {
-	width: 100%;
-	border-collapse: collapse;
+.doc .facts > div {
+	display: grid;
+	grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+	gap: 0.4rem 1.5rem;
+	padding: 1rem 0;
+	border-block-start: 1px solid var(--line);
 }
-
-.doc th,
-.doc td {
-	padding: 14px 12px 14px 0;
-	border-top: 1px solid var(--line);
-	vertical-align: top;
-	text-align: left;
+.doc .facts dt {
+	margin: 0;
+	grid-row: span 4;
+	font-size: 1rem;
 }
-
-.doc th {
-	border-top: 0;
-	font-size: 14px;
-	color: var(--muted);
-	font-weight: 500;
+.doc .facts dd {
+	margin: 0;
+	grid-column: 2;
 }
-
-.doc td:first-child {
-	font-weight: 600;
-	width: 30%;
+.doc .facts dd strong {
+	color: var(--ink);
+	margin-inline-end: 0.5em;
 }
-
-.doc td + td {
-	color: var(--muted);
-}
-
 .doc .steps {
 	margin: 0;
 	padding: 0;
@@ -291,7 +289,11 @@ body {
 
 .doc kbd,
 .doc code {
-	font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace;
+	font:
+		0.85em ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		monospace;
 	background: var(--panel);
 	border: 1px solid var(--line);
 	border-radius: 6px;
@@ -385,12 +387,12 @@ body {
 }
 
 @media (max-width: 760px) {
-	.doc td[data-label]::before {
-		content: attr(data-label) ': ';
-		color: var(--ink);
-		font-weight: 600;
+	.doc .facts > div {
+		display: block;
 	}
-
+	.doc .facts dd {
+		margin-block-start: 0.4rem;
+	}
 	.doc .split,
 	.doc .steps {
 		grid-template-columns: minmax(0, 1fr);
@@ -404,25 +406,10 @@ body {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.doc nav a:not(.mark) {
-		display: none;
+	.doc nav .row {
+		gap: 0.6rem 1rem;
 	}
-
-	.doc td {
-		display: block;
-		width: auto !important;
-		padding: 4px 0;
-	}
-
-	.doc tr td:first-child {
-		padding-top: 16px;
-	}
-
-	.doc tr td + td {
-		border-top: 0;
-	}
-
-	.doc thead {
-		display: none;
+	.doc nav .mark {
+		width: 100%;
 	}
 }

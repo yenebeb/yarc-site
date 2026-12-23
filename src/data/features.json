@@ -1,0 +1,162 @@
+[
+	[
+		"Organize your sidebar",
+		[
+			[
+				"Spaces & profiles",
+				"Swipe between work and personal Spaces. Share a profile when you want the same sign-ins, or use different profiles for separate logins, history and extensions."
+			],
+			[
+				"Favorites, pins & folders",
+				"Favorites follow your profile. Group vertical tabs in folders. Close a pinned tab and its saved address stays put."
+			],
+			[
+				"Today & Archive",
+				"Temporary tabs archive after 12 hours of inactivity by default. Choose a day, a week, 30 days or never. Bring archived pages back from the Library."
+			],
+			["Undo & reopen", "Undo a sidebar move, reopen a closed tab or clear your unpinned tabs in one go."],
+			[
+				"Sleeping tabs",
+				"Unload a tab manually or let YARC free memory from idle tabs without removing them from your sidebar."
+			]
+		]
+	],
+	[
+		"Move between pages",
+		[
+			[
+				"Command bar & site search",
+				"Press ⌘T or Ctrl+T to find tabs and canvases in this Space, search history or run commands. Press Tab to search supported sites directly."
+			],
+			[
+				"Peek",
+				"Links to other sites from pins or favorites can open over the page. Shift-click to preview any link. Press Escape to dismiss it or keep it as a tab."
+			],
+			[
+				"Split view",
+				"Drag a tab onto the page or press Shift+Enter on a search result. Arrange up to four tabs side by side or stacked."
+			],
+			[
+				"Traffic Control",
+				"Route links from Mail, Slack and other apps by domain or path. Send GitHub links straight to your Work Space."
+			],
+			[
+				"Little Window",
+				"Open an outside link in a compact window using the profile you choose. Keep it in a Space or let the window close automatically."
+			],
+			[
+				"Multiple windows",
+				"Keep the same sidebar across windows, with separate selections and split views. Open an incognito window for a private session."
+			]
+		]
+	],
+	[
+		"Collect and revisit",
+		[
+			[
+				"Canvases & live captures",
+				"Capture part of a page with ⌘⇧2 or Ctrl+Shift+2. Press play to see the page update or revisit the original page. Export your board as a PNG image."
+			],
+			[
+				"Notes on a canvas",
+				"Save a text selection with a link to its source. Add checklists, photos, drawings, shapes and arrows."
+			],
+			[
+				"Live Folders",
+				"Follow RSS or Atom feeds and GitHub pull requests, review requests or custom searches. Folders refresh when opened and every ten minutes."
+			],
+			[
+				"Library",
+				"Find archived pages, filter synced history by device, manage Spaces and Bends, or drag a recent download into another app."
+			],
+			[
+				"Copy clean links",
+				"Copy the current address without known tracking parameters, or copy it as a Markdown link with the title."
+			]
+		]
+	],
+	[
+		"Make it yours",
+		[
+			[
+				"The Sea & Start Page",
+				"Choose a color, a gradient or The Sea for each Space. Let the waves follow your local sunrise and sunset. Hide the start cards to keep only the search field."
+			],
+			[
+				"Harbour",
+				"Choose Harbour in Edit Space to see Captain on the pier. Watch fishing boats come and go as the light changes."
+			],
+			[
+				"Day cycle icon",
+				"Choose Day cycle in Settings to let the YARC icon change with the sun and moon. Preview a time of day or keep the classic icon."
+			],
+			[
+				"Sidebar & appearance",
+				"Move the sidebar to the right, resize or hide it. Choose light or dark mode and reduce motion. On Windows and Linux, put the address in the sidebar and pin the title bar if you like."
+			],
+			[
+				"Bends & Zap",
+				"Restyle a site and hide, fade or blur elements. Choose where and when changes apply by Space and theme. Add custom CSS or JavaScript for finer control."
+			],
+			[
+				"Keyboard shortcuts",
+				"Change shortcuts for everyday commands. Press Ctrl+Tab to revisit recent tabs or use the keyboard to switch Spaces."
+			],
+			[
+				"Search engines",
+				"Choose Google, DuckDuckGo, Brave Search, Bing or Kagi. Use Find in Page to jump to a word in an article."
+			]
+		]
+	],
+	[
+		"Read, watch and work",
+		[
+			[
+				"Floating Player",
+				"Switch tabs while a video plays. Move or resize its floating window and double-click to return."
+			],
+			["Media Cards", "Pause music or return to a playing tab from the bottom of your sidebar."],
+			[
+				"Chrome extensions",
+				"Install supported extensions from the Chrome Web Store per profile. Pin them or open a resizable extension panel beside a page."
+			],
+			[
+				"Developer tools",
+				"Inspect a page in Chromium’s developer tools. If Chrome is installed, use Open in Chrome for sites that need it."
+			],
+			[
+				"Guided tour & updates",
+				"Run Take the YARC Tour from the command bar to practice in the browser. Open What’s New in YARC to catch up on new features."
+			]
+		]
+	],
+	[
+		"Keep control of your data",
+		[
+			[
+				"Privacy & blocking",
+				"No YARC account or telemetry. Ads and trackers are blocked by default. Check blocked requests and make exceptions by site."
+			],
+			[
+				"Site permissions",
+				"Review camera, microphone, notifications and location access by profile. Allow, block or forget a decision for an individual site."
+			],
+			[
+				"Spaces sync",
+				"Use your synced folder, Google Drive, OneDrive, Dropbox, WebDAV or a local network. Set a password for end-to-end encryption. Sync Spaces, pins, favorites, folders, Bends and selected settings."
+			],
+			[
+				"History sync",
+				"Choose which profiles share browsing history across computers. Today tabs and canvases stay local."
+			],
+			[
+				"Import",
+				"Bring your Arc sidebar or Zen Spaces, pins, Essentials and history. Import bookmarks and history from Chrome, Edge and Brave or load an HTML bookmarks file."
+			],
+			[
+				"Export Everything",
+				"Take your tabs as bookmarks by Space, history as a CSV file, links to reinstall extensions and the code for your Bends. Export canvas images separately."
+			]
+		]
+	]
+]
