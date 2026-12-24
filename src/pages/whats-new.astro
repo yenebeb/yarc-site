@@ -15,13 +15,14 @@ const day = (date: string) =>
 ---
 
 <Page
-	title="What's new in YARC Browser: release notes"
-	description="Release notes for YARC, the open-source Arc alternative: what changed in each of the latest versions, newest first, with dates."
+	title="YARC Browser release notes and changelog: what's new"
+	description="Release notes and changelog for YARC, the open-source Arc alternative: what changed in each of the latest versions, newest first, with dates."
 	path="/whats-new"
 	name="What's new"
 	chip="Release notes"
 	heading="What's new in YARC."
 	lede="What changed in each version, newest first. YARC updates itself on macOS and Windows; on Linux a pill in the sidebar tells you a new version is out."
+	updated={releases[0]?.date}
 	related={['/download', '/features', '/faq']}
 >
 	<section class="band">
@@ -53,7 +54,8 @@ const day = (date: string) =>
 							))}
 						</dl>
 						<p>
-							Older versions are on <a href={`${repo}/releases`}>GitHub</a>.
+							Older versions are on <a href={`${repo}/releases`}>GitHub</a> ·{' '}
+							<a href="/whats-new.xml">Atom feed</a>.
 						</p>
 					</>
 				) : (

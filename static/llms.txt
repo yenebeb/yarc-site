@@ -8,7 +8,7 @@ YARC is an independent project, not affiliated with The Browser Company. It is n
 
 - [Home](https://yarc.app/): interactive browser tour, a feature guide, migration from Arc and privacy questions
 - [Features](https://yarc.app/features): every feature with a picture
-- [Import from Arc](https://yarc.app/import-from-arc): what moves from Arc to YARC and what doesn't
+- [Import from Arc](https://yarc.app/import-from-arc): offline recovery from Arc's `StorableSidebar.json` on macOS and Windows, what moves and what doesn't, and exporting to `Bookmarks.html`
 - [Arc alternative](https://yarc.app/arc-alternative): Arc's features and their names in YARC, what YARC adds and lacks
 - [Migrate from Arc](https://yarc.app/migrate-from-arc): the move from Arc to YARC step by step, after the shutdown
 - [Arc for Windows](https://yarc.app/arc-for-windows): YARC on Windows 10 and 11 (x64 and Arm), install steps, winget, the Ctrl shortcuts
@@ -21,9 +21,9 @@ YARC is an independent project, not affiliated with The Browser Company. It is n
 - [YARC vs Dia](https://yarc.app/vs/dia): comparison with sources, as of December 2026
 - [YARC vs Ardia](https://yarc.app/vs/ardia): comparison with sources, as of December 2026
 - [YARC vs Cra](https://yarc.app/vs/cra): comparison with sources, as of December 2026
-- [What's new](https://yarc.app/whats-new): release notes of the latest versions, with dates
+- [What's new](https://yarc.app/whats-new): release notes of the latest versions, with dates ([Atom feed](https://yarc.app/whats-new.xml))
 - [Questions](https://yarc.app/faq)
-- [Download](https://yarc.app/download): installers for macOS, Windows and Linux, and how to install
+- [Download](https://yarc.app/download): installers for macOS, Windows and Linux, plus Homebrew, winget, apt and Arch
 - [Privacy](https://yarc.app/privacy.html)
 - [Terms](https://yarc.app/terms.html)
 

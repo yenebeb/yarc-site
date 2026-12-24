@@ -8,11 +8,19 @@ const views = postcard ? frames.filter((f) => f.id === 'night') : frames;
 {
 	views.map(({ id, captain, birds, ships }) => {
 		const night = id === 'night';
+		const lowPriority = postcard || id !== 'sunset';
+		const imgProps = {
+			alt: '',
+			draggable: false as const,
+			decoding: 'async' as const,
+			...(postcard ? { loading: 'lazy' as const } : {}),
+			...(lowPriority ? { fetchpriority: 'low' as const } : {})
+		};
 		return (
 			<div class={'view ' + id}>
-				<img class="plate heavens" src={asset('sky-' + id)} alt="" draggable="false" />
+				<img class="plate heavens" src={asset('sky-' + id)} {...imgProps} />
 				<div class="mist" />
-				<img class="orb" src={asset(night ? 'moon' : 'sun')} alt="" draggable="false" />
+				<img class="orb" src={asset(night ? 'moon' : 'sun')} {...imgProps} />
 				{night && (
 					<svg class="constellations" viewBox="-252 -152 504 304" fill="currentColor" aria-hidden="true">
 						<g opacity=".82" transform="rotate(-164)">
@@ -23,18 +31,16 @@ const views = postcard ? frames.filter((f) => f.id === 'night') : frames;
 						<path d="M0-10C1-2 1-1 6 0C1 1 1 2 0 7C-1 2-1 1-6 0C-1-1-1-2 0-10Z" />
 					</svg>
 				)}
-				{birds && <img class="gulls" src={asset('gulls')} alt="" draggable="false" />}
+				{birds && <img class="gulls" src={asset('gulls')} {...imgProps} />}
 				<div class="coast">
-					<img class="plate" src={asset('bay-' + id)} alt="" draggable="false" />
-					<img class="plate" src={asset('shore-' + id)} alt="" draggable="false" />
+					<img class="plate" src={asset('bay-' + id)} {...imgProps} />
+					<img class="plate" src={asset('shore-' + id)} {...imgProps} />
 					{night &&
-						['neighbours', 'home'].map((name) => (
-							<img class="plate" src={asset(name)} alt="" draggable="false" />
-						))}
+						['neighbours', 'home'].map((name) => <img class="plate" src={asset(name)} {...imgProps} />)}
 				</div>
 				<div class="waters">
-					{!postcard && <img class="plate shimmer" src={asset('ripples')} alt="" draggable="false" />}
-					<img class="glint" src={asset(night ? 'path-night' : 'path-sunset')} alt="" draggable="false" />
+					{!postcard && <img class="plate shimmer" src={asset('ripples')} {...imgProps} />}
+					<img class="glint" src={asset(night ? 'path-night' : 'path-sunset')} {...imgProps} />
 					{ships.map(({ index, left, waterline, scale, opacity, facingLeft, wake, foam }) => {
 						const hull = wake
 							? 'sailing-' + (index + 1)
@@ -55,20 +61,19 @@ const views = postcard ? frames.filter((f) => f.id === 'night') : frames;
 										<img
 											class="foam"
 											src={asset(facingLeft ? 'wake-in-breeze' : 'wake-out-breeze')}
-											alt=""
-											draggable="false"
+											{...imgProps}
 										/>
 									)}
-									<img class="hull" src={asset(hull)} alt="" draggable="false" />
+									<img class="hull" src={asset(hull)} {...imgProps} />
 								</div>
 							</div>
 						);
 					})}
 				</div>
 				<div class="dock">
-					<img class="plate" src={asset('pier-' + id)} alt="" draggable="false" />
-					{night && <img class="plate" src={asset('lantern-night')} alt="" draggable="false" />}
-					<img class="captain" src={asset(captain + (postcard ? '' : '-breeze'))} alt="" draggable="false" />
+					<img class="plate" src={asset('pier-' + id)} {...imgProps} />
+					{night && <img class="plate" src={asset('lantern-night')} {...imgProps} />}
+					<img class="captain" src={asset(captain + (postcard ? '' : '-breeze'))} {...imgProps} />
 				</div>
 			</div>
 		);

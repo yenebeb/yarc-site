@@ -12,5 +12,14 @@ const { name, alt, wide = false, loading = 'lazy' } = Astro.props;
 
 <picture>
 	<source media={onPlainScreen(wide)} srcset={`/media/${name}-small.webp`} />
-	<img class="shot" src={`/media/${name}.webp`} {alt} width="2176" height="1376" {loading} decoding="async" />
+	<img
+		class="shot"
+		src={`/media/${name}.webp`}
+		{alt}
+		width="2176"
+		height="1376"
+		{loading}
+		fetchpriority={loading === 'eager' ? 'high' : undefined}
+		decoding="async"
+	/>
 </picture>

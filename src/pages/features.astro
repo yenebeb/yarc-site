@@ -2,6 +2,7 @@
 import Clip from '@/components/Clip.astro';
 import Page from '@/components/Page.astro';
 import Shot from '@/components/Shot.astro';
+import { site } from '@/lib/site.ts';
 
 const shown: [string, string, string, string][] = [
 	[
@@ -92,6 +93,18 @@ const more = [
 	['Your shortcuts', "Arc's shortcuts work, and you can change every one in Settings."],
 	['Signed updates', 'Downloaded in the background on macOS and Windows, installed when you quit.']
 ];
+const featureListLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	name: 'YARC Browser features',
+	itemListElement: shown.map(([name, description], index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name,
+		description,
+		url: `${site}/features`
+	}))
+};
 ---
 
 <Page
@@ -102,6 +115,7 @@ const more = [
 	chip="Features"
 	heading="Just a browser. Plus the good parts."
 	lede="Real Chromium underneath, so sites and Chrome extensions work as in Chrome. On top: the sidebar, Spaces and command bar you know from Arc, and a few things of YARC's own."
+	ld={[featureListLd]}
 	related={[
 		'/arc-boosts-alternative',
 		'/open-source-chromium-arc',
