@@ -27,8 +27,32 @@ import { repo } from '@/lib/site.ts';
 
 		<p>
 			YARC installs extensions from the Chrome Web Store. It doesn’t ship Widevine, so you’ll need another
-			browser for Netflix. See the <a href="/arc-for-linux">Linux compatibility notes</a>.
+			browser for Netflix. See the <a href="/arc-for-linux">Linux compatibility notes</a> and the guides to <a
+				href={repo + '/blob/v0.5.0/docs/canvas.md'}>Canvases</a
+			> and <a href={repo + '/blob/v0.5.0/docs/bends.md'}>Bends</a>.
 		</p>
+
+		<h3 id="export">Taking the sidebar with you</h3>
+		<p>
+			We repeated the import on Linux with <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> and <a
+				href={repo + '/blob/v0.5.0/docs/fixtures/StorableSidebar.sample.json'}>the sample file</a
+			>. We chose <a href={repo + '/tree/v0.5.0#leaving-yarc'}>Export Everything</a> and imported <code
+				>Bookmarks.html</code
+			> into a fresh Chrome 159 profile. We compared the addresses with the original file. All 13 web links matched,
+			including three favorites, six pins and four open tabs. Chrome turned the Spaces into bookmark folders.
+		</p>
+		<LinuxCaptures
+			name="export"
+			legend="Where did the Recipes folder go?"
+			frames={[
+				['YARC', 'yarc-recipes', 'In YARC, Recipes is inside Reading in the Personal Space.'],
+				[
+					'Chrome',
+					'chrome-recipes',
+					'In Chrome, the Serious Eats bookmark is still under Personal → Reading → Recipes.'
+				]
+			]}
+		/>
 
 		<h2>Pinned tabs and link previews</h2>
 		<p>
@@ -175,8 +199,10 @@ import { repo } from '@/lib/site.ts';
 		<h2 id="support">Do Linux users have to wait for updates?</h2>
 		<p>
 			When a YARC build fails on Linux, the Mac and Windows releases wait too. We run{' '}
-			<a href={repo + '/blob/v0.4.26/.github/workflows/ci.yml'}>tests on all three desktops</a> and{' '}
-			<a href={repo + '/blob/v0.4.26/.github/workflows/release.yml#L12-L14'}
+			<a href={repo + '/blob/v0.5.0/.github/workflows/ci.yml#L80-L94'}>tests on all three desktops</a> and{
+				' '
+			}
+			<a href={repo + '/blob/v0.5.0/.github/workflows/release.yml#L12-L14'}
 				>publish the three builds together</a
 			>. That’s what we mean by first-class Linux support.
 		</p>

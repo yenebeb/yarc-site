@@ -6,15 +6,21 @@ import { site } from '@/lib/site.ts';
 const path = '/vs/linux';
 const headline = '5 Arc alternatives for Linux';
 const description =
-	'Compare YARC, Stedding, Ardia, Magnetite and Zen on Linux. See their sidebars, how they handle pinned tabs and which ones support Chrome extensions.';
+	'Compare YARC, Stedding, Ardia, Magnetite and Zen on Linux. See how YARC imports an Arc sidebar and which browsers support Chrome extensions.';
 const picks = [
 	{
 		name: 'YARC',
 		icon: '/icon.svg',
 		reason: 'Importing Arc Spaces on Linux',
 		extensions: 'Chrome',
-		review:
-			'YARC lets you import your Arc sidebar directly on Linux. In our test, the Spaces, folders and pinned tabs were right where we left them. You also get Split View, Peek and Chrome extensions. Linux gets updates alongside macOS and Windows.',
+		intro:
+			'If you’re moving from Arc to Linux, we’d start with YARC. It’s an open-source Chromium browser that runs Chrome extensions. Linux gets every release alongside macOS and Windows.',
+		review: [
+			'A pinned tab remembers where you started. Follow a link, close the tab and click the pin again. You’re back on the original page. Tuck the address bar into the sidebar and Ctrl+S leaves just the page.',
+			'If you miss Arc’s Easels and Boosts, try Canvases and Bends. Canvases let you put live sections of different sites on one board. With Bends, you can hide part of a site and it stays hidden on your next visit.',
+			'We imported a sample Arc sidebar directly on Linux without opening Arc. Both Spaces came back with their folders, favorites and pinned tabs.',
+			'After Arc shut down, we also wanted to know how easy it would be to leave YARC. We used Export Everything and imported the bookmarks into Chrome. All 13 links made it across. Even the Recipes folder was still inside Reading.'
+		],
 		link: '/arc-for-linux#install',
 		action: 'Install YARC on Linux',
 		shot: '/tour/doble.webp',
@@ -25,8 +31,9 @@ const picks = [
 		icon: '/linux/stedding.svg',
 		reason: 'A narrow sidebar',
 		extensions: 'Chrome',
-		review:
-			'Stedding shrinks the sidebar to a strip of icons, so you can switch tabs with one click. To bring your Spaces over from Arc, you start on your Mac or Windows PC, then sync or export them to Linux.',
+		review: [
+			'Stedding shrinks the sidebar to a strip of icons, so you can switch tabs with one click. To bring your Spaces over from Arc, you start on your Mac or Windows PC, then sync or export them to Linux.'
+		],
 		link: 'https://www.stedding.dev/linux/',
 		action: 'Get Stedding',
 		shot: '/linux/stedding.webp',
@@ -37,8 +44,9 @@ const picks = [
 		icon: '/linux/ardia.png',
 		reason: 'Built-in ad blocking',
 		extensions: 'Chrome',
-		review:
-			'Ardia comes with uBlock Origin. Move the address bar into the sidebar and one shortcut hides both. When we maximized the window, part of the page got cut off on X11. The whole page stayed visible on Wayland.',
+		review: [
+			'Ardia comes with uBlock Origin. Move the address bar into the sidebar and one shortcut hides both. When we maximized the window, part of the page got cut off on X11. The whole page stayed visible on Wayland.'
+		],
 		link: 'https://ardia.dev/downloads/',
 		action: 'Get Ardia',
 		shot: '/linux/ardia.webp',
@@ -49,8 +57,9 @@ const picks = [
 		icon: '/linux/magnetite.svg',
 		reason: 'Link previews',
 		extensions: 'Chrome',
-		review:
-			'Magnetite brings back Arc’s Peek. Shift-click a link to preview it over the page, then press Escape to return to the same spot. When you hide the sidebar, the top bar stays in view.',
+		review: [
+			'Magnetite brings back Arc’s Peek. Shift-click a link to preview it over the page, then press Escape to return to the same spot. When you hide the sidebar, the top bar stays in view.'
+		],
 		link: 'https://magnetitebrowser.org/',
 		action: 'Visit Magnetite',
 		shot: '/linux/magnetite-peek.webp',
@@ -61,8 +70,9 @@ const picks = [
 		icon: '/linux/zen.svg',
 		reason: 'Customizable toolbars',
 		extensions: 'Firefox',
-		review:
-			'Zen has its own take on Spaces, called Workspaces. Compact Mode lets you choose which toolbars to hide. Zen runs on Firefox, so you’ll need Firefox versions of any Chrome extensions you want to keep.',
+		review: [
+			'Zen has its own take on Spaces, called Workspaces. Compact Mode lets you choose which toolbars to hide. Zen runs on Firefox, so you’ll need Firefox versions of any Chrome extensions you want to keep.'
+		],
 		link: 'https://zen-browser.app/download/',
 		action: 'Get Zen',
 		shot: '/linux/zen-command.webp',
@@ -97,16 +107,19 @@ const article = {
 	<article class="band">
 		<div class="wrap guide">
 			{
-				picks.map(({ name, icon, review, link, action, shot, alt }, index) => (
+				picks.map(({ name, icon, intro, review, link, action, shot, alt }, index) => (
 					<section class="review" id={name.toLowerCase()} data-browser={name}>
 						<h2>
 							<img src={icon} width="38" height="38" alt="" />
 							{name}
 						</h2>
+						{intro && <p class="intro">{intro}</p>}
 						<a class="shot" href={shot}>
 							<img src={shot} alt={alt} width="1440" height="900" loading={index === 0 ? 'eager' : 'lazy'} />
 						</a>
-						<p>{review}</p>
+						{review.map((paragraph) => (
+							<p>{paragraph}</p>
+						))}
 						<a class="download" href={link}>
 							{action} →
 						</a>
@@ -198,6 +211,9 @@ const article = {
 		color: #dedbea;
 		font-size: clamp(16px, 1.6vw, 18px);
 		line-height: 1.6;
+	}
+	.review .intro {
+		margin: 0 0 20px;
 	}
 	.review .download,
 	#browsers a {

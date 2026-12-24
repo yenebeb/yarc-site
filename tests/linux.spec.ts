@@ -22,14 +22,21 @@ test.describe('Linux field guide without JavaScript', () => {
 			await expect
 				.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth))
 				.toBeGreaterThan(0);
-			await expect(review.locator('p')).toHaveCount(1);
+			const paragraphs = review.locator('p');
+			if (name === 'YARC') {
+				await expect(paragraphs.first()).toContainText('Linux');
+				await expect(review).toContainText('Export Everything');
+				expect(await paragraphs.count()).toBeGreaterThan(1);
+			} else {
+				await expect(paragraphs).toHaveCount(1);
+			}
 		}
 		await expect(page.locator('article details[open]')).toHaveCount(0);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 	});
 
 	test('open the relevant notes from Linux guide links', async ({ page }) => {
-		for (const id of ['support', 'arm', 'ardia-windows']) {
+		for (const id of ['support', 'arm', 'ardia-windows', 'export']) {
 			await page.goto('/vs/linux#' + id);
 			await expect(page.locator('#' + id)).toBeInViewport();
 		}
@@ -38,6 +45,10 @@ test.describe('Linux field guide without JavaScript', () => {
 	test('change screenshots with the keyboard and keep the examples independent', async ({ page }) => {
 		await page.goto('/vs/linux');
 		await page.getByText('How we tested the five picks', { exact: true }).click();
+		const transfer = page.getByRole('group', { name: /Recipes folder/ });
+		await expect(transfer.locator('figure:visible img')).toHaveAttribute('src', '/linux/yarc-recipes.webp');
+		await transfer.getByRole('radio', { name: 'Chrome' }).check();
+		await expect(transfer.locator('figure:visible img')).toHaveAttribute('src', '/linux/chrome-recipes.webp');
 		const example = page.getByRole('group', { name: /hide the whole toolbar/ });
 		const ardia = page.getByRole('group', { name: /Ardia 0/ });
 		const peek = page.getByRole('group', { name: /How do links open/ });
