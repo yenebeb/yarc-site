@@ -6,7 +6,7 @@ import { repo, site } from '@/lib/site.ts';
 const path = '/vs/linux';
 const headline = 'The best Arc alternatives for Linux';
 const description =
-	'We tried 21 browsers on Linux. YARC is our pick for the most polished Arc alternative, with Spaces, Chrome extensions and first-class Linux support.';
+	'We built YARC to give Linux users the Arc experience we kept waiting for. We tried 21 browsers on Linux. Here’s how YARC compares with four other alternatives.';
 const yarc = {
 	name: 'YARC',
 	reason: 'Arc’s sidebar and first-class Linux support',
@@ -77,25 +77,28 @@ const article = {
 ---
 
 <Page
-	title="Best Arc alternatives for Linux | Why YARC is our pick"
+	title="Best Arc alternatives for Linux | Why we built YARC"
 	{description}
 	{path}
 	name="Arc alternatives for Linux"
 	chip="23 December 2026"
 	parent={['Compare browsers', '/vs']}
 	heading="The best Arc alternatives"
-	lede="We tried 21 browsers on Linux. YARC is the most polished Arc alternative we found. Here’s why we’d use it every day and how it compares with four others."
+	lede="We loved Arc. Every time a new feature came out, those of us on Linux were still waiting for a download button. We got tired of feeling like second-class citizens, so we built YARC."
 	ld={[article]}
 >
 	<em slot="accent" class="linux-title"> for Linux</em>
+	<p slot="actions" class="lede">
+		We tried 21 browsers on Linux for this guide. Here’s what makes YARC the most polished Arc alternative we
+		tested.
+	</p>
 	<article class="band">
 		<div class="wrap guide">
 			<section class="review" id="yarc" data-browser={yarc.name}>
 				<h2><img src="/icon.svg" width="38" height="38" alt="" />{yarc.name}</h2>
 				<p class="intro">
-					<strong>Linux users are first-class citizens in YARC.</strong> Arc never shipped on Linux. YARC doesn’t
-					ship without it. We test the browser on Linux, macOS and Windows. If the Linux build fails, the release
-					waits for everyone.
+					<strong>Linux users are first-class citizens in YARC.</strong> We test the browser on Linux, macOS and
+					Windows. If the Linux build fails, the Mac and Windows releases wait too.
 				</p>
 				<a class="shot" href={yarc.shot}>
 					<img
