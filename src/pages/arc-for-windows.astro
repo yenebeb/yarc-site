@@ -1,4 +1,5 @@
 ---
+import Clip from '@/components/Clip.astro';
 import Page from '@/components/Page.astro';
 import { faqLd, latest } from '@/lib/site.ts';
 
@@ -62,14 +63,13 @@ const questions = [
 	<section class="band">
 		<div class="wrap">
 			<figure>
-				<img
-					class="shot"
-					src="/media/spaces.gif"
-					alt="Switching from the Personal space to the Work space in the YARC sidebar"
-					width="1088"
-					height="688"
+				<Clip
+					name="spaces"
+					alt="Going from the Personal space to Work, to Reading and back, each with its own landscape, favorites and tabs"
+					wide
+					loading="eager"
 				/>
-				<figcaption>Spaces in YARC. Recorded on a Mac; the Windows version has the same sidebar.</figcaption>
+				<figcaption>Spaces in YARC, recorded on Windows.</figcaption>
 			</figure>
 		</div>
 	</section>

@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 import { faqLd } from '@/lib/site.ts';
 
 interface Props {
@@ -89,14 +90,10 @@ const {
 			<h2 style="margin-top: 40px">Pick YARC if</h2>
 			<ul>{pickYarc.map((line) => <li>{line}</li>)}</ul>
 			<figure style="margin-top: 32px">
-				<img
-					class="shot"
-					src="/media/sidebar.webp"
-					alt="YARC browser with its vertical sidebar of favorites, a pinned tab and Today tabs next to a page"
-					width="1600"
-					height="1012"
-					loading="lazy"
-					decoding="async"
+				<Shot
+					name="sidebar"
+					alt="YARC's sidebar next to a weather page: the address on top, then favorites, pinned tabs, a folder and Today tabs"
+					wide
 				/>
 				<figcaption>YARC, for reference.</figcaption>
 			</figure>
