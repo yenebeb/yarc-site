@@ -1,6 +1,7 @@
 body {
 	margin: 0;
 	background: #0d0b21;
+	color-scheme: dark;
 }
 
 .doc {
@@ -308,6 +309,8 @@ body {
 	border-radius: 10px;
 	background: var(--panel);
 	border: 1px solid var(--line);
+	line-height: 1.55;
+	white-space: pre-wrap;
 	overflow-x: auto;
 }
 
@@ -315,7 +318,7 @@ body {
 	border: 0;
 	padding: 0;
 	background: none;
-	overflow-wrap: normal;
+	overflow-wrap: anywhere;
 }
 
 .doc .closing {

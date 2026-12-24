@@ -1,7 +1,7 @@
 ---
 import Page from '@/components/Page.astro';
 import { latest } from '@/lib/site.ts';
-import { files } from '@/lib/downloads.ts';
+import { files, linuxCommands } from '@/lib/downloads.ts';
 ---
 
 <Page
@@ -74,12 +74,12 @@ import { files } from '@/lib/downloads.ts';
 			<h3>macOS, with Homebrew</h3>
 			<p>The same app as the download above. The first launch still needs <strong>Open Anyway</strong>.</p>
 			<pre><code>brew install --cask yenebeb/yarc/yarc</code></pre>
-			<h3 style="margin-top: 28px">Debian, Ubuntu (22.04+), Mint</h3>
+			<h3 style="margin-top: 28px">Debian 12+, Ubuntu 22.04+, Mint 21+</h3>
 			<p>Add YARC's apt repository once, and it updates with the rest of your system.</p>
-			<pre><code>sudo curl -fLo /etc/apt/sources.list.d/yarc.sources https://github.com/yenebeb/yarc/releases/latest/download/yarc.sources && sudo apt update && sudo apt install yarc</code></pre>
+			<pre><code>{linuxCommands.apt}</code></pre>
 			<h3 style="margin-top: 28px">Arch Linux, Omarchy</h3>
 			<p>Needs <code>base-devel</code>. Run <code>yarc-update</code> to get a new version.</p>
-			<pre><code>curl -LO https://github.com/yenebeb/yarc/releases/latest/download/PKGBUILD && makepkg -si</code></pre>
+			<pre><code>{linuxCommands.arch}</code></pre>
 		</div>
 	</section>
 

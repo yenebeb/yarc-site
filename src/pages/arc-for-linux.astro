@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import { linuxCommands } from '@/lib/downloads.ts';
 import { desktopRelease } from '@/lib/releases.ts';
 import { faqLd, latest, repo } from '@/lib/site.ts';
 
@@ -15,19 +16,19 @@ const questions = [
 	],
 	[
 		'Which Linux packages does YARC have?',
-		'An AppImage for x86-64 Linux, a .deb with an apt repository for Debian, Ubuntu 22.04 and newer and Mint, and a PKGBUILD for Arch Linux and Omarchy.'
+		'An apt repository and standalone .deb for Debian 12+, Ubuntu 22.04+ and Mint 21+, a PKGBUILD for Arch Linux and Omarchy, and an x86-64 AppImage.'
 	],
 	[
 		'How does YARC update on Linux?',
-		'With the apt repository it updates with the rest of your system. With the Arch package, run yarc-update. With the AppImage, a pill in the sidebar says a new version is out and you download the new file.'
+		'With the apt repository, it updates with the rest of your system. With the Arch package, run yarc-update. With the AppImage or a standalone .deb, an Update Available pill in the sidebar opens a dialog with download and release-notes links so you can install the new file.'
 	],
 	[
-		'Can I bring my Arc data from a Mac to Linux?',
-		'Yes. Copy the folder ~/Library/Application Support/Arc from the Mac, run Import from Arc in YARC on Linux and select Choose Folder. If you only have StorableSidebar.json, select Choose File. Import Boosts on the Mac first, then move them with sync or as files.'
+		'Can I bring my Arc data from a Mac or Windows PC to Linux?',
+		'Yes. Copy your Arc folder to Linux (on a Mac it is ~/Library/Application Support/Arc; on Windows it is %LOCALAPPDATA%\\Packages\\TheBrowserCompany.Arc_…\\LocalCache\\Local\\Arc), run Import from Arc in YARC and select Choose Folder…. If you only have StorableSidebar.json, select Choose File…. Import Boosts on the Mac first, then move them with sync or as files.'
 	],
 	[
 		'Do Chrome extensions work in YARC on Linux?',
-		'Yes. Extensions install from the Chrome Web Store, per profile. Manifest V2 extensions are not supported.'
+		'Yes. Compatible extensions install from the Chrome Web Store, per profile. Manifest V2 extensions are not supported.'
 	],
 	[
 		'Does Netflix work in YARC on Linux?',
@@ -38,7 +39,7 @@ const questions = [
 
 <Page
 	title="YARC Browser for Linux | Open-source Arc alternative"
-	description="Install YARC on Linux with APT, an Arch PKGBUILD or an AppImage. Get vertical tabs, Spaces and Chrome extensions on the same release as macOS and Windows."
+	description="Install YARC on Linux with APT, a direct .deb or AppImage download, or an Arch PKGBUILD. Vertical tabs, Spaces and Chrome extensions on the same release as macOS and Windows."
 	path="/arc-for-linux"
 	name="YARC for Linux"
 	chip="YARC for Linux · x86-64"
@@ -60,7 +61,7 @@ const questions = [
 			width="1120"
 			height="700"
 		/>
-		<figcaption>Press <kbd>Ctrl</kbd> + <kbd>T</kbd> to find a tab without leaving the keyboard.</figcaption>
+		<figcaption>Press <kbd>Ctrl+T</kbd> to find a tab without leaving the keyboard.</figcaption>
 	</figure>
 
 	<section class="band release">
@@ -101,39 +102,54 @@ const questions = [
 		<div class="wrap">
 			<h2 id="install">Install YARC on Linux</h2>
 			<p>
-				Choose the package for your x86-64 computer. For ARM, see <a href="/vs/linux#arm"
-					>browsers with Linux ARM builds</a
+				Choose the package for your x86-64 computer. For ARM64, see <a href="/vs/linux#arm"
+					>browsers with Linux ARM64 builds</a
 				>.
 			</p>
-			<h3>Debian, Ubuntu (22.04+), Mint</h3>
-			<p>Add YARC's apt repository once, and it updates with the rest of your system.</p>
-			<pre><code>sudo curl -fLo /etc/apt/sources.list.d/yarc.sources https://github.com/yenebeb/yarc/releases/latest/download/yarc.sources && sudo apt update && sudo apt install yarc</code></pre>
+
+			<h3>Debian 12+, Ubuntu 22.04+, Mint 21+ (recommended: apt repository)</h3>
 			<p>
-				Or download <code>YARC-&lt;version&gt;-amd64.deb</code> from <a href={latest}>the newest release</a> and
-				install that one file.
+				Add YARC's apt repository once (requires apt 2.4+ and <code>curl</code>; if <code>curl</code> is missing,
+				run <code>sudo apt install curl</code> first), and YARC updates with the rest of your system.
+			</p>
+			<pre><code>{linuxCommands.apt}</code></pre>
+			<div class="cta direct">
+				<a class="btn" href={latest} data-asset="-amd64.deb">Download .deb · x86-64</a>
+			</div>
+			<p class="note">
+				Prefer a standalone package? Install the downloaded file with your package manager or{' '}
+				<code>sudo apt install ./YARC-&lt;version&gt;-amd64.deb</code>. Without the apt repository, future
+				updates are installed manually. If the button opens GitHub, choose the <code>-amd64.deb</code> file.
 			</p>
 
-			<h3 style="margin-top: 28px">Arch Linux, Omarchy</h3>
+			<h3 style="margin-top: 32px">Arch Linux, Omarchy</h3>
 			<p>
-				A package with a launcher entry. It needs <code>base-devel</code>. Run <code>yarc-update</code> to get a
-				new version.
+				Run this in an empty folder to install YARC as a package with a launcher entry (needs{' '}
+				<code>base-devel</code>). Run <code>yarc-update</code> whenever a new version comes out.
 			</p>
-			<pre><code>curl -LO https://github.com/yenebeb/yarc/releases/latest/download/PKGBUILD && makepkg -si</code></pre>
+			<pre><code>{linuxCommands.arch}</code></pre>
 
-			<h3 style="margin-top: 28px">AppImage for x86-64 Linux</h3>
+			<h3 style="margin-top: 32px">AppImage for x86-64 Linux</h3>
+			<div class="cta direct">
+				<a class="btn" href={latest} data-asset="-x86_64.AppImage">Download AppImage · x86-64</a>
+			</div>
 			<p>
-				Download <code>YARC-&lt;version&gt;-x86_64.AppImage</code> from <a href={latest}>the newest release</a
-				>, make it executable and run it.
+				Make the downloaded file executable and launch it (use its exact filename so you don't accidentally
+				launch an older copy in the same folder). If the button opens GitHub, choose the{' '}
+				<code>-x86_64.AppImage</code> file.
 			</p>
-			<pre><code>chmod +x YARC-*-x86_64.AppImage && ./YARC-*-x86_64.AppImage</code></pre>
-			<p>
-				On Ubuntu 24.04 and newer you may need to allow unprivileged user namespaces for Chromium's sandbox.
+			<pre><code>chmod +x ./YARC-&lt;version&gt;-x86_64.AppImage && ./YARC-&lt;version&gt;-x86_64.AppImage</code></pre>
+			<p class="note">
+				AppImages require FUSE 2 (<code>libfuse2</code> on Ubuntu 22.04, <code>libfuse2t64</code> on Ubuntu 24.04+).
+				On Ubuntu 24.04 and newer, Chromium's sandbox works out of the box with the apt repository or{' '}
+				<code>.deb</code> package above, so we recommend those over the AppImage.
 			</p>
 			<p>
 				To make YARC your default browser, press <kbd>Ctrl+T</kbd> and run <strong
 					>Make YARC the Default Browser</strong
-				>. Since <a href={repo + '/releases/tag/v0.4.21'}>YARC 0.4.21</a>, YARC checks whether your desktop
-				accepted the change.
+				> (AppImage users need a desktop launcher entry first). Since{' '}
+				<a href={repo + '/releases/tag/v0.4.21'}>YARC 0.4.21</a>, YARC checks whether your desktop accepted
+				the change.
 			</p>
 		</div>
 	</section>
@@ -144,19 +160,25 @@ const questions = [
 			<ul class="grid">
 				<li>
 					<h3>The whole browser</h3><p>
-						Sidebar, Spaces with their own profiles, command bar, split view, Peek, Little Window, Canvases
-						and Bends.
+						Sidebar, Spaces that can use separate profiles, command bar, split view, Peek, Little Window,
+						Canvases and Bends.
 					</p>
 				</li>
 				<li>
 					<h3>Chrome extensions</h3><p>
-						From the Chrome Web Store, per profile. Ads and trackers are blocked without one.
+						Compatible extensions from the Chrome Web Store, per profile. Ads and trackers are blocked without
+						one.
 					</p>
 				</li>
 				<li>
 					<h3>Open source</h3><p>GPL-3.0-or-later. Read it, build it, package it for your distribution.</p>
 				</li>
-				<li><h3>Nothing collected</h3><p>No telemetry, no account, no YARC servers.</p></li>
+				<li>
+					<h3>Nothing collected</h3><p>
+						No telemetry, no account, no YARC servers. YARC only checks for updates and refreshes ad-blocking
+						lists.
+					</p>
+				</li>
 				<li>
 					<h3>Sync without a company</h3><p>
 						End-to-end encrypted, through a folder you already sync, your own WebDAV server, a cloud drive or
@@ -165,8 +187,9 @@ const questions = [
 				</li>
 				<li>
 					<h3>Tested on Linux</h3><p>
-						Our Linux tests run on Ubuntu with X11. That test run doesn’t cover Wayland. <a
-							href={repo + '/issues'}>Report a Linux issue</a
+						Automated Linux tests run on Ubuntu with X11, and we also check YARC manually on{' '}
+						<a href="/vs/linux#restart">X11 and Wayland</a>. <a href={repo + '/issues'}
+							>Report a Linux issue</a
 						> with your distribution and desktop environment.
 					</p>
 				</li>
@@ -185,9 +208,9 @@ const questions = [
 				</div>
 				<div><dt>Arch package</dt><dd><code>yarc-update</code></dd></div>
 				<div>
-					<dt>AppImage</dt><dd>
-						An <strong>Update Available</strong> pill in the sidebar links the new file. The AppImage doesn't replace
-						itself.
+					<dt>AppImage and standalone .deb</dt><dd>
+						When update checks are enabled, an <strong>Update Available</strong> pill in the sidebar opens a dialog
+						with download and release-notes links so you can grab and install the new file.
 					</dd>
 				</div>
 			</dl>
@@ -198,12 +221,14 @@ const questions = [
 		<div class="wrap">
 			<h2 id="move">Bringing Arc along from a Mac or a Windows PC</h2>
 			<p>
-				Arc kept your sidebar in a folder on the computer it ran on. Copy that folder to your Linux machine
-				(on a Mac it is <code>~/Library/Application Support/Arc</code>), press <kbd>Ctrl+T</kbd>, run{' '}
-				<strong>Import from Arc</strong> and pick <strong>Choose Folder…</strong>. Select the folder
-				containing{' '}
-				<code>StorableSidebar.json</code>. If you only have that file, use <strong>Choose File…</strong> to bring
-				over the sidebar. The file alone doesn’t include browsing history.
+				Arc kept your sidebar in a folder on the computer it ran on. Copy that folder securely to your Linux
+				machine: on a Mac it is <code>~/Library/Application Support/Arc</code>; on Windows it is{' '}
+				<code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_…\LocalCache\Local\Arc</code> (or{' '}
+				<code>%LOCALAPPDATA%\Arc</code>). Press <kbd>Ctrl+T</kbd>, run <strong>Import from Arc</strong> and pick{
+					' '
+				}
+				<strong>Choose Folder…</strong> to select the folder containing <code>StorableSidebar.json</code>. If
+				you only have that file, use <strong>Choose File…</strong> to bring over the sidebar without browsing history.
 			</p>
 			<p><a href="/migrate-from-arc">The migration, step by step</a></p>
 		</div>
@@ -213,10 +238,10 @@ const questions = [
 		<div class="wrap">
 			<h2>What to know first</h2>
 			<dl class="facts">
-				<div><dt>x86-64 only</dt><dd>There is no Arm build for Linux yet.</dd></div>
+				<div><dt>x86-64 only</dt><dd>There is no ARM64 build for Linux yet.</dd></div>
 				<div><dt>No Netflix, Disney+ or Spotify web</dt><dd>YARC has no Widevine.</dd></div>
 				<div>
-					<dt>Not on the AUR, Flathub or Snap</dt><dd>
+					<dt>No official AUR, Flatpak or Snap package</dt><dd>
 						The Arch package is a PKGBUILD from the release page.
 					</dd>
 				</div>
@@ -242,6 +267,9 @@ const questions = [
 			</dl>
 		</div>
 	</section>
+	<script>
+		import '../scripts/downloads.ts';
+	</script>
 </Page>
 
 <style>
@@ -289,6 +317,20 @@ const questions = [
 	}
 	.band.release {
 		padding-bottom: 0;
+	}
+	.direct {
+		margin-top: 16px;
+	}
+	.direct .btn {
+		color: var(--ink);
+		border-color: #ffffff4d;
+		border-radius: 2em;
+		padding: 10px 20px;
+		font-size: 15px;
+	}
+	.direct .btn:hover {
+		border-color: #ffcb9f;
+		color: #ffcb9f;
 	}
 	@media (max-width: 760px) {
 		.joint {

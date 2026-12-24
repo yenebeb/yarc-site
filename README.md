@@ -30,7 +30,7 @@ pnpm test:e2e
 
 ## Releases and publishing
 
-Both download pickers link to the latest official release before JavaScript runs. They request the current public release on GitHub and only replace links for matching official installers. Update `src/lib/downloads.ts` and the tests together if filenames change.
+The download pickers on the homepage, `/download` and `/arc-for-linux` link to the latest official release before JavaScript runs. They request the current public release on GitHub and only replace links for matching official installers. Update `src/lib/downloads.ts` and the tests together if filenames change.
 
 The build fetches release notes for `/whats-new`. It falls back to non-bot change titles when the changelog is unavailable, or a link to GitHub when rate-limited. The existing daily workflow requests a rebuild using the repository's `VERCEL_DEPLOY_HOOK` secret. No token is required by the site.
 

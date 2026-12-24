@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
+import { linuxCommands } from '../src/lib/downloads.ts';
+import { latest } from '../src/lib/site.ts';
+
+const api = 'https://api.github.com/repos/yenebeb/yarc/releases/latest';
 
 test.describe('Linux field guide without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
@@ -109,5 +113,73 @@ test.describe('Linux field guide without JavaScript', () => {
 		await expect(page.locator('i')).toBeInViewport();
 		await page.getByRole('link', { name: /Next page/ }).click();
 		await expect(page.locator('article h1')).toHaveText('Afterglow', { useInnerText: true });
+	});
+
+	test('Linux install guide keeps direct download fallbacks and wraps commands without horizontal scroll', async ({
+		page
+	}) => {
+		for (const path of ['/arc-for-linux', '/download']) {
+			await page.goto(path);
+			const preBlocks = await page.locator('pre').all();
+			expect(preBlocks.length).toBeGreaterThanOrEqual(3);
+			for (const block of preBlocks) {
+				const fits = await block.evaluate((el) => el.scrollWidth <= el.clientWidth);
+				expect(fits, `${path}: <pre> overflowed horizontally`).toBe(true);
+			}
+			const texts = await page.locator('pre code').allTextContents();
+			expect(texts).toContain(linuxCommands.apt);
+			expect(texts).toContain(linuxCommands.arch);
+		}
+		await page.goto('/arc-for-linux');
+		for (const suffix of ['-amd64.deb', '-x86_64.AppImage']) {
+			const link = page.locator(`[data-asset="${suffix}"]`);
+			await expect(link).toBeVisible();
+			await expect(link).toHaveAttribute('href', latest);
+		}
+	});
+});
+
+test.describe('Linux guide direct downloads', () => {
+	test('stay on latest when GitHub is rate-limited or returns unexpected URLs', async ({ page }) => {
+		await page.route(api, (route) => route.fulfill({ status: 429 }));
+		await page.goto('/arc-for-linux');
+		for (const suffix of ['-amd64.deb', '-x86_64.AppImage']) {
+			await expect(page.locator(`[data-asset="${suffix}"]`)).toHaveAttribute('href', latest);
+		}
+
+		await page.unroute(api);
+		await page.route(api, (route) =>
+			route.fulfill({
+				json: {
+					tag_name: 'v1.2.3',
+					assets: [
+						{
+							name: 'YARC-1.2.3-amd64.deb',
+							browser_download_url: 'https://evil.example/YARC-1.2.3-amd64.deb'
+						}
+					]
+				}
+			})
+		);
+		await page.goto('/arc-for-linux');
+		for (const suffix of ['-amd64.deb', '-x86_64.AppImage']) {
+			await expect(page.locator(`[data-asset="${suffix}"]`)).toHaveAttribute('href', latest);
+		}
+	});
+
+	test('upgrade matching Linux installers directly and leave missing ones on latest', async ({ page }) => {
+		const debName = 'YARC-1.2.3-amd64.deb';
+		const debHref = 'https://github.com/yenebeb/yarc/releases/download/v1.2.3/' + debName;
+		await page.route(api, (route) =>
+			route.fulfill({
+				json: {
+					tag_name: 'v1.2.3',
+					assets: [{ name: debName, browser_download_url: debHref }]
+				}
+			})
+		);
+		await page.goto('/arc-for-linux');
+		await expect(page.locator('[data-asset="-amd64.deb"]')).toHaveAttribute('href', debHref);
+		await expect(page.locator('[data-asset="-x86_64.AppImage"]')).toHaveAttribute('href', latest);
 	});
 });
