@@ -8,23 +8,14 @@ import Questions from '@/components/home/Questions.astro';
 import Icon from '@/components/home/Icon.astro';
 import questions from '@/data/questions.json';
 import { pages, more, faqLd, websiteLd, softwareAppLd } from '@/lib/site.ts';
-import { loadReleases } from '@/lib/releases.ts';
+import { desktopRelease } from '@/lib/releases.ts';
 import '@/styles/landing.css';
 import '@/styles/harbour.css';
 const title = 'YARC Browser: the free, open-source Arc alternative';
 const description =
 	'Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative for Mac, Windows and Linux. Import your Arc spaces, tabs and history in one step.';
-const [latestRelease] = await loadReleases();
-const aiExtra = [
-	"Connected apps share permissions. An app can send what it reads to its provider. With Act, it can use sites where you're signed in. You can pause, send a note or stop access.",
-	"A separate setting, Hint at AI-written sites, is on by default. It checks domains against a public list on your computer. It doesn't analyze the text of a page."
-];
-const faq = faqLd(
-	questions.map(({ q, paragraphs }, index) => [
-		q,
-		(index === questions.length - 1 ? [...paragraphs, ...aiExtra] : paragraphs).join(' ')
-	])
-);
+const latestRelease = await desktopRelease();
+const faq = faqLd(questions.map(({ q, paragraphs }) => [q, paragraphs.join(' ')]));
 ---
 
 <!doctype html>

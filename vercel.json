@@ -6,12 +6,11 @@
 	"outputDirectory": "dist",
 	"redirects": [
 		{
-			"source": "/:path*",
+			"source": "/(.*)",
 			"has": [{ "type": "host", "value": "www.yarc.app" }],
-			"destination": "https://yarc.app/:path*",
+			"destination": "https://yarc.app/$1",
 			"permanent": true
 		},
-		{ "source": "/index.html", "destination": "/", "permanent": true },
 		{ "source": "/media/spaces.gif", "destination": "/media/spaces-poster.webp", "permanent": true },
 		{
 			"source": "/media/command-bar.gif",
@@ -45,18 +44,6 @@
 		{
 			"source": "/_astro/(.*)",
 			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-		},
-		{
-			"source": "/fonts/(.*)",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-		},
-		{
-			"source": "/(harbour|tour|media|linux)/(.*)",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
-		},
-		{
-			"source": "/(icon\\.svg|og\\.png|apple-touch-icon\\.png|favicon-48\\.png)",
-			"headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
 		}
 	]
 }

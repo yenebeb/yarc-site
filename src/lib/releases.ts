@@ -32,6 +32,7 @@ export interface DesktopRelease {
 export interface ReleaseNotes {
 	version: string;
 	date: string;
+	publishedAt: string;
 	url: string;
 	notes: string[];
 }
@@ -86,9 +87,15 @@ async function fetchReleases(request: typeof fetch): Promise<ReleaseNotes[]> {
 			.map((r) => {
 				const version = r.tag_name.replace(/^v/, '');
 				const curated = notes[version];
+				const published = new Date(r.published_at);
+				const date = r.published_at.slice(0, 10);
+				const publishedAt = Number.isFinite(published.getTime())
+					? published.toISOString().replace(/\.\d{3}Z$/, 'Z')
+					: `${date}T00:00:00Z`;
 				return {
 					version,
-					date: r.published_at.slice(0, 10),
+					date,
+					publishedAt,
 					url: r.html_url,
 					notes: Array.isArray(curated) && curated.length ? curated : changes(r.body)
 				};

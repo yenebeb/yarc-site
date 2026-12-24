@@ -136,7 +136,7 @@ export const softwareAppLd = (description: string, release?: ReleaseMeta) => ({
 		'Canvases: capture parts of pages onto a board',
 		'Bends: per-site zaps, restyling, CSS and sandboxed scripts',
 		'Floating video player',
-		'Imports Arc spaces, profiles, favorites, pinned tabs, folders, archive, history and Boosts',
+		'Imports Arc spaces, profiles, favorites, pinned tabs, folders, archive and history (plus Boosts on the Mac where you used Arc)',
 		'Built-in ad and tracker blocking',
 		'Chrome Web Store extensions',
 		'End-to-end encrypted sync through a place you choose',

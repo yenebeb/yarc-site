@@ -85,24 +85,7 @@ const schemas = noindex
 			<header class="band">
 				<div class:list={['wrap', { illustrated: Astro.slots.has('illustration') }]}>
 					<div>
-						{
-							!noindex && (
-								<nav class="crumb" aria-label="Breadcrumb">
-									<ol>
-										<li>
-											<a href="/">YARC Browser</a>
-										</li>
-										{parent && (
-											<li>
-												<a href={parent[1]}>{parent[0]}</a>
-											</li>
-										)}
-										<li aria-current="page">{name}</li>
-									</ol>
-								</nav>
-							)
-						}
-						{chip && <p class="chip">{chip}</p>}
+						{chip && <span class="chip">{chip}</span>}
 						<h1>{heading}<slot name="accent" /></h1>
 						<p class="lede">{lede}</p>
 						<slot name="actions" />

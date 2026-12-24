@@ -30,11 +30,11 @@ const stays = [
 const questions = [
 	[
 		'Can I recover my Arc tabs and spaces without opening Arc?',
-		"Yes. Arc stopped opening on 22 December 2026, but it left StorableSidebar.json, StorableArchiveItems.json and its Chromium User Data folder on disk. YARC reads those files offline without signing in or contacting Arc's servers."
+		"Yes, as long as you haven't uninstalled Arc (on Windows, uninstalling the app removes its local folder). Arc stopped opening on 22 December 2026, but StorableSidebar.json, its optional archive file and its Chromium User Data folder stay on disk, and YARC reads them offline without signing in or contacting Arc's servers."
 	],
 	[
 		'Where does Arc store StorableSidebar.json on Mac and Windows?',
-		'On macOS, Arc keeps StorableSidebar.json in ~/Library/Application Support/Arc/. On Windows, it is inside the MSIX package folder at %LOCALAPPDATA%\\Packages\\TheBrowserCompany.Arc_ttt1ap7aakyb4\\LocalCache\\Local\\Arc\\ (YARC checks any TheBrowserCompany.Arc_* folder automatically).'
+		'On macOS, Arc keeps StorableSidebar.json in ~/Library/Application Support/Arc/. On Windows, it is inside the MSIX package folder at %LOCALAPPDATA%\\Packages\\TheBrowserCompany.Arc_ttt1ap7aakyb4\\LocalCache\\Local\\Arc\\ (YARC checks any TheBrowserCompany.Arc_* folder automatically). If you only kept StorableSidebar.json, use Choose File… in the importer to bring back your sidebar.'
 	],
 	[
 		'Can I export my Arc sidebar to Bookmarks.html for another browser?',
@@ -70,14 +70,13 @@ const howTo = {
 
 <Page
 	title="Import from Arc: recover spaces, pinned tabs and history"
-	description="Arc shut down, but StorableSidebar.json stays on disk. Import Arc spaces, pinned tabs, history and Boosts into YARC offline, or export Bookmarks.html."
+	description="Arc stopped opening, but its files stay on disk until you uninstall it. Import spaces, pinned tabs, history and Mac Boosts offline, or export Bookmarks.html."
 	path="/import-from-arc"
 	name="Import from Arc"
 	chip="Moving from Arc"
 	heading="Bring your Arc sidebar along."
-	lede="Arc stopped opening on 22 December 2026, but StorableSidebar.json and your profile history stay on disk. YARC reads Arc's own files offline, so your spaces, folders and pinned tabs move over in one step."
+	lede="YARC reads Arc's own files on your computer, so your spaces, folders and pinned tabs move over in one step. Arc doesn't have to open for it: its files stay on disk after the shutdown of 22 December 2026 as long as you haven't uninstalled it."
 	ogType="article"
-	updated="2026-12-24"
 	ld={[howTo, faqLd(questions)]}
 	related={['/migrate-from-arc', '/arc-boosts-alternative', '/arc-alternative', '/download']}
 >
@@ -114,23 +113,23 @@ const howTo = {
 		<div class="wrap">
 			<h2>Where Arc's files live</h2>
 			<p>
-				YARC finds Arc's folder automatically and never modifies it. If you want to back up the folder first
-				or copy it to another computer, these are the files YARC reads:
+				YARC finds Arc's folder automatically and never modifies it. <code>StorableSidebar.json</code> holds your
+				spaces, favorites, pinned tabs, folders and Today tabs; <code>StorableArchiveItems.json</code> (when present)
+				holds archived tabs; and <code>User Data</code> holds profiles and browsing history. If you only backed
+				up{' '}
+				<code>StorableSidebar.json</code>, pick <strong>Choose File…</strong> to recover your sidebar. Boosts live
+				in a separate cache on the Mac where Arc was signed in.
 			</p>
 			<dl class="facts">
 				<div>
 					<dt>macOS</dt><dd>
-						<code>~/Library/Application Support/Arc/</code> — holds <code>StorableSidebar.json</code>,{' '}
-						<code>StorableArchiveItems.json</code> and <code>User Data/</code>.
+						<code>~/Library/Application Support/Arc/</code>
 					</dd>
 				</div>
 				<div>
 					<dt>Windows</dt><dd>
-						<code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_ttt1ap7aakyb4\LocalCache\Local\Arc\</code> — holds{
-							' '
-						}
-						<code>StorableSidebar.json</code>, <code>StorableArchiveItems.json</code> and{' '}
-						<code>User Data\</code>.
+						<code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_ttt1ap7aakyb4\LocalCache\Local\Arc\</code> (don't
+						uninstall Arc first, or Windows removes this folder).
 					</dd>
 				</div>
 			</dl>

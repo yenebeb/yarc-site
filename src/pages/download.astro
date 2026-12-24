@@ -2,9 +2,9 @@
 import Page from '@/components/Page.astro';
 import { latest, pageUpdated, softwareAppLd } from '@/lib/site.ts';
 import { files, linuxCommands } from '@/lib/downloads.ts';
-import { loadReleases } from '@/lib/releases.ts';
+import { desktopRelease } from '@/lib/releases.ts';
 
-const [latestRelease] = await loadReleases();
+const latestRelease = await desktopRelease();
 const updated =
 	latestRelease?.date && latestRelease.date > pageUpdated['/download']
 		? latestRelease.date
@@ -87,10 +87,7 @@ const description =
 			<p>The same app as the download above. The first launch still needs <strong>Open Anyway</strong>.</p>
 			<pre><code>brew install --cask yenebeb/yarc/yarc</code></pre>
 			<h3 style="margin-top: 28px">Windows, with winget</h3>
-			<p>
-				YARC is in the Windows Package Manager's community repository. Installing with winget avoids
-				SmartScreen.
-			</p>
+			<p>YARC is in the Windows Package Manager's community repository.</p>
 			<pre><code>winget install YenebebSchwarze.YARC</code></pre>
 			<h3 style="margin-top: 28px">Debian 12+, Ubuntu 22.04+, Mint 21+</h3>
 			<p>Add YARC's apt repository once, and it updates with the rest of your system.</p>

@@ -11,7 +11,7 @@ const escapeXml = (value: string) =>
 
 export async function GET() {
 	const releases = await loadReleases();
-	const updatedDate = releases[0]?.date ?? pageUpdated['/whats-new'];
+	const updatedAt = releases[0]?.publishedAt ?? `${pageUpdated['/whats-new']}T00:00:00Z`;
 	const entries = releases
 		.map((release) => {
 			const href = `${site}/whats-new#v${release.version}`;
@@ -23,7 +23,7 @@ export async function GET() {
     <title>${escapeXml(`YARC ${release.version}`)}</title>
     <link rel="alternate" href="${escapeXml(href)}"/>
     <link rel="related" href="${escapeXml(release.url)}"/>
-    <updated>${release.date}T00:00:00Z</updated>
+    <updated>${release.publishedAt}</updated>
     <content type="html">${escapeXml(body)}</content>
   </entry>`;
 		})
@@ -37,7 +37,7 @@ export async function GET() {
   <subtitle>What changed in each version of YARC Browser, the open-source Arc alternative.</subtitle>
   <link rel="self" type="application/atom+xml" href="${site}/whats-new.xml"/>
   <link rel="alternate" type="text/html" href="${site}/whats-new"/>
-  <updated>${updatedDate}T00:00:00Z</updated>
+  <updated>${updatedAt}</updated>
   <author><name>Yenebeb Schwarze</name><uri>https://yenebeb.nl</uri></author>
 ${entries}
 </feed>\n`,

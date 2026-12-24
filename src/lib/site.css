@@ -100,7 +100,7 @@ body {
 
 .doc .chip {
 	display: table;
-	margin: 0 0 18px;
+	margin-bottom: 18px;
 	padding: 6px 12px;
 	border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
 	border-radius: 6px;
@@ -111,47 +111,6 @@ body {
 		system-ui,
 		sans-serif;
 	letter-spacing: 0;
-}
-
-.doc .crumb {
-	margin: 0 0 18px;
-	font-size: 14px;
-	color: var(--muted);
-}
-
-.doc .crumb ol {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 6px;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-
-.doc .crumb li {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.doc .crumb li + li::before {
-	content: '›';
-	content: '›' / '';
-	color: color-mix(in srgb, var(--muted) 65%, transparent);
-}
-
-.doc .crumb a {
-	font-size: 14px;
-	color: var(--muted);
-}
-
-.doc .crumb a:hover {
-	color: var(--gold);
-}
-
-.doc .crumb [aria-current='page'] {
-	color: var(--ink);
 }
 
 .doc .lede {

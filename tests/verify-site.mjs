@@ -30,7 +30,12 @@ assert.deepEqual(urlEntries.map((m) => m[1]).sort(), Array.from(indexable.keys()
 
 const atom = read('whats-new.xml');
 assert.match(atom, /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
+assert.match(atom, /<updated>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z<\/updated>/);
 assert.ok(atom.includes(`${site}/whats-new`));
+for (const [entry] of atom.matchAll(/<entry>[\s\S]*?<\/entry>/g)) {
+	assert.match(entry, /<updated>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z<\/updated>/);
+	assert.match(entry, /<link rel="alternate" href="https:\/\/yarc\.app\/whats-new#v[^"]+"\/>/);
+}
 assert.ok(existsSync('dist/favicon-48.png'));
 assert.ok(existsSync('dist/apple-touch-icon.png'));
 
@@ -39,8 +44,9 @@ const titles = new Set();
 for (const [path, html] of indexable) {
 	assert.ok(html.includes(`rel="canonical" href="${site}${path}"`), path);
 	assert.doesNotMatch(html, /noindex|%%[A-Z]+%%|---import /);
-	assert.equal(html.match(/<h1\b/g)?.length, 1, path);
-	assert.doesNotMatch(html, /<h1\b[^>]*>[\s\S]*?class="chip"/, path + ' h1 should not contain chip');
+	const h1Matches = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g);
+	assert.equal(h1Matches?.length, 1, path);
+	assert.doesNotMatch(h1Matches[0], /class="chip"/, path + ' h1 should not contain chip');
 	assert.match(html, /<meta name="description" content="[^"]+"/);
 	const title = html.match(/<title>(.+?)<\/title>/)?.[1];
 	assert.ok(title && !titles.has(title), path);
@@ -53,10 +59,7 @@ for (const [path, html] of indexable) {
 		if (path === '/vs/linux') {
 			const article = schemas.find((s) => s['@type'] === 'Article');
 			assert.equal(article?.mainEntityOfPage, site + path);
-			const h1 = html
-				.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1]
-				.replace(/<[^>]+>/g, '')
-				.trim();
+			const h1 = h1Matches[0].replace(/<[^>]+>/g, '').trim();
 			assert.equal(article?.headline, h1);
 		}
 		if (path === '/') {
@@ -83,7 +86,6 @@ for (const [path, html] of indexable) {
 				),
 				path
 			);
-			assert.ok(html.includes('class="crumb"'), path + ' visible breadcrumb');
 			if (path === '/download') {
 				assert.ok(
 					schemas.some((s) => s['@type'] === 'SoftwareApplication'),
@@ -112,9 +114,9 @@ assert.equal(new Set(browsers).size, browsers.length);
 assert.match(comparison, /property="og:type" content="article"/);
 assert.ok(read('llms.txt').includes(site + '/vs/linux'));
 for (const { source, destination, has } of JSON.parse(readFileSync('vercel.json', 'utf8')).redirects) {
-	if (has) continue;
-	if (source === '/index.html') {
-		assert.equal(destination, '/');
+	if (has) {
+		assert.equal(source, '/(.*)', 'host redirect must match /');
+		assert.equal(destination, `${site}/$1`);
 		continue;
 	}
 	assert.ok(!existsSync('dist' + source) && existsSync('dist' + destination), source + ' → ' + destination);
