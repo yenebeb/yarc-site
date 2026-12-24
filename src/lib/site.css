@@ -1,6 +1,7 @@
 body {
 	margin: 0;
 	background: #0d0b21;
+	color-scheme: dark;
 }
 
 .doc {
@@ -361,6 +362,8 @@ body {
 	border-radius: 10px;
 	background: var(--panel);
 	border: 1px solid var(--line);
+	line-height: 1.55;
+	white-space: pre-wrap;
 	overflow-x: auto;
 }
 
@@ -368,7 +371,7 @@ body {
 	border: 0;
 	padding: 0;
 	background: none;
-	overflow-wrap: normal;
+	overflow-wrap: anywhere;
 }
 
 .doc .closing {
@@ -465,5 +468,80 @@ body {
 	}
 	.doc nav .mark {
 		width: 100%;
+	}
+}
+
+/* The Linux guides share the type and colours of the Harbour at night. */
+.doc .illustrated {
+	display: grid;
+	grid-template-columns: 1.06fr 1fr;
+	gap: 4%;
+	align-items: center;
+}
+
+.doc .illustrated .chip {
+	background: transparent;
+	padding: 0;
+	border: 0;
+	color: #ffcb9f;
+	font-size: 16px;
+}
+
+.doc .illustrated h1 {
+	max-width: none;
+	font:
+		400 clamp(34px, 4.19vw, 56px) / 1.08 SerifY,
+		Georgia,
+		serif;
+	letter-spacing: -0.025em;
+}
+
+.doc .illustrated em {
+	color: #ffc595;
+	display: block;
+}
+
+.doc .illustrated .lede {
+	color: #ccc8de;
+	max-width: 48ch;
+	font-size: clamp(16px, 1.35vw, 19px);
+}
+
+.doc .illustrated .cta {
+	margin-top: 24px;
+	align-items: center;
+	gap: 14px 22px;
+}
+
+.doc .illustrated a {
+	color: #ffcb9f;
+	font-weight: 600;
+	text-underline-offset: 4px;
+}
+
+.doc .illustrated .btn {
+	border: 0;
+	border-radius: 2em;
+	color: #211630;
+	background: #ffcb9f;
+	font-weight: 700;
+}
+
+.doc .illustrated figure {
+	text-align: center;
+}
+
+.doc .illustrated figcaption {
+	color: #c5bfda;
+}
+
+@media (max-width: 940px) {
+	.doc .illustrated {
+		grid-template-columns: 1fr;
+		gap: 30px;
+	}
+
+	.doc .illustrated h1 {
+		font-size: min(8.5vw, 60px);
 	}
 }

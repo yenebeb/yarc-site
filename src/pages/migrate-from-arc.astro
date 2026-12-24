@@ -75,7 +75,7 @@ const questions = [
 	],
 	[
 		'How do I migrate to a different computer?',
-		'Copy the folder ~/Library/Application Support/Arc from the old Mac to the new computer. In YARC, run Import from Arc and pick Use a Different Copy. That folder has no Boosts: import those into YARC on the old Mac, then move the Bends with sync or as exported files.'
+		'Copy the folder ~/Library/Application Support/Arc from the old Mac to the new computer. In YARC, run Import from Arc. On Linux pick Choose Folder. If YARC already found a copy of Arc, pick Use a Different Copy first. The folder doesn’t include Boosts. Import those on the old Mac, then move the Bends with sync or as files.'
 	],
 	[
 		'Does the import work from Arc for Windows?',
@@ -209,9 +209,11 @@ const howTo = {
 					On the old Mac, copy <code>~/Library/Application Support/Arc</code> to a drive or a shared folder.
 				</li>
 				<li>
-					On the new computer, run <strong>Import from Arc</strong> in YARC and pick <strong
-						>Use a Different Copy…</strong
-					>, then choose the copied folder.
+					On the new computer, run <strong>Import from Arc</strong> in YARC. If YARC finds existing Arc data, select{
+						' '
+					}
+					<strong>Use a Different Copy…</strong>. On Linux, select <strong>Choose Folder…</strong>. Open the
+					folder you copied.
 				</li>
 				<li>
 					Boosts are not in that folder. Import them into YARC on the old Mac, then move the Bends with sync

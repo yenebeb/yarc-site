@@ -35,7 +35,7 @@
 	{
 		"q": "Which computers can run YARC?",
 		"paragraphs": [
-			"macOS 13 or later on Apple silicon or Intel, Windows 10 or 11 on x64 or Arm, and Linux on x86-64. There’s no mobile app.",
+			"We build, test and release YARC together for macOS 13 or later (Apple silicon or Intel), Windows 10 and 11 (x64 or Arm), and Linux (x86-64). There’s no mobile app.",
 			"Mac and Windows may show a warning on first launch. Updates install when you quit. On Linux, use the update notice or your package manager. Sites that need Widevine for protected playback, including Netflix, require another browser."
 		],
 		"link": ["/download", "Installation guide"]

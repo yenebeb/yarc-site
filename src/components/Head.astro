@@ -8,6 +8,7 @@ interface Props {
 	ld?: object[];
 }
 const { title, description, path, ld = [] } = Astro.props;
+const isArticle = ld.some((item) => '@type' in item && item['@type'] === 'Article');
 ---
 
 <meta charset="utf-8" />
@@ -17,7 +18,7 @@ const { title, description, path, ld = [] } = Astro.props;
 <link rel="canonical" href={site + path} />
 <link rel="icon" href="/icon.svg" />
 <link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={isArticle ? 'article' : 'website'} />
 <meta property="og:site_name" content="YARC Browser" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

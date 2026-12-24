@@ -32,7 +32,7 @@ pnpm test:e2e
 
 ## Releases and publishing
 
-Both download pickers link to the latest official release before JavaScript runs. They request the current public release on GitHub and only replace links for matching official installers. Update `src/lib/downloads.ts` and the tests together if filenames change.
+The download pickers on the homepage, `/download` and `/arc-for-linux` link to the latest official release before JavaScript runs. They request the current public release on GitHub and only replace links for matching official installers. Update `src/lib/downloads.ts` and the tests together if filenames change.
 
 The build fetches release notes for `/whats-new`. It falls back to non-bot change titles when the changelog is unavailable, or a link to GitHub when rate-limited. The existing daily workflow requests a rebuild using the repository's `VERCEL_DEPLOY_HOOK` secret. No token is required by the site.
 
@@ -41,3 +41,5 @@ Vercel runs `verify` and publishes `dist/`. Check the preview before merging. Ch
 ## Credits
 
 GPL-3.0-or-later, like YARC. The Harbour layers, icons and browser captures are from YARC. The tour uses the [46f08d2 build](https://github.com/yenebeb/yarc/commit/46f08d2) and fictional travel pages. DM Sans and Instrument Serif are served locally with their licenses in `static/fonts/`.
+
+The Linux comparison uses the original app icons from [Stedding](https://github.com/ysalitrynskyi/stedding-browser/blob/v0.7.11/branding/public/svg/icon-tile-slate.svg), [Ardia](https://github.com/ardia-browser/ardia/blob/v0.2.52/apps/site/src/assets/app-icon.png), [Magnetite](https://github.com/magnetite-browser/magnetite/blob/v0.0.34/packaging/icons/magnetite.svg) and [Zen](https://github.com/zen-browser/desktop/blob/1.27.1b/docs/assets/zen-dark.svg) to identify each browser.

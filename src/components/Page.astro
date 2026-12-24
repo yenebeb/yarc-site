@@ -37,9 +37,14 @@ const { title, description, path, name, chip, heading, lede, ld = [], related = 
 			</nav>
 
 			<header class="band">
-				<div class="wrap">
-					<h1>{chip && <span class="chip">{chip}</span>}{heading}</h1>
-					<p class="lede">{lede}</p>
+				<div class:list={['wrap', { illustrated: Astro.slots.has('illustration') }]}>
+					<div>
+						{chip && <span class="chip">{chip}</span>}
+						<h1>{heading}<slot name="accent" /></h1>
+						<p class="lede">{lede}</p>
+						<slot name="actions" />
+					</div>
+					<slot name="illustration" />
 				</div>
 			</header>
 

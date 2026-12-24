@@ -5,6 +5,7 @@ import { faqLd } from '@/lib/site.ts';
 
 interface Props {
 	other: string;
+	checked?: string;
 	path: string;
 	title: string;
 	description: string;
@@ -19,6 +20,7 @@ interface Props {
 }
 const {
 	other,
+	checked = '22 December 2026',
 	path,
 	title,
 	description,
@@ -73,8 +75,8 @@ const {
 				}
 			</dl>
 			<p class="note">
-				Checked on 22 December 2026. What this page says about {other} comes from its own website and repository,
-				listed under Sources; anything we could not confirm there is left out. Browsers change quickly, so check{
+				Checked on {checked}. What this page says about {other} comes from its own website and repository, listed
+				under Sources; anything we could not confirm there is left out. Browsers change quickly, so check{
 					' '
 				}{other}'s site for today's state. <a href="/vs">All comparisons</a>. Found a mistake? <a
 					href="https://github.com/yenebeb/yarc/issues">Tell us</a
@@ -122,7 +124,7 @@ const {
 		<div class="wrap">
 			<h2>Sources</h2>
 			<p>
-				Read on 22 December 2026. YARC's side is from its <a href="https://github.com/yenebeb/yarc"
+				Read on {checked}. YARC's side is from its <a href="https://github.com/yenebeb/yarc"
 					>README and docs</a
 				>.
 			</p>

@@ -33,17 +33,22 @@ export const systems = [
 ];
 export const files = systems.flatMap((system) => system.installers);
 
+export const linuxCommands = {
+	apt: 'sudo curl -fLo /etc/apt/sources.list.d/yarc.sources https://github.com/yenebeb/yarc/releases/latest/download/yarc.sources && sudo apt update && sudo apt install yarc',
+	arch: 'curl -fLO https://github.com/yenebeb/yarc/releases/latest/download/PKGBUILD && makepkg -si'
+} as const;
+
 interface Asset {
 	name: string;
 	browser_download_url: string;
 }
-interface Release {
+export interface InstallerRelease {
 	tag_name: string;
 	assets: Asset[];
 }
 
 // Keep the link to GitHub's latest release if an installer is missing or unexpected.
-export function installers({ tag_name: version, assets }: Release) {
+export function installers({ tag_name: version, assets }: InstallerRelease) {
 	const links = new Map<string, string>();
 	if (typeof version !== 'string' || !/^v\d+\.\d+\.\d+$/.test(version) || !Array.isArray(assets))
 		return links;

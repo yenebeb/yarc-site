@@ -1,0 +1,378 @@
+---
+import Page from '@/components/Page.astro';
+import LinuxTestNotes from '@/components/LinuxTestNotes.astro';
+import { site } from '@/lib/site.ts';
+
+const path = '/vs/linux';
+const headline = 'The best Arc alternatives for Linux';
+const description =
+	'Arc never shipped on Linux, and too many alternatives treat Linux users like an afterthought. Here is why we built YARC with first-class Linux support and how it compares with four other options.';
+
+const yarc = {
+	name: 'YARC',
+	reason: "Arc's feel and first-class Linux support",
+	extensions: 'Chrome',
+	shot: '/tour/doble.webp'
+};
+
+const alternatives = [
+	{
+		name: 'Stedding',
+		icon: '/linux/stedding.svg',
+		reason: 'A slim icon strip and Linux ARM64',
+		extensions: 'Chrome',
+		paragraphs: [
+			"Stedding is a thoughtful Chromium browser with real Linux maintenance behind it. It runs Chrome extensions, ships Linux ARM64 builds, and brings back Arc's Peek previews.",
+			'The trade-off shows up when you try to clear the screen or move over from Arc. Collapsing the sidebar shrinks it into a thin strip of icons while keeping the top address bar in view, so you never quite get that full-window calm. Importing your Arc Spaces also starts on a Mac or Windows PC first, and then you sync or export them to Linux.'
+		],
+		shot: '/linux/stedding.webp',
+		alt: 'Stedding on Linux with the sidebar collapsed to a single column of site icons.'
+	},
+	{
+		name: 'Ardia',
+		icon: '/linux/ardia.png',
+		reason: 'Flatpak, ARM64 and built-in uBlock Origin',
+		extensions: 'Chrome',
+		paragraphs: [
+			'On paper, Ardia checks a lot of boxes: Chromium underneath, uBlock Origin built in, and packages for Flatpak, RPM, and Linux ARM64. Move the address bar into the sidebar and a single shortcut hides both.',
+			'Living in it on Linux felt rockier. Its interface looks busier than Arc, and its Linux download page sends you straight to Nightly builds. When we tried it, Shift-clicking a link opened a normal tab where we expected a Peek card, and maximizing the window on X11 cut off the bottom and right edges of the page. Wayland behaved fine, so Ardia can still make sense if you run Wayland and specifically want Flatpak or ARM64.'
+		],
+		extraLink: ['#ardia-windows', 'See the X11 and Wayland screenshots'],
+		shot: '/linux/ardia.webp',
+		alt: "Ardia's new tab page on Linux with the address bar and tabs along the left."
+	},
+	{
+		name: 'Magnetite',
+		icon: '/linux/magnetite.svg',
+		reason: 'Early Chromium pick with Peek',
+		extensions: 'Chrome',
+		paragraphs: [
+			'Magnetite is one of the closer Chromium attempts at capturing how Arc works, especially if you miss Peek. Shift-click a link and a preview card floats right over the page; hit Escape and you are back where you were reading. It also ships regular Linux builds with ARM64 support.',
+			'It is still a young browser, though, and hiding the sidebar leaves the top bar sitting on screen. It feels promising, just not quite as settled for everyday work yet.'
+		],
+		shot: '/linux/magnetite-peek.webp',
+		alt: 'Magnetite showing a link preview floating over the page on Linux.'
+	},
+	{
+		name: 'Zen',
+		icon: '/linux/zen.svg',
+		reason: 'Firefox users who want Workspaces',
+		extensions: 'Firefox',
+		paragraphs: [
+			'Whenever someone asks for an Arc alternative on Linux, Zen is usually the first name people bring up. It is mature, well maintained on Linux with Flatpak and ARM64 packages, and gives you Workspaces alongside flexible toolbar hiding in Compact Mode.',
+			'Even so, Zen sits in a different lane. It runs on Firefox, follows its own design direction, and uses Firefox add-ons instead of Chrome extensions. If you already enjoy Firefox, Zen is a strong daily browser. If you rely on Chrome extensions and want the Chromium compatibility and muscle memory you had in Arc, switching engines asks you to give up a lot.'
+		],
+		shot: '/linux/zen-command.webp',
+		alt: 'Zen in Compact Mode on Linux with the sidebar hidden and the search box open over the page.'
+	}
+];
+
+const picks = [yarc, ...alternatives];
+const article = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline,
+	description,
+	mainEntityOfPage: site + path,
+	about: {
+		'@type': 'SoftwareApplication',
+		name: 'YARC Browser',
+		applicationCategory: 'BrowserApplication',
+		operatingSystem: ['Linux', 'macOS', 'Windows'],
+		url: site + '/arc-for-linux'
+	},
+	image: picks.map(({ shot }) => site + shot),
+	author: { '@type': 'Organization', name: 'YARC Browser', url: site + '/' },
+	dateModified: '2026-12-23',
+	inLanguage: 'en'
+};
+---
+
+<Page
+	title="Best Arc alternatives for Linux | Why we built YARC"
+	{description}
+	{path}
+	name="Arc alternatives for Linux"
+	chip="Updated 23 December 2026"
+	parent={['Compare browsers', '/vs']}
+	heading="The best Arc alternatives"
+	lede="We loved Arc. Every time a new feature came out, those of us on Linux were still waiting for a download button that never arrived. We got tired of Linux feeling like an afterthought, so we built YARC to treat it like home."
+	ld={[article]}
+>
+	<em slot="accent" class="linux-title"> for Linux</em>
+	<p slot="actions" class="lede">
+		Before writing this, we tried more than twenty Arc-style browsers on Linux. Below is why YARC is the one
+		we recommend for everyday use, followed by honest takes on four other options that stood out.
+	</p>
+	<article class="band">
+		<div class="wrap guide">
+			<section class="review" id="yarc" data-browser={yarc.name}>
+				<h2><img src="/icon.svg" width="38" height="38" alt="" />{yarc.name}</h2>
+				<p class="intro">
+					You are reading this on YARC's own website, so it is no secret which browser we are rooting for.
+					Still, we ended up here the long way around. Plenty of projects put a Linux download on their
+					homepage, yet very few feel steady enough to live in all week. In YARC, <strong
+						>Linux users are first-class citizens</strong
+					>. We build, test, and ship Linux right alongside macOS and Windows, and if a Linux build fails, the
+					whole release waits until it is fixed.
+				</p>
+				<a class="shot" href={yarc.shot}>
+					<img
+						src={yarc.shot}
+						width="2240"
+						height="1400"
+						alt="YARC's sidebar with favorites and a travel folder beside two tabs in Split View."
+					/>
+				</a>
+
+				<h3>It still feels like Arc</h3>
+				<p>
+					If you used Arc for a while, you probably miss the muscle memory more than any checklist feature.
+					After a few weeks, you knew where your tabs sat without reading their names. Pin a page, click three
+					links deep, close the tab, and clicking the pin again drops you straight back where you started.
+					Shift-click a link to peek at it in a floating card, tap <kbd>Esc</kbd>, and you are right back at
+					the sentence you were reading.
+				</p>
+				<p>
+					YARC keeps those habits intact, along with the clean, quiet look that made Arc pleasant to stare at
+					all day. Each Space has its own color and profile so work and personal logins stay separate. When
+					you want the whole window for a page, tuck the address bar into the sidebar and press <kbd
+						>Ctrl+S</kbd
+					>. Everything except the page disappears until you call it back.
+				</p>
+				<p>
+					Because YARC runs on Chromium, websites behave as they do in Chrome and extensions come straight
+					from the Chrome Web Store. It also keeps the creative tools most alternatives leave out: Canvases
+					let you pin live parts of web pages onto a board, and Bends let you restyle or tweak sites you visit
+					often. If you still have your old Arc folder from a Mac or Windows machine, you can{' '}
+					<a href="/arc-for-linux#move"
+						>bring your Spaces, folders, favorites, and pinned tabs straight to Linux</a
+					>{' '}
+					without rebuilding everything by hand.
+				</p>
+
+				<h3>Steady enough to forget about</h3>
+				<p>
+					A daily browser should be predictable in the best way. When you close it at night and open it the
+					next morning, your Spaces, pinned tabs, and folders are still sitting right where you left them, and{
+						' '
+					}
+					<kbd>Ctrl+Shift+T</kbd> brings back the tab you closed by accident. Resizing and maximizing windows behaves
+					cleanly whether your desktop runs on X11 or Wayland, without weird clipping or half-painted edges.
+				</p>
+				<p>
+					That reliability comes from real Linux users helping shape the browser, and a maintainer who
+					listens. One of our Linux contributors spent months bouncing between Arc alternatives, running into
+					clipped windows, flaky shortcuts, and fixes that sat unmerged for weeks. YARC was the first browser
+					polished enough to stick with and help improve.
+				</p>
+				<p>
+					We want you to enjoy using YARC on Linux as much as we loved using Arc. If something breaks only on
+					Linux, that is our bug to fix.
+				</p>
+
+				<div class="cta">
+					<a class="btn main" href="/arc-for-linux#install">Install YARC on Linux →</a>
+					<a class="more" href="/arc-for-linux#move">Bring your Arc sidebar</a>
+				</div>
+			</section>
+
+			<section class="bridge">
+				<h2>Four other browsers worth a look</h2>
+				<p>
+					No single browser fits everyone, especially on Linux where packaging, ARM support, and your favorite
+					engine all matter. Out of the twenty-one browsers we installed and ran, these four were the closest
+					contenders to put alongside YARC.
+				</p>
+			</section>
+
+			{
+				alternatives.map(({ name, icon, paragraphs, extraLink, shot, alt }) => (
+					<section class="review" id={name.toLowerCase()} data-browser={name}>
+						<h2>
+							<img src={icon} width="38" height="38" alt="" />
+							{name}
+						</h2>
+						<a class="shot" href={shot}>
+							<img src={shot} alt={alt} width="1440" height="900" loading="lazy" />
+						</a>
+						{paragraphs.map((text, index) => (
+							<p>
+								{text}
+								{extraLink && index === paragraphs.length - 1 && (
+									<>
+										{' '}
+										<a href={extraLink[0]}>{extraLink[1]}</a>.
+									</>
+								)}
+							</p>
+						))}
+					</section>
+				))
+			}
+
+			<section id="browsers">
+				<h2>At a glance</h2>
+				<table aria-label="Five Arc alternatives for Linux">
+					<thead>
+						<tr>
+							<th scope="col">Browser</th>
+							<th scope="col">Best for</th>
+							<th scope="col">Extensions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							picks.map(({ name, reason, extensions }) => (
+								<tr>
+									<th scope="row">
+										<a href={'#' + name.toLowerCase()}>{name}</a>
+									</th>
+									<td>{reason}</td>
+									<td>{extensions}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</section>
+			<LinuxTestNotes />
+		</div>
+	</article>
+</Page>
+
+<style>
+	:global(.doc header .wrap:has(.linux-title)),
+	.guide.wrap {
+		max-width: 740px;
+	}
+	:global(.doc header .wrap:has(.linux-title) h1) {
+		max-width: none;
+		font:
+			400 clamp(36px, 6vw, 58px)/1.08 SerifY,
+			Georgia,
+			serif;
+	}
+	.linux-title {
+		color: #ffc595;
+		white-space: nowrap;
+	}
+	:global(.doc header .wrap:has(.linux-title) .chip) {
+		padding: 0;
+		background: none;
+		border: none;
+		color: var(--muted);
+		margin-bottom: 12px;
+	}
+	:global(.doc header .wrap:has(.linux-title) .lede) {
+		max-width: none;
+		margin-top: 16px;
+		color: #d3cfe2;
+	}
+	article.band {
+		padding-top: clamp(28px, 4vw, 40px);
+	}
+	.guide > section {
+		scroll-margin-top: 24px;
+		margin-bottom: clamp(36px, 5vw, 56px);
+	}
+	.guide .bridge {
+		border-top: 1px solid var(--line);
+		padding-top: clamp(32px, 5vw, 48px);
+		margin-bottom: clamp(28px, 4vw, 40px);
+	}
+	.guide .bridge h2 {
+		font-size: clamp(24px, 2.8vw, 30px);
+		margin-bottom: 12px;
+	}
+	.guide .bridge p,
+	.review p {
+		margin: 18px 0 0;
+		color: #dedbea;
+		font-size: clamp(16px, 1.55vw, 18px);
+		line-height: 1.68;
+	}
+	.guide .bridge p {
+		margin-top: 10px;
+		color: #ccc8de;
+	}
+	.guide h2 {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-size: clamp(26px, 3vw, 32px);
+		margin: 0 0 16px;
+	}
+	.shot,
+	.shot img {
+		display: block;
+		border-radius: 12px;
+	}
+	.shot img {
+		width: 100%;
+		height: auto;
+		cursor: zoom-in;
+	}
+	.review .intro {
+		margin: 0 0 22px;
+	}
+	.review h3 {
+		font-size: clamp(21px, 2.3vw, 25px);
+		line-height: 1.25;
+		margin: 34px 0 0;
+	}
+	.review h3 + p {
+		margin-top: 12px;
+	}
+	.review strong {
+		color: var(--ink);
+	}
+	.review p a {
+		color: #ffcb9f;
+		text-underline-offset: 3px;
+	}
+	.review .cta {
+		margin-top: 28px;
+		align-items: center;
+		gap: 16px 24px;
+	}
+	.review .more,
+	#browsers a {
+		color: #ffcb9f;
+		font-weight: 600;
+		text-decoration: none;
+		text-underline-offset: 4px;
+	}
+	.review .more:hover,
+	#browsers a:hover {
+		text-decoration: underline;
+	}
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		font-size: clamp(14px, 1.25vw, 16px);
+		line-height: 1.4;
+		text-align: left;
+	}
+	th,
+	td {
+		padding: 13px 0;
+		border-bottom: 1px solid var(--line);
+	}
+	thead th {
+		font-size: 0.92em;
+		font-weight: 500;
+		color: var(--muted);
+	}
+	td:nth-child(2),
+	th:nth-child(2) {
+		padding-inline: clamp(8px, 2vw, 24px);
+	}
+	td:last-child,
+	th:last-child {
+		text-align: right;
+	}
+	td {
+		color: #dedbea;
+	}
+</style>

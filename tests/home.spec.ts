@@ -98,6 +98,25 @@ test('a new official release updates the homepage and download page', async ({ p
 });
 test.describe('without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
+	test('desktop links lead to their guides and Linux readers can compare and return to installation', async ({
+		page
+	}) => {
+		for (const [name, path] of [
+			['macOS', '/download#macos'],
+			['Windows', '/arc-for-windows'],
+			['Linux', '/arc-for-linux']
+		]) {
+			await page.goto('/');
+			await page.locator('.systems').getByRole('link', { name, exact: true }).click();
+			await expect(page).toHaveURL(path);
+		}
+		await page.locator('header a[href="/vs/linux"]').click();
+		await expect(page).toHaveURL('/vs/linux');
+		await page.getByRole('table').getByRole('link', { name: 'Ardia' }).click();
+		await expect(page.locator('#ardia')).toBeInViewport();
+		await page.locator('article a[href="/arc-for-linux#install"]').click();
+		await expect(page.locator('#install')).toBeInViewport();
+	});
 	test('download links, topic list and answers can still be read', async ({ page }) => {
 		await page.goto('/');
 		await expect(page.locator('.cta')).toBeHidden();
