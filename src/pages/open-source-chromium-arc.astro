@@ -1,4 +1,5 @@
 ---
+import Clip from '@/components/Clip.astro';
 import Page from '@/components/Page.astro';
 import { faqLd, repo } from '@/lib/site.ts';
 
@@ -56,12 +57,10 @@ const questions = [
 				</p>
 				<p><a href="/features">Every feature, with pictures</a></p>
 			</div>
-			<img
-				class="shot"
-				src="/media/spaces.gif"
-				alt="Switching from the Personal space to the Work space in the YARC sidebar"
-				width="1088"
-				height="688"
+			<Clip
+				name="spaces"
+				alt="Going from the Personal space to Work, to Reading and back, each with its own landscape, favorites and tabs"
+				loading="eager"
 			/>
 		</div>
 	</section>
@@ -112,7 +111,7 @@ const questions = [
 				is no account to make. On its own it goes online for two things: to check for updates, and to refresh
 				its ad-blocking lists. Your data is in one folder on your computer, and <strong
 					>Export Everything</strong
-				>
+				>{' '}
 				writes it out as files other browsers and tools read.
 			</p>
 		</div>
@@ -181,7 +180,7 @@ const questions = [
 		<div class="wrap">
 			<h2>Other open-source browsers like this</h2>
 			<p>
-				YARC is not alone, and one of the others may suit you better. As of December 2026:
+				YARC is not alone, and one of the others may suit you better. As of December 2026:{' '}
 				<a href="/vs/ardia">Ardia</a> (GPL-3.0, Chromium) is strongest on the Mac, <a href="/vs/cra">Cra</a> (MIT,
 				Chromium) is for the Mac only, and <a href="/vs/zen">Zen</a> (MPL 2.0) is built on Firefox, not Chromium.
 				Each comparison page lists its sources.

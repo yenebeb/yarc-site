@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 import { site } from '@/lib/site.ts';
 
 const moves = [
@@ -132,7 +133,7 @@ const howTo = {
 			<div>
 				<h2>Moving to another computer</h2>
 				<p>
-					Copy <code>~/Library/Application Support/Arc</code> from the old Mac, then pick
+					Copy <code>~/Library/Application Support/Arc</code> from the old Mac, then pick{' '}
 					<strong>Use a Different Copy…</strong> in the import.
 				</p>
 				<p>
@@ -144,13 +145,9 @@ const howTo = {
 				</p>
 			</div>
 			<figure>
-				<img
-					class="shot"
-					src="/media/harbour-voyage-return.webp"
-					alt="YARC's start page on the Harbour background: Captain sailing home at sunset"
-					width="1586"
-					height="992"
-					loading="lazy"
+				<Shot
+					name="harbour-sunset"
+					alt="YARC's start page on the Harbour background: Captain on the pier as the boats come in at sunset"
 				/>
 				<figcaption>Home port. The Harbour background, at sunset.</figcaption>
 			</figure>

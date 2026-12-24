@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 import { faqLd, site } from '@/lib/site.ts';
 
 const steps = [
@@ -155,14 +156,9 @@ const howTo = {
 				</ul>
 			</div>
 			<figure>
-				<img
-					class="shot"
-					src="/media/sidebar.webp"
-					alt="YARC browser with its vertical sidebar of favorites, a pinned tab and Today tabs next to a page"
-					width="1600"
-					height="1012"
-					loading="lazy"
-					decoding="async"
+				<Shot
+					name="sidebar"
+					alt="YARC's sidebar next to a weather page: the address on top, then favorites, pinned tabs, a folder and Today tabs"
 				/>
 				<figcaption>After the import: favorites on top, pinned tabs and folders, then Today tabs.</figcaption>
 			</figure>

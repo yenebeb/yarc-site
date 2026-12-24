@@ -1,0 +1,45 @@
+---
+import { onPlainScreen } from '@/lib/site.ts';
+import Shot from './Shot.astro';
+
+interface Props {
+	name: string;
+	alt: string;
+	title?: string;
+	wide?: boolean;
+	loading?: 'lazy' | 'eager';
+}
+const { name, alt, title = name.replace('-', ' '), wide = false, loading } = Astro.props;
+const file = `/media/${name}`;
+const media = onPlainScreen(wide);
+// The poster is an image of its own: unlike a video's poster, every browser loads it late and reads its text aloud.
+---
+
+<div class="clip" data-title={title}>
+	<Shot name={`${name}-poster`} {alt} {wide} {loading} />
+	<video class="shot" aria-label={`The ${title} clip`} muted loop playsinline preload="none" tabindex="-1">
+		<source {media} src={`${file}-small.webm`} type="video/webm; codecs=av01.0.08M.10" />
+		<source {media} src={`${file}-small.mp4`} type="video/mp4" />
+		<source src={`${file}.webm`} type="video/webm; codecs=av01.0.12M.10" />
+		<source src={`${file}.mp4`} type="video/mp4" />
+	</video>
+	<button type="button" hidden>
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"></path></svg>
+	</button>
+	<noscript>
+		<video
+			class="shot"
+			poster={`${file}-poster.webp`}
+			src={`${file}.mp4`}
+			aria-label={alt}
+			muted
+			loop
+			playsinline
+			controls
+			preload="none"></video>
+	</noscript>
+</div>
+
+<script>
+	import '@/scripts/clips.ts';
+</script>

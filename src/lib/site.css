@@ -172,6 +172,55 @@ body {
 	border: 1px solid var(--line);
 }
 
+.doc picture {
+	display: block;
+}
+
+.doc .clip {
+	position: relative;
+}
+
+.doc .clip video {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+	transition: opacity 0.3s;
+}
+
+.doc .clip > video:not(.begun) {
+	opacity: 0;
+}
+
+.doc .clip button {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--bg) 72%, transparent);
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.doc .clip button:is(:hover, :focus-visible) {
+	background: var(--bg);
+}
+
+.doc .clip button:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: -3px;
+}
+
+.doc .clip svg {
+	display: block;
+	width: 20px;
+	margin: auto;
+}
+
 .doc figure {
 	margin: 0;
 }
@@ -187,6 +236,10 @@ body {
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
 	gap: 48px;
 	align-items: center;
+}
+
+.doc .split.flip {
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .doc .split.flip > :first-child {
@@ -394,6 +447,7 @@ body {
 		margin-block-start: 0.4rem;
 	}
 	.doc .split,
+	.doc .split.flip,
 	.doc .steps {
 		grid-template-columns: minmax(0, 1fr);
 	}

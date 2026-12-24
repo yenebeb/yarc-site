@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 import { faqLd } from '@/lib/site.ts';
 
 const same = [
@@ -72,12 +73,11 @@ const questions = [
 	<section class="band">
 		<div class="wrap">
 			<figure>
-				<img
-					class="shot"
-					src="/media/sidebar.webp"
-					alt="YARC browser with its vertical sidebar of favorites, a pinned tab and Today tabs next to a page"
-					width="1600"
-					height="1012"
+				<Shot
+					name="sidebar"
+					alt="YARC's sidebar next to a weather page: the address on top, then favorites, pinned tabs, a folder and Today tabs"
+					wide
+					loading="eager"
 				/>
 			</figure>
 		</div>
@@ -157,7 +157,7 @@ const questions = [
 				<a href="/vs">Head to head</a>, with sources: <a href="/vs/zen">YARC vs Zen</a> · <a href="/vs/dia"
 					>YARC vs Dia</a
 				> ·
-				<a href="/vs/ardia">YARC vs Ardia</a> · <a href="/vs/cra">YARC vs Cra</a>. By system:
+				<a href="/vs/ardia">YARC vs Ardia</a> · <a href="/vs/cra">YARC vs Cra</a>. By system:{' '}
 				<a href="/arc-for-windows">Arc for Windows</a> · <a href="/arc-for-linux">Arc for Linux</a>.
 			</p>
 		</div>

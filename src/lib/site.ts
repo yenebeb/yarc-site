@@ -2,6 +2,11 @@ export const repo = 'https://github.com/yenebeb/yarc';
 export const latest = `${repo}/releases/latest`;
 export const site = 'https://yarc.app';
 
+// A browser shrinks a video more roughly than a picture: on a plain screen the full size breaks up small text.
+// A picture as wide as the page needs the full size sooner than one beside text.
+export const onPlainScreen = (wide: boolean) =>
+	`(max-width: 600px), (max-resolution: ${wide ? 1.1 : 1.4}dppx)`;
+
 export const pages = [
 	['/features', 'Features'],
 	['/import-from-arc', 'Import from Arc'],
