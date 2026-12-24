@@ -6,271 +6,231 @@ import { repo } from '@/lib/site.ts';
 ---
 
 <div class="notes">
-	<p class="note">We make YARC. One of us has also submitted fixes to Ardia.</p>
+	<p class="note">
+		Want the screenshots, exact versions, and notes from the other browsers we tried? They live below so they
+		stay out of the way. (Disclosure: we make YARC, and one of us has also submitted fixes to Ardia.)
+	</p>
 	<details>
-		<summary>How we tested the five picks</summary>
-		<h2 id="restart">What survived 20 restarts on Linux?</h2>
+		<summary>Screenshots and notes from our Linux checks</summary>
+
+		<h2 id="restart">Does YARC keep your sidebar after restarts?</h2>
 		<p>
-			We ran the official <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> Debian package on Zorin OS 18.2.
-			We used two fresh profiles, one on X11 and one on nested Wayland. In each, we imported the same{' '}
-			<a href={repo + '/blob/v0.5.0/docs/fixtures/StorableSidebar.sample.json'}>sample Arc sidebar</a>, pinned
-			a local page called First light and closed a second tab called Afterglow.
+			We ran the official <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> Debian package on Zorin OS 18.2
+			in two clean profiles, one on X11 and one on Wayland. In each, we imported a sample Arc sidebar, pinned a
+			local page, closed a second tab, and quit and reopened YARC ten times in a row.
 		</p>
 		<p>
-			We quit normally and launched YARC again ten times in each session. On all 20 launches, First light
-			loaded and the names, order and contents of both Spaces’ pinned tabs, folders and favorites matched the
-			starting sidebar. Each time, <kbd>Ctrl+Shift+T</kbd>{' '}
-			<a href={repo + '/pull/374'}>reopened the closed tab</a>. We checked that Afterglow loaded, then closed
-			it before the next restart.
+			Across all twenty restarts, both Spaces, their folders, favorites, and pinned tabs came back in the
+			exact same order, and <kbd>Ctrl+Shift+T</kbd> reopened the tab we had closed before quitting. This was a normal
+			quit-and-relaunch check on YARC; we did not force crashes or repeat the twenty-restart loop in the other browsers.
 		</p>
 		<LinuxCaptures
 			name="restart"
-			legend="The tenth restart on each desktop"
+			legend="After the tenth restart on X11 and Wayland"
 			frames={[
-				['X11', 'yarc-restart-x11', 'First light reopened in the Personal Space on X11.'],
-				['X11 restored', 'yarc-reopen-x11', 'Afterglow returned below the pinned tabs on X11.'],
-				['Wayland', 'yarc-restart-wayland', 'First light reopened in the Personal Space on Wayland.'],
-				['Wayland restored', 'yarc-reopen-wayland', 'Afterglow returned below the pinned tabs on Wayland.']
+				['X11', 'yarc-restart-x11', 'Pinned tabs and Spaces stayed in place on X11.'],
+				['X11 restored', 'yarc-reopen-x11', 'Ctrl+Shift+T brought the closed tab back on X11.'],
+				['Wayland', 'yarc-restart-wayland', 'Pinned tabs and Spaces stayed in place on Wayland.'],
+				['Wayland restored', 'yarc-reopen-wayland', 'Ctrl+Shift+T brought the closed tab back on Wayland.']
 			]}
 		/>
-		<p class="note">
-			This was a session recovery test for YARC. We didn’t force a crash or run this sequence in the other
-			browsers.
-		</p>
 
-		<h2>Moving from Arc</h2>
+		<h2>Importing from Arc and leaving later</h2>
 		<p>
-			We used <strong>Import from Arc → Choose Folder</strong> in <a href={repo + '/releases/tag/v0.4.26'}
-				>YARC 0.4.26</a
-			> on Linux with a <a href={repo + '/blob/v0.4.26/docs/fixtures/StorableSidebar.sample.json'}
-				>sample Arc sidebar</a
-			>. The <a href="/linux/import.webp">import summary</a> showed two Spaces, six pinned tabs and three favorites.
-			After a restart, we found the Reading folder in <a href="/linux/import-personal.webp">Personal</a> and Project
-			X in <a href="/linux/import-work.webp">Work</a>. We didn’t test passwords or history.
+			On Linux, <strong>Import from Arc → Choose Folder</strong> brought over both Spaces, six pinned tabs, and
+			three favorites from our sample Arc sidebar, and kept them after a restart (<a href="/linux/import.webp"
+				>summary</a
+			>, <a href="/linux/import-personal.webp">Personal</a>, <a href="/linux/import-work.webp">Work</a>). We
+			did not test passwords or browsing history here. For step-by-step instructions, see{' '}
+			<a href="/arc-for-linux#move">moving your Arc sidebar to YARC</a>. Stedding's{' '}
+			<a href="https://www.stedding.dev/linux/">Linux guide</a> covers its Mac or Windows first migration path.
 		</p>
-		<p>
-			<a href="/arc-for-linux#move">Move your Arc sidebar to YARC</a> or follow <a
-				href="https://www.stedding.dev/linux/">Stedding’s migration guide</a
-			> to start the import on macOS or Windows.
+		<p id="export">
+			We also tried going the other direction with <a href={repo + '/tree/v0.5.0#leaving-yarc'}
+				>Export Everything</a
+			> in YARC 0.5.0 and importing the exported <code>Bookmarks.html</code> into a fresh Chrome profile. All 13
+			links came through with their folder nesting intact, including nested folders like Personal → Reading → Recipes.
 		</p>
+		<LinuxCaptures
+			name="export"
+			legend="Exporting a nested folder from YARC to Chrome"
+			frames={[
+				['YARC', 'yarc-recipes', 'Recipes sits inside Reading in the Personal Space.'],
+				[
+					'Chrome',
+					'chrome-recipes',
+					'The same folder and bookmark after importing Bookmarks.html into Chrome.'
+				]
+			]}
+		/>
 
+		<h2>Pinned tabs and Peek previews</h2>
 		<p>
-			YARC installs extensions from the Chrome Web Store. It doesn’t ship Widevine, so you’ll need another
-			browser for Netflix. See the <a href="/arc-for-linux">Linux compatibility notes</a> and the guides to <a
-				href={repo + '/blob/v0.5.0/docs/canvas.md'}>Canvases</a
-			> and <a href={repo + '/blob/v0.5.0/docs/bends.md'}>Bends</a>.
-		</p>
-
-		<h2>Pinned tabs and link previews</h2>
-		<p>
-			We pinned a page, followed a link in the same tab and pressed <kbd>Ctrl+W</kbd>. Clicking the pin took
-			us back to the original page in <a href="/linux/yarc-pin.webp">YARC</a>, <a
-				href="/linux/stedding-pin.webp">Stedding</a
-			>, <a href="/linux/ardia-pin.webp">Ardia</a> and <a href="/linux/magnetite-pin.webp">Magnetite</a>.
+			In <a href="/linux/yarc-pin.webp">YARC</a>, <a href="/linux/stedding-pin.webp">Stedding</a>,{' '}
+			<a href="/linux/ardia-pin.webp">Ardia</a>, and <a href="/linux/magnetite-pin.webp">Magnetite</a>,
+			following a link inside a pinned tab, pressing <kbd>Ctrl+W</kbd>, and clicking the pin again returned to
+			the original page.
 		</p>
 		<p>
-			We also tried <kbd>Shift</kbd> plus a click on a link to another page on the same site. <a
-				href="https://ardia.dev/arc/">Ardia lists Peek</a
-			> for this shortcut, but we got a new tab on both X11 and Wayland.
+			Shift-clicking a link behaved differently. YARC, Stedding, and Magnetite opened a floating preview card.
+			Although <a href="https://ardia.dev/arc/">Ardia documents Peek</a> for that shortcut, our runs on both X11
+			and Wayland opened a normal tab instead.
 		</p>
 		<LinuxCaptures
 			name="peek"
-			legend="How do links open?"
+			legend="Shift-clicking a link in each browser"
 			frames={[
-				['YARC', 'yarc-peek', 'YARC opened a preview over the current page.'],
-				['Stedding', 'stedding-peek', 'Stedding opened a preview with its own toolbar.'],
-				['Ardia', 'ardia-link', 'Ardia opened a new tab below the pin.'],
-				['Magnetite', 'magnetite-peek', 'Magnetite opened a preview. Escape closed it.']
+				['YARC', 'yarc-peek', 'YARC opened a preview card over the current page.'],
+				['Stedding', 'stedding-peek', 'Stedding opened a preview card with its own toolbar.'],
+				['Ardia', 'ardia-link', 'Ardia opened a regular tab below the pin.'],
+				['Magnetite', 'magnetite-peek', 'Magnetite opened a preview card that Escape closed cleanly.']
 			]}
 		/>
 
 		<h2 id="screen">Hiding the sidebar</h2>
 		<p>
-			We moved the address bar into the sidebar in YARC and Ardia. In both browsers, <kbd>Ctrl+S</kbd> then hid
-			everything except the page and a narrow frame.
+			Once you move the address bar into the sidebar, both YARC (Settings → General →{' '}
+			<strong>Address in the sidebar</strong>) and Ardia (Settings → Appearance → Toolbar →{' '}
+			<strong>In the sidebar</strong>) let <kbd>Ctrl+S</kbd> hide everything except the page and a thin frame.
 		</p>
 		<LinuxCaptures
 			name="layout"
-			legend="The sidebar in YARC and Ardia"
+			legend="Sidebar open vs hidden in YARC and Ardia"
 			frames={[
-				['YARC open', 'yarc-open', 'YARC shows the address and the current Space above the pinned tab.'],
-				['Ardia open', 'ardia-open', 'Ardia shows the address below the window controls.'],
-				['YARC hidden', 'yarc-hidden', 'The page fills the window inside a blue frame.'],
-				['Ardia hidden', 'ardia-hidden', 'The page fills the window inside a pink frame.']
+				['YARC open', 'yarc-open', 'Address bar and tabs live together in the left sidebar.'],
+				['Ardia open', 'ardia-open', 'Address bar sits under the window controls in the sidebar.'],
+				['YARC hidden', 'yarc-hidden', 'Pressing Ctrl+S clears the sidebar so the page fills the window.'],
+				['Ardia hidden', 'ardia-hidden', 'Pressing Ctrl+S clears the sidebar inside a thin border.']
 			]}
 		/>
-		<p>
-			In YARC, go to Settings → General and turn on <strong>Address in the sidebar</strong>. In Ardia, go to
-			Settings → Appearance → Toolbar and set <strong>Address bar</strong> to <strong>In the sidebar</strong>.
-		</p>
 		<LinuxCaptures
 			name="sidebar"
-			legend="Can you hide the whole toolbar in YARC?"
+			legend="Toggling the sidebar in YARC"
 			frames={[
-				['Sidebar open', 'sidebar', 'The address bar and tabs share the left side of the window.'],
-				['After Ctrl+S', 'page-only', 'Both disappear. Press Ctrl+S again to bring them back.']
+				['Sidebar open', 'sidebar', 'Address bar and tabs on the left.'],
+				['After Ctrl+S', 'page-only', 'Just the page. Press Ctrl+S again to bring the sidebar back.']
 			]}
 		/>
 		<p>
+			In the other three browsers, some chrome stayed visible.{' '}
 			<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.11">Stedding 0.7.11</a> kept{
 				' '
 			}
-			<a href="/linux/stedding.webp">the site icons</a> visible. <a
-				href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.34">Magnetite 0.0.34</a
-			> hid the sidebar and <a href="/linux/magnetite.webp">kept the top bar</a>.
-		</p>
-		<p>
-			<a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">Zen 1.27.1b</a> also <a
-				href="/linux/zen.webp">kept the top bar</a
-			> in Compact Mode. With <a href="/linux/zen-setting.webp">Hide both</a> selected, Zen hid both bars for a{
-				' '
-			}
-			<a href="/linux/zen-local.webp">local file</a> but kept the address visible for a <a
-				href="/linux/zen-both.webp">page served on localhost</a
-			>. See <a href="https://docs.zen-browser.app/user-manual/compact-mode">Compact Mode</a> and <a
-				href="https://docs.zen-browser.app/user-manual/extensions">Firefox add-ons</a
-			>.
+			<a href="/linux/stedding.webp">a column of site icons</a> and the top bar.{' '}
+			<a href="https://github.com/magnetite-browser/magnetite/releases/tag/v0.0.34">Magnetite 0.0.34</a> hid the
+			sidebar and <a href="/linux/magnetite.webp">kept the top bar</a>.{' '}
+			<a href="https://github.com/zen-browser/desktop/releases/tag/1.27.1b">Zen 1.27.1b</a>{' '}
+			<a href="/linux/zen.webp">kept the top bar</a> in default Compact Mode; switching its setting to{' '}
+			<a href="/linux/zen-setting.webp">Hide both</a> hid everything for a{' '}
+			<a href="/linux/zen-local.webp">local file</a>, while a{' '}
+			<a href="/linux/zen-both.webp">localhost page</a> still showed the address bar. See Zen's docs on{' '}
+			<a href="https://docs.zen-browser.app/user-manual/compact-mode">Compact Mode</a> and{' '}
+			<a href="https://docs.zen-browser.app/user-manual/extensions">Firefox add-ons</a>.
 		</p>
 
-		<h2 id="ardia-windows">Maximizing YARC and Ardia on Linux</h2>
+		<h2 id="ardia-windows">Maximizing windows on X11 vs Wayland</h2>
 		<p>
-			We tested <a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">Ardia 0.2.52</a> and <a
-				href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a
-			>. On X11, maximizing the window clipped the bottom and right edges on all three attempts per build. On
-			Wayland the purple square in the corner stayed visible every time.
+			We tested <a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">Ardia 0.2.52</a> and{
+				' '
+			}
+			<a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a> on both
+			display servers. On X11, maximizing cut off the bottom and right edges of our test page on every attempt,
+			leaving desktop wallpaper peeking through (<a href="/linux/nightly-x11.webp">Nightly X11</a>,{' '}
+			<a href="/linux/nightly-wayland.webp">Nightly Wayland</a>). There is an open{' '}
+			<a href="https://github.com/ardia-browser/ardia/issues/9536">issue tracking this X11 behavior</a>. On
+			Wayland, the full page stayed visible every time.
 		</p>
 		<p>
-			We repeated that check in YARC 0.4.26. The corner remained visible on{' '}
-			<a href="/linux/yarc-x11.webp">X11</a> and <a href="/linux/yarc-wayland.webp">Wayland</a>{' '}
-			on all three attempts in each session.
+			YARC (<a href="/linux/yarc-x11.webp">X11</a>, <a href="/linux/yarc-wayland.webp">Wayland</a>), Zen (<a
+				href="/linux/zen-x11.webp">X11</a
+			>, <a href="/linux/zen-wayland.webp">Wayland</a>), and Stedding (<a href="/linux/stedding-x11.webp"
+				>X11</a
+			>,{' '}
+			<a href="/linux/stedding-wayland.webp">Wayland</a>) kept the whole page visible on both. Also note that
+			Ardia's <a href="https://ardia.dev/downloads/">Linux download page</a> links to Nightly, so check its{
+				' '
+			}
+			<a href="https://ardia.dev/docs/install">channel guide</a> before sharing a profile between Stable and Nightly.
 		</p>
 		<LinuxCaptures
 			name="ardia"
-			legend="Ardia 0.2.52 on the same virtual display"
+			legend="Ardia 0.2.52 maximizing on X11 vs Wayland"
 			frames={[
-				['Before', 'ardia-before', 'At launch on X11, the purple square is visible in the corner.'],
-				['X11', 'ardia-x11', 'After maximizing on X11, the desktop shows through and the square is missing.'],
-				['Wayland', 'ardia-wayland', 'After maximizing on Wayland, the square is still visible.']
-			]}
-		/>
-		<p>
-			We saw the same difference in Nightly on <a href="/linux/nightly-x11.webp">X11</a> and{' '}
-			<a href="/linux/nightly-wayland.webp">Wayland</a>. The project has a{' '}
-			<a href="https://github.com/ardia-browser/ardia/issues/9536">report of this X11 behavior</a>. If your
-			desktop uses X11, try resizing before you move your tabs. On Wayland, Ardia is worth a look if you need
-			Flatpak or ARM64. The <a href="https://ardia.dev/downloads/">Linux download</a>{' '}
-			points to Nightly. Read the <a href="https://ardia.dev/docs/install">channel guide</a> before switching a
-			profile between Stable and Nightly.
-		</p>
-
-		<h3 id="export">Taking the sidebar with you</h3>
-		<p>
-			We also tested export on Linux with <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> and <a
-				href={repo + '/blob/v0.5.0/docs/fixtures/StorableSidebar.sample.json'}>the sample file</a
-			>. We chose <a href={repo + '/tree/v0.5.0#leaving-yarc'}>Export Everything</a> and imported <code
-				>Bookmarks.html</code
-			> into a fresh Chrome 159 profile. We compared the addresses with the original file. All 13 web links matched,
-			including three favorites, six pins and four open tabs. Chrome turned the Spaces into bookmark folders.
-		</p>
-		<LinuxCaptures
-			name="export"
-			legend="Where did the Recipes folder go?"
-			frames={[
-				['YARC', 'yarc-recipes', 'In YARC, Recipes is inside Reading in the Personal Space.'],
-				[
-					'Chrome',
-					'chrome-recipes',
-					'In Chrome, the Serious Eats bookmark is still under Personal → Reading → Recipes.'
-				]
+				['Before', 'ardia-before', 'Before maximizing on X11, the full page and corner marker are visible.'],
+				['X11', 'ardia-x11', 'After maximizing on X11, the right and bottom edges are clipped off.'],
+				['Wayland', 'ardia-wayland', 'After maximizing on Wayland, the entire page remains visible.']
 			]}
 		/>
 
-		<h2 id="method">How to repeat the tests</h2>
+		<h2 id="method">Try the same checks yourself</h2>
 		<p>
-			We started with the 25 Linux entries on <a href="https://byearc.com/">byearc</a> on 23 December 2026 and added
-			Melon. We ran 21 browsers in isolated profiles on Zorin OS 18.2 (x86-64) with software graphics, Mutter 46.2
-			and a virtual 1440 × 900 display. The screenshots show sample pages. The download below uses a new example
-			to repeat the same checks. We ran the tests offline using a local server.
-		</p>
-		<p>
+			We started from the 25 Linux entries on <a href="https://byearc.com/">byearc</a> on 23 December 2026, added
+			Melon, and ran 21 of them in fresh profiles on Zorin OS 18.2 (x86-64, Mutter 46.2) at 1440 × 900. Want to
+			see how a browser behaves on your own desktop?{' '}
 			<a download="test-pages.html" href={'data:text/html;charset=utf-8,' + encodeURIComponent(testPages)}
 				>Download the test pages</a
-			> and open the file in a fresh browser profile. The download uses two views in one file, so link previews
-			may differ from those on a website.
+			> and open the file in a clean profile:
 		</p>
 		<ol>
 			<li>
-				Use <kbd>Ctrl+F</kbd> to find “horizon”. All 21 browsers scrolled to the match in our search test.
+				Press <kbd>Ctrl+F</kbd> and search for "horizon" to check Find in page. All 21 browsers scrolled to it.
 			</li>
 			<li>
-				Press <kbd>Esc</kbd>, then <kbd>Alt+F10</kbd> twice. Check the purple square in the bottom right.
+				Press <kbd>Esc</kbd>, then maximize and unmaximize the window (<kbd>Alt+F10</kbd>). Make sure the
+				small purple square in the bottom-right corner stays visible.
 			</li>
 			<li>
-				Open “Next page” in a new tab. Close it and press <kbd>Ctrl+Shift+T</kbd>. In our tests, 20 browsers
+				Open "Next page" in a new tab, close it, and press <kbd>Ctrl+Shift+T</kbd>. Twenty of the 21 browsers
 				restored the tab.
 			</li>
-			<li>Try the sidebar shortcut. Check which controls stay visible.</li>
+			<li>Toggle the sidebar shortcut and see how much interface stays on screen.</li>
 		</ol>
-		<p>
-			We ran the main exercise on X11, skipping Ardia’s onboarding with <code>--no-onboarding</code>. We
-			repeated the window check three times per session on X11 and nested Wayland for both Ardia builds and
-			three other browsers. The corner also stayed visible in Zen (<a href="/linux/zen-x11.webp">X11</a>, <a
-				href="/linux/zen-wayland.webp">Wayland</a
-			>) and Stedding (<a href="/linux/stedding-x11.webp">X11</a>, <a href="/linux/stedding-wayland.webp"
-				>Wayland</a
-			>).
-		</p>
 		<p class="note">
-			These short tests show what was visible in the browser window. We didn’t install extensions, test sync
-			or measure stability over a workweek. Package and update details come from the projects’ release files
-			and guides. If you see a different result, <a href="https://github.com/yenebeb/yarc-site/issues"
-				>tell us your version, desktop and steps</a
-			>.
+			These are quick hands-on checks, and we did not test extensions or sync across all 21 browsers. If you
+			see a different result on your distro or version,{' '}
+			<a href="https://github.com/yenebeb/yarc-site/issues">let us know</a>.
 		</p>
 	</details>
+
 	<details>
-		<summary>Linux updates and compatibility</summary>
-		<h2 id="support">Do Linux users have to wait for updates?</h2>
+		<summary>Linux updates and ARM64 support</summary>
+		<h2 id="support">Do Linux users wait behind macOS and Windows?</h2>
 		<p>
-			When a YARC build fails on Linux, the Mac and Windows releases wait too. We run{' '}
-			<a href={repo + '/blob/v0.5.0/.github/workflows/ci.yml#L80-L94'}>tests on all three desktops</a> and{
-				' '
-			}
-			<a href={repo + '/blob/v0.5.0/.github/workflows/release.yml#L12-L14'}
-				>publish the three builds together</a
-			>. That’s what we mean by first-class Linux support.
+			In YARC, macOS, Windows, and Linux are built and{' '}
+			<a href={repo + '/blob/v0.5.0/.github/workflows/ci.yml#L80-L94'}>tested together</a>, and all three{' '}
+			<a href={repo + '/blob/v0.5.0/.github/workflows/release.yml#L12-L14'}>ship in the same release</a>. A
+			broken Linux build pauses the release for everyone. Earlier Linux fixes include better default-browser
+			registration, fixing a stuck extension popup on Zorin OS, and adding native Debian and Ubuntu APT
+			packages.
 		</p>
 		<p>
-			We checked five consecutive releases each for YARC, Zen, Magnetite and Stedding, skipping tags marked as
-			prereleases. All five had packages for all three desktops in{' '}
-			<a href={repo + '/releases'}>YARC 0.4.22–0.4.26</a>,{' '}
-			<a href="https://github.com/zen-browser/desktop/releases">Zen 1.25b–1.27.1b</a> and{' '}
-			<a href="https://github.com/magnetite-browser/magnetite/releases">Magnetite 0.0.29–0.0.34</a>. Stedding
-			shipped all three in 0.7.8 through 0.7.11.
-		</p>
-		<p>
-			When Stedding stopped launching on GNOME, XFCE and COSMIC, the team shipped{' '}
-			<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.7">0.7.7 for Linux alone</a
-			>. <a href={repo + '/releases/tag/v0.4.21'}>YARC 0.4.21</a>{' '}
-			improved default browser registration. <a
-				href="https://github.com/zen-browser/desktop/releases/tag/1.25.1b">Zen 1.25.1b</a
+			Other projects take Linux seriously too. Across five consecutive regular releases we checked,{' '}
+			<a href={repo + '/releases'}>YARC (0.4.22 to 0.4.26)</a>,{' '}
+			<a href="https://github.com/zen-browser/desktop/releases">Zen (1.25b to 1.27.1b)</a>, and{' '}
+			<a href="https://github.com/magnetite-browser/magnetite/releases">Magnetite (0.0.29 to 0.0.34)</a> shipped
+			Linux packages alongside macOS and Windows every time. Stedding shipped all three from 0.7.8 to 0.7.11 and
+			even pushed a{' '}
+			<a href="https://github.com/ysalitrynskyi/stedding-browser/releases/tag/v0.7.7"
+				>Linux-only 0.7.7 release</a
 			>{' '}
-			fixed a clipped address bar on some Wayland desktops.
+			when launching broke on GNOME, XFCE, and COSMIC.{' '}
+			<a href="https://github.com/zen-browser/desktop/releases/tag/1.25.1b">Zen 1.25.1b</a> fixed a clipped address
+			bar on Wayland.
 		</p>
-		<h2 id="arm">Which browsers run on Linux ARM64?</h2>
+		<h2 id="arm">Running Linux on ARM64?</h2>
 		<p>
-			Zen, Stedding, Ardia, Magnetite, myArc, Camber, Yalqen and the Blanc Chromium beta offered Linux ARM64
-			packages when we checked. YARC runs on Apple silicon and Windows on Arm, but Linux packages are x86-64
-			only. We only tested the x86-64 builds.
+			YARC runs on Apple silicon and Windows on Arm, while its Linux packages are x86-64 only for now. When we
+			checked, Zen, Stedding, Ardia, Magnetite, myArc, Camber, Yalqen, and the Blanc Chromium beta all
+			published Linux ARM64 builds. Our own hands-on tests ran on x86-64.
 		</p>
 	</details>
+
 	<details>
-		<summary>Other browsers we checked</summary>
+		<summary>The other 21 browsers we checked</summary>
 		<h2 id="more">16 more browsers we tried</h2>
 		<p>
-			Each version links to its source. These screenshots show what the shortcuts did in the layout we used.
-			We didn’t test pins or Peek in this group. Other layouts and custom shortcuts can give different
-			results.
+			These are quick notes from trying the remaining 16 browsers we got running on Linux. Each version links
+			to its release or download page, and each entry includes a screenshot from the default layout we ran.
 		</p>
 		{
 			fieldNotes.map(({ heading, items }) => (
@@ -302,43 +262,37 @@ import { repo } from '@/lib/site.ts';
 			))
 		}
 
-		<h2 id="other">Five browsers outside the hands-on results</h2>
-		<p>We checked these five downloads but couldn’t finish the tests.</p>
+		<h2 id="other">Five we couldn't finish testing</h2>
+		<p>We downloaded these five as well, though setup or system requirements stopped us before the checks.</p>
 		<ul class="limits">
 			<li id="bay" data-browser="Bay">
-				<a href="https://github.com/krishkalaria12/bay/releases/tag/linux-v1.1.3">Bay 1.1.3</a> opened. We couldn’t
-				get past setup on our offline virtual desktop, even after retrying on Wayland.
+				<a href="https://github.com/krishkalaria12/bay/releases/tag/linux-v1.1.3">Bay 1.1.3</a> launched, though
+				we could not get past first-run setup offline on X11 or Wayland.
 			</li>
 			<li id="journey" data-browser="Journey">
-				<a href="https://journey.pulse-it.kr/en/download">Journey 0.1.5</a> offers AppImage installers for x64 and
-				ARM64. We stopped at the download agreement.
+				<a href="https://journey.pulse-it.kr/en/download">Journey 0.1.5</a> offers x64 and ARM64 AppImages; we stopped
+				at its download agreement.
 			</li>
 			<li id="melon" data-browser="Melon">
-				<a href="https://melon.surf/">Melon 1.0.19</a> launched. We stopped at the terms screen. The project’s{
-					' '
-				}
-				<a href="https://github.com/ybouane/melon/blob/main/docs/PLATFORM-FEATURES.md">own Linux tests</a>{
-					' '
-				}
-				describe an ARM64 Ubuntu virtual machine running Wayland.
+				<a href="https://melon.surf/">Melon 1.0.19</a> opened and stopped at the terms screen. Its{' '}
+				<a href="https://github.com/ybouane/melon/blob/main/docs/PLATFORM-FEATURES.md">Linux notes</a> document
+				testing on an ARM64 Ubuntu Wayland VM.
 			</li>
 			<li id="tarn" data-browser="Tarn">
-				Tarn uses WebKitGTK on Linux. The Ubuntu 26.04 package of <a
-					href="https://github.com/Quavon-dev/tarn-browser/releases/tag/v0.2.0">Tarn 0.2.0</a
-				>{' '}
-				needed a newer system library (glibc 2.43) than our desktop had. Check the{' '}
-				<a href="https://tarnbrowser.com/guides/arc-for-linux">supported distributions</a> first.
+				<a href="https://github.com/Quavon-dev/tarn-browser/releases/tag/v0.2.0">Tarn 0.2.0</a> uses WebKitGTK on
+				Linux, and its Ubuntu 26.04 package wanted a newer glibc (2.43) than our desktop had. Check its{' '}
+				<a href="https://tarnbrowser.com/guides/arc-for-linux">supported distros</a> first.
 			</li>
 			<li id="woven" data-browser="woven">
-				<a href="https://wovenbrowser.com/linux">woven</a> still linked to its earlier release, ilo 0.3.0. The x64
-				Flatpak needed a runtime we didn’t have in the test environment.
+				<a href="https://wovenbrowser.com/linux">woven</a> still linked to its earlier release (ilo 0.3.0), whose
+				Flatpak needed a runtime we did not have installed.
 			</li>
 		</ul>
 
 		<p class="note">
-			Three familiar names fall outside this list. <a href="https://alerse.app/">Alerse</a> offers an older Linux
-			build. <a href="https://crabrowser.app/roadmap">Cra</a> lists Linux on its roadmap.{' '}
-			<a href="https://www.diabrowser.com/">Dia</a> lists macOS and Windows.
+			Three familiar names are outside this Linux roundup: <a href="https://alerse.app/">Alerse</a> only has an
+			older Linux build, <a href="https://crabrowser.app/roadmap">Cra</a> lists Linux on its roadmap, and{' '}
+			<a href="https://www.diabrowser.com/">Dia</a> is macOS and Windows only.
 		</p>
 	</details>
 </div>
@@ -369,21 +323,23 @@ import { repo } from '@/lib/site.ts';
 		padding-bottom: 24px;
 	}
 	.notes h2 {
-		font-size: 25px;
+		font-size: 24px;
 		margin-top: 28px;
 	}
 	.notes h3 {
-		font-size: 20px;
-		margin-top: 32px;
+		font-size: 19px;
+		margin-top: 28px;
 	}
 	.notes p,
 	.notes li {
 		color: #c7c4d7;
+		line-height: 1.65;
 	}
 	.notes :is(h2, h3, li) {
 		scroll-margin-top: 20px;
 	}
 	.notes a {
+		color: #ffcb9f;
 		text-underline-offset: 3px;
 	}
 	.notes .notebook ul {

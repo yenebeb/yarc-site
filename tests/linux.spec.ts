@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 test.describe('Linux field guide without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 
-	test('compare five browsers and jump straight to each short review', async ({ page }) => {
+	test('compare five browsers and jump straight to each review', async ({ page }) => {
 		await page.goto('/vs/linux');
 		const table = page.getByRole('table', { name: 'Five Arc alternatives for Linux' });
 		await expect(table.getByRole('row')).toHaveCount(6);
@@ -25,14 +25,14 @@ test.describe('Linux field guide without JavaScript', () => {
 			const paragraphs = review.locator('p');
 			if (name === 'YARC') {
 				await expect(paragraphs.first()).toContainText('Linux');
-				await expect(review).toContainText('Linux users are first-class citizens in YARC');
+				await expect(review).toContainText('Linux users are first-class citizens');
 				await expect(review.getByRole('link', { name: /Install YARC on Linux/ })).toHaveAttribute(
 					'href',
 					'/arc-for-linux#install'
 				);
 				await expect(review.locator('a[href="#restart"]')).toBeVisible();
 			} else {
-				await expect(paragraphs).toHaveCount(1);
+				await expect(paragraphs).toHaveCount(2);
 				await expect(review.locator('a[href^="https://"]')).toHaveCount(0);
 			}
 		}
@@ -40,11 +40,11 @@ test.describe('Linux field guide without JavaScript', () => {
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 	});
 
-	test('follow the stability claim to the Linux restart screenshots', async ({ page }) => {
+	test('follow the stability link to the Linux restart screenshots', async ({ page }) => {
 		await page.goto('/vs/linux');
 		await page.locator('#yarc a[href="#restart"]').click();
 		await expect(page.locator('#restart')).toBeInViewport();
-		const restarts = page.getByRole('group', { name: 'The tenth restart on each desktop' });
+		const restarts = page.getByRole('group', { name: 'After the tenth restart on X11 and Wayland' });
 		for (const [label, file] of [
 			['X11', 'restart-x11'],
 			['X11 restored', 'reopen-x11'],
@@ -70,15 +70,15 @@ test.describe('Linux field guide without JavaScript', () => {
 
 	test('change screenshots with the keyboard and keep the examples independent', async ({ page }) => {
 		await page.goto('/vs/linux');
-		await page.getByText('How we tested the five picks', { exact: true }).click();
-		const transfer = page.getByRole('group', { name: /Recipes folder/ });
+		await page.getByText('Screenshots and notes from our Linux checks', { exact: true }).click();
+		const transfer = page.getByRole('group', { name: /Exporting a nested folder/ });
 		await expect(transfer.locator('figure:visible img')).toHaveAttribute('src', '/linux/yarc-recipes.webp');
 		await transfer.getByRole('radio', { name: 'Chrome' }).check();
 		await expect(transfer.locator('figure:visible img')).toHaveAttribute('src', '/linux/chrome-recipes.webp');
-		const example = page.getByRole('group', { name: /hide the whole toolbar/ });
+		const example = page.getByRole('group', { name: /Toggling the sidebar/ });
 		const ardia = page.getByRole('group', { name: /Ardia 0/ });
-		const peek = page.getByRole('group', { name: /How do links open/ });
-		const layout = page.getByRole('group', { name: /sidebar in YARC and Ardia/ });
+		const peek = page.getByRole('group', { name: /Shift-clicking a link/ });
+		const layout = page.getByRole('group', { name: /Sidebar open vs hidden/ });
 		await expect(peek.locator('figure:visible img')).toHaveAttribute('src', '/linux/yarc-peek.webp');
 		await peek.getByRole('radio', { name: 'Ardia' }).check();
 		await layout.getByRole('radio', { name: 'Ardia hidden' }).check();
