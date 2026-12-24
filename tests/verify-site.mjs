@@ -5,6 +5,7 @@ import { site } from '../src/lib/site.ts';
 const read = (path) => readFileSync('dist/' + path, 'utf8');
 const pages = new Map(
 	readdirSync('dist', { recursive: true })
+		.map((file) => file.replaceAll('\\', '/'))
 		.filter((file) => file.endsWith('.html'))
 		.map((file) => ['/' + file.replace(/(?:^|\/)index\.html$/, ''), read(file)])
 );
@@ -46,6 +47,8 @@ for (const [path, html] of pages) {
 		assert.ok(dest || existsSync('dist' + url.pathname), path + ' → ' + href);
 		if (dest && url.hash) assert.ok(dest.includes('id="' + url.hash.slice(1) + '"'), path + ' → ' + href);
 	}
+	for (const [file] of html.matchAll(/\/media\/[\w.-]+/g))
+		assert.ok(existsSync('dist' + file), path + ' → ' + file);
 }
 const comparison = pages.get('/vs/linux');
 assert.ok(comparison);
@@ -56,6 +59,8 @@ assert.equal(incomplete?.match(/data-browser=/g)?.length, 5);
 assert.equal(new Set(browsers).size, browsers.length);
 assert.match(comparison, /property="og:type" content="article"/);
 assert.ok(read('llms.txt').includes(site + '/vs/linux'));
+for (const { source, destination } of JSON.parse(readFileSync('vercel.json', 'utf8')).redirects)
+	assert.ok(!existsSync('dist' + source) && existsSync('dist' + destination), source + ' → ' + destination);
 for (const alias of ['features', 'arc', 'data', 'others', 'faq'])
 	assert.ok(home.includes('id="' + alias + '"'));
 assert.equal((home.match(/<dt>/g) ?? []).length, 34);

@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 import { site } from '@/lib/site.ts';
 
 const moves = [
@@ -146,13 +147,9 @@ const howTo = {
 				</p>
 			</div>
 			<figure>
-				<img
-					class="shot"
-					src="/media/harbour-voyage-return.webp"
-					alt="YARC's start page on the Harbour background: Captain sailing home at sunset"
-					width="1586"
-					height="992"
-					loading="lazy"
+				<Shot
+					name="harbour-sunset"
+					alt="YARC's start page on the Harbour background: Captain on the pier as the boats come in at sunset"
 				/>
 				<figcaption>Home port. The Harbour background, at sunset.</figcaption>
 			</figure>

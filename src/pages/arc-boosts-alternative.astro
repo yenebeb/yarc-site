@@ -1,5 +1,6 @@
 ---
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 import { faqLd } from '@/lib/site.ts';
 
 const compare = [
@@ -91,12 +92,11 @@ const questions = [
 	<section class="band">
 		<div class="wrap">
 			<figure>
-				<img
-					class="shot"
-					src="/media/bends-board.webp"
-					alt="A board in YARC that shows what Bends can do to a page"
-					width="1600"
-					height="1234"
+				<Shot
+					name="bend-editor"
+					alt="A magazine page made dark by a Bend, with the Bend editor open beside it"
+					wide
+					loading="eager"
 				/>
 			</figure>
 		</div>
@@ -137,7 +137,7 @@ const questions = [
 			</ul>
 			<p style="margin-top: 20px">
 				Start one from the command bar with <strong>Bend This Site</strong> or <strong>Zap Something</strong>;
-				typing "boost" finds them too. The Bend button in the address field lists this site's Bends, with
+				typing "boost" finds them too. The Bend button in the address field lists this site's Bends, with{' '}
 				<strong>Hold to See the Original</strong> and <strong>Reload Without Bends</strong>.
 			</p>
 		</div>

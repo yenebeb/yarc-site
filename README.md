@@ -26,6 +26,8 @@ pnpm test:e2e
 - Start at `src/pages/index.astro`. The home components live in `src/components/home/`. The tour, feature previews, dialogs and search run locally in `src/scripts/landing.ts`.
 - Edit topics in `src/data/features.json` and homepage questions in `src/data/questions.json`. The last question includes the interactive AI example. It only switches screenshots. The page never connects to an AI service.
 - For an interior page, use `src/components/Page.astro`. The comparison pages share `Versus.astro` and `src/lib/yarc-facts.js`. Set the canonical path to match the page. Add new routes to `src/lib/site.ts` for navigation and the sitemap, then update `static/llms.txt`. The two legal pages keep their original .html URLs.
+- For a picture on an interior page, use `src/components/Shot.astro`. In `static/media/` it needs `<name>.webp`, 2176 × 1376, and `<name>-small.webp`, 1360 × 860, for phones and plain screens. For a clip, use `Clip.astro`. It needs the same two sizes of `<name>.webm`, `<name>.mp4` and `<name>-poster.webp`. Add `wide` when it fills the page.
+- When a picture gets a new name, add its old address to the redirects in `vercel.json`.
 - For the four Harbour scenes, `src/data/frames.json` records positions in the browser's 1586 × 992 frame. `Harbour.astro` places the layers and `src/styles/harbour.css` adapts them to the viewport.
 
 ## Releases and publishing

@@ -1,88 +1,71 @@
 ---
+import Clip from '@/components/Clip.astro';
 import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
 
-const shown: [string, string, string, number, number, string][] = [
+const shown: [string, string, string, string][] = [
 	[
 		'Sidebar',
 		'Favorites, pinned tabs, folders and Today tabs in one column. Pinned tabs remember their page; ⌘W only unloads them. Hide the sidebar with ⌘S.',
-		'sidebar.webp',
-		1600,
-		1012,
-		'YARC browser with its vertical sidebar of favorites, a pinned tab and Today tabs next to a page'
+		'sidebar',
+		"YARC's sidebar next to a weather page: the address on top, then favorites, pinned tabs, a folder and Today tabs"
 	],
 	[
 		'Spaces',
 		'Each space has its own colour, and its own profile with separate logins, history and extensions. Swipe on the sidebar, or press Ctrl+1–9 (Alt+1–9 on Windows), to switch.',
-		'spaces.gif',
-		1088,
-		688,
-		'Switching from the Personal space to the Work space in the YARC sidebar'
+		'spaces',
+		'Going from the Personal space to Work, to Reading and back, each with its own landscape, favorites and tabs'
 	],
 	[
 		'Command bar',
 		'⌘T opens a tab, searches, switches to an open tab or runs a command.',
-		'command-bar.gif',
-		1088,
-		688,
-		'Typing in the YARC command bar to switch to an open tab'
+		'command-bar',
+		'Typing a few letters in the YARC command bar to switch to an open tab, and again to go back'
 	],
 	[
 		'Split view',
 		'Drag a tab onto the page. Up to four tabs, side by side or stacked.',
-		'split-view.gif',
-		1088,
-		688,
-		'Dragging a tab onto the page to open two tabs in split view'
+		'split-view',
+		'Dragging a tab onto the page to see two pages side by side, then closing one'
 	],
 	[
 		'Peek',
 		'Links from pinned tabs and favorites to other sites open in a card over the page. Shift-click any link to peek it too. Esc closes it, ⌘O keeps it as a tab.',
-		'peek.gif',
-		1088,
-		688,
+		'peek',
 		'A link from a favorite opening in a Peek card over the page'
 	],
 	[
 		'Canvases',
 		"⌘⇧2 captures part of a page onto a board in your sidebar; ▶ shows a capture live. An alternative to Arc's Easels that works on Windows and Linux too.",
-		'canvases.gif',
-		1088,
-		688,
-		'Capturing part of a page onto a canvas, then pressing play to see it live'
+		'canvases',
+		'Capturing a weather card onto a canvas of trip plans, then pressing play on a clock there to see it live'
 	],
 	[
 		'Bends',
 		'Change a site for good: zap parts of it, restyle it, or give it a small script. Import supported Boosts on the Mac where you used Arc.',
-		'bends-board.webp',
-		1600,
-		1234,
-		'A board in YARC that shows what Bends can do to a page'
+		'bend-editor',
+		'A magazine page made dark by a Bend, with the Bend editor open beside it'
 	],
 	[
 		'Little Window',
 		'Links from other apps open in a small window. Close it, or keep the page with Open in your space.',
-		'little-window.webp',
-		1200,
-		925,
+		'little-window',
 		'A Little Window showing a page with its Open in Personal button'
 	],
 	[
 		'Floating player',
 		'Leave a tab while its video plays and it keeps going in a small player in front of all your apps.',
-		'floating-player.webp',
-		1600,
-		1012,
-		'A video keeps playing in a floating player after leaving its tab'
+		'floating-player',
+		'A film playing in a small player over the notes in another tab'
 	],
 	[
 		'AI apps, on your terms',
 		'Claude Code, Cursor, Codex and other AI apps can read and use the tabs of the spaces you choose, over MCP, on your computer only. They ask before going to new sites after reading, typing passwords or sending most forms. Off until you turn it on.',
-		'agents-working.webp',
-		1600,
-		1000,
+		'agents-working',
 		'A bar at the top of the YARC window showing an AI app at work, with Pause and Stop'
 	]
 ];
+const clips = ['spaces', 'command-bar', 'split-view', 'peek', 'canvases'];
 const harbour = [
 	['Morning', 'harbour-morning'],
 	['Noon', 'harbour-noon'],
@@ -128,22 +111,18 @@ const more = [
 	]}
 >
 	{
-		shown.map(([name, text, file, width, height, alt], index) => (
+		shown.map(([name, text, file, alt], index) => (
 			<section class="band">
 				<div class:list={['wrap split', { flip: index % 2 === 1 }]}>
 					<div>
 						<h2>{name}</h2>
 						<p>{text}</p>
 					</div>
-					<img
-						class="shot"
-						src={`/media/${file}`}
-						{alt}
-						{width}
-						{height}
-						loading={index ? 'lazy' : 'eager'}
-						decoding="async"
-					/>
+					{clips.includes(file) ? (
+						<Clip name={file} {alt} />
+					) : (
+						<Shot name={file} {alt} loading={index ? 'lazy' : 'eager'} />
+					)}
 				</div>
 			</section>
 		))
@@ -164,8 +143,8 @@ const more = [
 								class="shot"
 								src={`/media/${file}.webp`}
 								alt={`YARC's start page on the Harbour background, ${time.toLowerCase()}`}
-								width="1280"
-								height="800"
+								width="1088"
+								height="688"
 								loading="lazy"
 								decoding="async"
 							/>
@@ -196,20 +175,16 @@ const more = [
 	</section>
 	<section class="band">
 		<div class="wrap">
-			<h2>Take a look around on Mac</h2>
+			<h2>Take a look around</h2>
 			<p>
-				<a href="/media/site-demo.webp">Watch the recorded tour</a> or <a href="/#features"
-					>explore YARC at your own pace</a
-				>.
+				Watch the recorded tour or <a href="/#features">explore YARC at your own pace</a>.
 			</p>
-			<a href="/media/site-demo.webp"
-				><img
-					loading="lazy"
-					class="shot"
-					src="/media/site-demo-poster.webp"
-					alt="Play the YARC demo on macOS"
-				/></a
-			>
+			<Clip
+				name="site-demo"
+				title="tour"
+				alt="A tour of YARC: the command bar, split view, Spaces and Peek"
+				wide
+			/>
 		</div>
 	</section>
 </Page>
