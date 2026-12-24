@@ -30,7 +30,6 @@ test.describe('Linux field guide without JavaScript', () => {
 					'href',
 					'/arc-for-linux#install'
 				);
-				await expect(review.locator('a[href="#restart"]')).toBeVisible();
 			} else {
 				await expect(paragraphs).toHaveCount(2);
 				await expect(review.locator('a[href^="https://"]')).toHaveCount(0);
@@ -40,9 +39,8 @@ test.describe('Linux field guide without JavaScript', () => {
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 	});
 
-	test('follow the stability link to the Linux restart screenshots', async ({ page }) => {
-		await page.goto('/vs/linux');
-		await page.locator('#yarc a[href="#restart"]').click();
+	test('open the Linux restart screenshots in the notes', async ({ page }) => {
+		await page.goto('/vs/linux#restart');
 		await expect(page.locator('#restart')).toBeInViewport();
 		const restarts = page.getByRole('group', { name: 'After the tenth restart on X11 and Wayland' });
 		for (const [label, file] of [

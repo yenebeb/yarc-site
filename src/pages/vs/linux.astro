@@ -102,16 +102,16 @@ const article = {
 	<em slot="accent" class="linux-title"> for Linux</em>
 	<p slot="actions" class="lede">
 		Before writing this, we tried more than twenty Arc-style browsers on Linux. Below is why YARC is the one
-		we live in every day, followed by honest takes on four other options that stood out.
+		we recommend for everyday use, followed by honest takes on four other options that stood out.
 	</p>
 	<article class="band">
 		<div class="wrap guide">
 			<section class="review" id="yarc" data-browser={yarc.name}>
 				<h2><img src="/icon.svg" width="38" height="38" alt="" />{yarc.name}</h2>
 				<p class="intro">
-					You are reading this on YARC's own website, so it is no secret which browser we use. Still, we ended
-					up here the long way around. Plenty of projects put a Linux download on their homepage, yet very few
-					feel steady enough to live in all week. In YARC, <strong
+					You are reading this on YARC's own website, so it is no secret which browser we are rooting for.
+					Still, we ended up here the long way around. Plenty of projects put a Linux download on their
+					homepage, yet very few feel steady enough to live in all week. In YARC, <strong
 						>Linux users are first-class citizens</strong
 					>. We build, test, and ship Linux right alongside macOS and Windows, and if a Linux build fails, the
 					whole release waits until it is fixed.
@@ -153,30 +153,18 @@ const article = {
 
 				<h3>Steady enough to forget about</h3>
 				<p>
-					A daily browser should be predictable in the best way. When you quit at night and open it the next
-					morning, your Spaces, pinned tabs, and folders should still be right where you left them, and{' '}
-					<kbd>Ctrl+Shift+T</kbd> should still rescue the tab you closed by accident. We put YARC through{' '}
-					<a href="#restart">twenty restarts across X11 and Wayland</a> to be sure it holds up, and resizing or
-					maximizing windows stays clean on both.
+					A daily browser should be predictable in the best way. When you close it at night and open it the
+					next morning, your Spaces, pinned tabs, and folders are still sitting right where you left them, and{
+						' '
+					}
+					<kbd>Ctrl+Shift+T</kbd> brings back the tab you closed by accident. Resizing and maximizing windows behaves
+					cleanly whether your desktop runs on X11 or Wayland, without weird clipping or half-painted edges.
 				</p>
 				<p>
-					That focus on Linux comes from living on Linux ourselves. It started with one of us spending months
-					bouncing between Arc alternatives, running into clipped windows, flaky shortcuts, and fixes that sat
-					unmerged for weeks. YARC was the first one polished enough to stick with and help build.
-				</p>
-				<p>
-					When an extension popup got stuck floating over a page on Zorin OS, we fixed it and added a test so
-					it would stay fixed. When we asked for YARC to update alongside the rest of a Debian or Ubuntu
-					system instead of downloading AppImages by hand, native APT packages landed the very next day. Arch
-					and Omarchy users get a package too, and the AppImage is still there if you prefer a single portable
-					file.
-				</p>
-				<p>
-					A few honest limits are worth knowing before you switch. Linux builds are x86-64 only for now, so
-					ARM laptops will want another option from the list below. YARC also leaves out Widevine DRM, which
-					means Netflix, Disney+, and Spotify web need a different browser, and there is no mobile app yet. On
-					the other hand, YARC is completely open source, sends no telemetry, asks for no account, and lets
-					you export your whole sidebar anytime if you ever decide to move on.
+					That reliability comes from real Linux users helping shape the browser, and a maintainer who
+					listens. One of our Linux contributors spent months bouncing between Arc alternatives, running into
+					clipped windows, flaky shortcuts, and fixes that sat unmerged for weeks. YARC was the first browser
+					polished enough to stick with and help improve.
 				</p>
 				<p>
 					We want you to enjoy using YARC on Linux as much as we loved using Arc. If something breaks only on
