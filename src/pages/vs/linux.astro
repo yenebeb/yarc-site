@@ -1,41 +1,26 @@
 ---
 import Page from '@/components/Page.astro';
 import LinuxTestNotes from '@/components/LinuxTestNotes.astro';
-import { site } from '@/lib/site.ts';
+import { repo, site } from '@/lib/site.ts';
 
 const path = '/vs/linux';
-const headline = '5 Arc alternatives for Linux';
+const headline = 'The best Arc alternatives for Linux';
 const description =
-	'Compare YARC, Stedding, Ardia, Magnetite and Zen on Linux. See how YARC imports an Arc sidebar and which browsers support Chrome extensions.';
-const picks = [
-	{
-		name: 'YARC',
-		icon: '/icon.svg',
-		reason: 'Importing Arc Spaces on Linux',
-		extensions: 'Chrome',
-		intro:
-			'If you’re moving from Arc to Linux, we’d start with YARC. It’s an open-source Chromium browser that runs Chrome extensions. Linux gets every release alongside macOS and Windows.',
-		review: [
-			'A pinned tab remembers where you started. Follow a link, close the tab and click the pin again. You’re back on the original page. Tuck the address bar into the sidebar and Ctrl+S leaves just the page.',
-			'If you miss Arc’s Easels and Boosts, try Canvases and Bends. Canvases let you put live sections of different sites on one board. With Bends, you can hide part of a site and it stays hidden on your next visit.',
-			'We imported a sample Arc sidebar directly on Linux without opening Arc. Both Spaces came back with their folders, favorites and pinned tabs.',
-			'After Arc shut down, we also wanted to know how easy it would be to leave YARC. We used Export Everything and imported the bookmarks into Chrome. All 13 links made it across. Even the Recipes folder was still inside Reading.'
-		],
-		link: '/arc-for-linux#install',
-		action: 'Install YARC on Linux',
-		shot: '/tour/doble.webp',
-		alt: 'YARC’s sidebar with favorites and a travel folder beside two tabs in Split View.'
-	},
+	'We tried 21 browsers on Linux. YARC is our pick for the most polished Arc alternative, with Spaces, Chrome extensions and first-class Linux support.';
+const yarc = {
+	name: 'YARC',
+	reason: 'Arc’s sidebar and first-class Linux support',
+	extensions: 'Chrome',
+	shot: '/tour/doble.webp'
+};
+const alternatives = [
 	{
 		name: 'Stedding',
 		icon: '/linux/stedding.svg',
 		reason: 'A narrow sidebar',
 		extensions: 'Chrome',
-		review: [
-			'Stedding shrinks the sidebar to a strip of icons, so you can switch tabs with one click. To bring your Spaces over from Arc, you start on your Mac or Windows PC, then sync or export them to Linux.'
-		],
-		link: 'https://www.stedding.dev/linux/',
-		action: 'Get Stedding',
+		review:
+			'Stedding shrinks the sidebar to a strip of icons, so you can switch tabs with one click. To bring your Spaces over from Arc, you start on your Mac or Windows PC, then sync or export them to Linux.',
 		shot: '/linux/stedding.webp',
 		alt: 'Stedding with the sidebar collapsed to a single column of site icons.'
 	},
@@ -44,11 +29,8 @@ const picks = [
 		icon: '/linux/ardia.png',
 		reason: 'Built-in ad blocking',
 		extensions: 'Chrome',
-		review: [
-			'Ardia comes with uBlock Origin. Move the address bar into the sidebar and one shortcut hides both. When we maximized the window, part of the page got cut off on X11. The whole page stayed visible on Wayland.'
-		],
-		link: 'https://ardia.dev/downloads/',
-		action: 'Get Ardia',
+		review:
+			'Ardia comes with uBlock Origin. Move the address bar into the sidebar and one shortcut hides both. It also offers Flatpak and Linux ARM64 builds. We had better results on Wayland than on X11.',
 		shot: '/linux/ardia.webp',
 		alt: 'Ardia’s new tab page with the address bar and open tabs on the left.'
 	},
@@ -57,11 +39,8 @@ const picks = [
 		icon: '/linux/magnetite.svg',
 		reason: 'Link previews',
 		extensions: 'Chrome',
-		review: [
-			'Magnetite brings back Arc’s Peek. Shift-click a link to preview it over the page, then press Escape to return to the same spot. When you hide the sidebar, the top bar stays in view.'
-		],
-		link: 'https://magnetitebrowser.org/',
-		action: 'Visit Magnetite',
+		review:
+			'Magnetite brings back Arc’s Peek. Shift-click a link to preview it over the page, then press Escape to return to the same spot. When you hide the sidebar, the top bar stays in view.',
 		shot: '/linux/magnetite-peek.webp',
 		alt: 'Magnetite showing a link preview in a floating window over the original page.'
 	},
@@ -70,21 +49,26 @@ const picks = [
 		icon: '/linux/zen.svg',
 		reason: 'Customizable toolbars',
 		extensions: 'Firefox',
-		review: [
-			'Zen has its own take on Spaces, called Workspaces. Compact Mode lets you choose which toolbars to hide. Zen runs on Firefox, so you’ll need Firefox versions of any Chrome extensions you want to keep.'
-		],
-		link: 'https://zen-browser.app/download/',
-		action: 'Get Zen',
+		review:
+			'Zen has its own take on Spaces, called Workspaces. Compact Mode lets you choose which toolbars to hide. Zen runs on Firefox, so you’ll need Firefox versions of any Chrome extensions you want to keep.',
 		shot: '/linux/zen-command.webp',
 		alt: 'Zen in Compact Mode with the sidebar hidden and the search box open over the page.'
 	}
 ];
+const picks = [yarc, ...alternatives];
 const article = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
 	headline,
 	description,
 	mainEntityOfPage: site + path,
+	about: {
+		'@type': 'SoftwareApplication',
+		name: 'YARC Browser',
+		applicationCategory: 'BrowserApplication',
+		operatingSystem: ['Linux', 'macOS', 'Windows'],
+		url: site + '/arc-for-linux'
+	},
 	image: picks.map(({ shot }) => site + shot),
 	author: { '@type': 'Organization', name: 'YARC Browser', url: site + '/' },
 	dateModified: '2026-12-23',
@@ -93,36 +77,101 @@ const article = {
 ---
 
 <Page
-	title="5 Arc alternatives for Linux | Which feels closest to Arc?"
+	title="Best Arc alternatives for Linux | Why YARC is our pick"
 	{description}
 	{path}
 	name="Arc alternatives for Linux"
 	chip="23 December 2026"
 	parent={['Compare browsers', '/vs']}
-	heading="5 Arc alternatives"
-	lede="We tried 21 browsers on Linux. Here’s how five alternatives to Arc handle sidebars, pinned tabs and extensions."
+	heading="The best Arc alternatives"
+	lede="We tried 21 browsers on Linux. YARC is the most polished Arc alternative we found. Here’s why we’d use it every day and how it compares with four others."
 	ld={[article]}
 >
 	<em slot="accent" class="linux-title"> for Linux</em>
 	<article class="band">
 		<div class="wrap guide">
+			<section class="review" id="yarc" data-browser={yarc.name}>
+				<h2><img src="/icon.svg" width="38" height="38" alt="" />{yarc.name}</h2>
+				<p class="intro">
+					<strong>Linux users are first-class citizens in YARC.</strong> Arc never shipped on Linux. YARC doesn’t
+					ship without it. We test the browser on Linux, macOS and Windows. If the Linux build fails, the release
+					waits for everyone.
+				</p>
+				<a class="shot" href={yarc.shot}>
+					<img
+						src={yarc.shot}
+						width="2240"
+						height="1400"
+						alt="YARC’s sidebar with favorites and a travel folder beside two tabs in Split View."
+					/>
+				</a>
+				<h3>What we missed about Arc</h3>
+				<p>
+					After a while, you knew where your tabs were without reading their names. In YARC, you can bring
+					your Arc sidebar straight over to Linux. We imported a sample sidebar without opening Arc. Both
+					Spaces came back with the same folders, favorites and pinned tabs, in the same order.
+				</p>
+				<p>
+					Follow a link in a pinned tab, close it and click the pin again. It’s right where you left it and
+					opens the original page. For a quick look, Shift-click a link to open Peek. Press Escape and you’re
+					back at the line you were reading.
+				</p>
+				<p>
+					We wanted the whole window for the page. In our tests, Stedding left a strip of icons and Magnetite
+					kept the top bar. In YARC, put the address bar in the sidebar and press <kbd>Ctrl+S</kbd>.
+					Everything disappears except the page. Press it again and your tabs are right where you expect them.
+				</p>
+				<p>
+					YARC is open source, runs on Chromium and supports Chrome extensions. If you miss Arc’s Easels and
+					Boosts, Canvases let you collect live pieces of different sites on one board, and Bends let you
+					change how a site looks every time you visit.
+				</p>
+				<h3>Stability means coming back to the same browser</h3>
+				<p>
+					We closed a tab, quit YARC and restarted the browser. We did that <a href="#restart"
+						>20 times on Linux</a
+					>. Every time, our Spaces, folders, favorites and pins were still in place. Even the tab we’d closed
+					before quitting came back with <kbd>Ctrl+Shift+T</kbd>.
+				</p>
+				<p>
+					We also checked how the window behaved on two common Linux setups. On X11, maximizing Ardia cut off
+					the bottom and right edges of our test page. In YARC, the whole page stayed visible on{' '}
+					<a href="#ardia-windows">both X11 and Wayland</a>.
+				</p>
+				<h3>Built by people who use Linux</h3>
+				<p>
+					One of us tried browser after browser on Linux looking for something that felt like Arc. YARC was
+					the one he liked enough to start working on. When an extension popup got stuck over the page on
+					Zorin OS, he <a href={repo + '/issues/234'}>reported it</a>, <a href={repo + '/pull/235'}
+						>fixed it</a
+					> and added tests to catch it if it happened again.
+				</p>
+				<p>
+					A few days later, he <a href={repo + '/issues/260'}>asked to update YARC</a> alongside the rest of his
+					system. The next day, the maintainer <a href={repo + '/pull/264'}
+						>added Debian and Ubuntu packages</a
+					>. You can also install YARC on Arch Linux and Omarchy or run the AppImage.
+				</p>
+				<p>
+					We want you to love using YARC on Linux as much as we loved using Arc. If something only breaks on
+					Linux, that’s our bug to fix.
+				</p>
+				<div class="cta">
+					<a class="btn main" href="/arc-for-linux#install">Install YARC on Linux →</a>
+					<a class="more" href="/arc-for-linux#move">Bring your Arc sidebar</a>
+				</div>
+			</section>
 			{
-				picks.map(({ name, icon, intro, review, link, action, shot, alt }, index) => (
+				alternatives.map(({ name, icon, review, shot, alt }) => (
 					<section class="review" id={name.toLowerCase()} data-browser={name}>
 						<h2>
 							<img src={icon} width="38" height="38" alt="" />
 							{name}
 						</h2>
-						{intro && <p class="intro">{intro}</p>}
 						<a class="shot" href={shot}>
-							<img src={shot} alt={alt} width="1440" height="900" loading={index === 0 ? 'eager' : 'lazy'} />
+							<img src={shot} alt={alt} width="1440" height="900" loading="lazy" />
 						</a>
-						{review.map((paragraph) => (
-							<p>{paragraph}</p>
-						))}
-						<a class="download" href={link}>
-							{action} →
-						</a>
+						<p>{review}</p>
 					</section>
 				))
 			}
@@ -215,14 +264,34 @@ const article = {
 	.review .intro {
 		margin: 0 0 20px;
 	}
-	.review .download,
+	.review h3 {
+		font-size: clamp(21px, 2.3vw, 25px);
+		line-height: 1.2;
+		margin-top: 32px;
+	}
+	.review h3 + p {
+		margin-top: 10px;
+	}
+	.review strong {
+		color: var(--ink);
+	}
+	.review p a {
+		color: #ffcb9f;
+		text-underline-offset: 3px;
+	}
+	.review .cta {
+		margin-top: 24px;
+		align-items: center;
+		gap: 16px 24px;
+	}
+	.review .more,
 	#browsers a {
 		color: #ffcb9f;
 		font-weight: 600;
 		text-decoration: none;
 		text-underline-offset: 4px;
 	}
-	.review .download:hover,
+	.review .more:hover,
 	#browsers a:hover {
 		text-decoration: underline;
 	}

@@ -9,6 +9,35 @@ import { repo } from '@/lib/site.ts';
 	<p class="note">We make YARC. One of us has also submitted fixes to Ardia.</p>
 	<details>
 		<summary>How we tested the five picks</summary>
+		<h2 id="restart">What survived 20 restarts on Linux?</h2>
+		<p>
+			We ran the official <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> Debian package on Zorin OS 18.2.
+			We used two fresh profiles, one on X11 and one on nested Wayland. In each, we imported the same{' '}
+			<a href={repo + '/blob/v0.5.0/docs/fixtures/StorableSidebar.sample.json'}>sample Arc sidebar</a>, pinned
+			a local page called First light and closed a second tab called Afterglow.
+		</p>
+		<p>
+			We quit normally and launched YARC again ten times in each session. On all 20 launches, First light
+			loaded and the names, order and contents of both Spaces’ pinned tabs, folders and favorites matched the
+			starting sidebar. Each time, <kbd>Ctrl+Shift+T</kbd>{' '}
+			<a href={repo + '/pull/374'}>reopened the closed tab</a>. We checked that Afterglow loaded, then closed
+			it before the next restart.
+		</p>
+		<LinuxCaptures
+			name="restart"
+			legend="The tenth restart on each desktop"
+			frames={[
+				['X11', 'yarc-restart-x11', 'First light reopened in the Personal Space on X11.'],
+				['X11 restored', 'yarc-reopen-x11', 'Afterglow returned below the pinned tabs on X11.'],
+				['Wayland', 'yarc-restart-wayland', 'First light reopened in the Personal Space on Wayland.'],
+				['Wayland restored', 'yarc-reopen-wayland', 'Afterglow returned below the pinned tabs on Wayland.']
+			]}
+		/>
+		<p class="note">
+			This was a session recovery test for YARC. We didn’t force a crash or run this sequence in the other
+			browsers.
+		</p>
+
 		<h2>Moving from Arc</h2>
 		<p>
 			We used <strong>Import from Arc → Choose Folder</strong> in <a href={repo + '/releases/tag/v0.4.26'}
@@ -31,28 +60,6 @@ import { repo } from '@/lib/site.ts';
 				href={repo + '/blob/v0.5.0/docs/canvas.md'}>Canvases</a
 			> and <a href={repo + '/blob/v0.5.0/docs/bends.md'}>Bends</a>.
 		</p>
-
-		<h3 id="export">Taking the sidebar with you</h3>
-		<p>
-			We repeated the import on Linux with <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> and <a
-				href={repo + '/blob/v0.5.0/docs/fixtures/StorableSidebar.sample.json'}>the sample file</a
-			>. We chose <a href={repo + '/tree/v0.5.0#leaving-yarc'}>Export Everything</a> and imported <code
-				>Bookmarks.html</code
-			> into a fresh Chrome 159 profile. We compared the addresses with the original file. All 13 web links matched,
-			including three favorites, six pins and four open tabs. Chrome turned the Spaces into bookmark folders.
-		</p>
-		<LinuxCaptures
-			name="export"
-			legend="Where did the Recipes folder go?"
-			frames={[
-				['YARC', 'yarc-recipes', 'In YARC, Recipes is inside Reading in the Personal Space.'],
-				[
-					'Chrome',
-					'chrome-recipes',
-					'In Chrome, the Serious Eats bookmark is still under Personal → Reading → Recipes.'
-				]
-			]}
-		/>
 
 		<h2>Pinned tabs and link previews</h2>
 		<p>
@@ -125,12 +132,17 @@ import { repo } from '@/lib/site.ts';
 			>.
 		</p>
 
-		<h2 id="ardia-windows">Maximizing Ardia on Linux</h2>
+		<h2 id="ardia-windows">Maximizing YARC and Ardia on Linux</h2>
 		<p>
 			We tested <a href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.52">Ardia 0.2.52</a> and <a
 				href="https://github.com/ardia-browser/ardia/releases/tag/v0.2.53-nightly.9">0.2.53-nightly.9</a
 			>. On X11, maximizing the window clipped the bottom and right edges on all three attempts per build. On
 			Wayland the purple square in the corner stayed visible every time.
+		</p>
+		<p>
+			We repeated that check in YARC 0.4.26. The corner remained visible on{' '}
+			<a href="/linux/yarc-x11.webp">X11</a> and <a href="/linux/yarc-wayland.webp">Wayland</a>{' '}
+			on all three attempts in each session.
 		</p>
 		<LinuxCaptures
 			name="ardia"
@@ -150,6 +162,28 @@ import { repo } from '@/lib/site.ts';
 			points to Nightly. Read the <a href="https://ardia.dev/docs/install">channel guide</a> before switching a
 			profile between Stable and Nightly.
 		</p>
+
+		<h3 id="export">Taking the sidebar with you</h3>
+		<p>
+			We also tested export on Linux with <a href={repo + '/releases/tag/v0.5.0'}>YARC 0.5.0</a> and <a
+				href={repo + '/blob/v0.5.0/docs/fixtures/StorableSidebar.sample.json'}>the sample file</a
+			>. We chose <a href={repo + '/tree/v0.5.0#leaving-yarc'}>Export Everything</a> and imported <code
+				>Bookmarks.html</code
+			> into a fresh Chrome 159 profile. We compared the addresses with the original file. All 13 web links matched,
+			including three favorites, six pins and four open tabs. Chrome turned the Spaces into bookmark folders.
+		</p>
+		<LinuxCaptures
+			name="export"
+			legend="Where did the Recipes folder go?"
+			frames={[
+				['YARC', 'yarc-recipes', 'In YARC, Recipes is inside Reading in the Personal Space.'],
+				[
+					'Chrome',
+					'chrome-recipes',
+					'In Chrome, the Serious Eats bookmark is still under Personal → Reading → Recipes.'
+				]
+			]}
+		/>
 
 		<h2 id="method">How to repeat the tests</h2>
 		<p>
@@ -180,10 +214,10 @@ import { repo } from '@/lib/site.ts';
 		<p>
 			We ran the main exercise on X11, skipping Ardia’s onboarding with <code>--no-onboarding</code>. We
 			repeated the window check three times per session on X11 and nested Wayland for both Ardia builds and
-			three other browsers. The corner stayed visible in YARC (<a href="/linux/yarc-x11.webp">X11</a>, <a
-				href="/linux/yarc-wayland.webp">Wayland</a
-			>), Zen (<a href="/linux/zen-x11.webp">X11</a>, <a href="/linux/zen-wayland.webp">Wayland</a>) and
-			Stedding (<a href="/linux/stedding-x11.webp">X11</a>, <a href="/linux/stedding-wayland.webp">Wayland</a
+			three other browsers. The corner also stayed visible in Zen (<a href="/linux/zen-x11.webp">X11</a>, <a
+				href="/linux/zen-wayland.webp">Wayland</a
+			>) and Stedding (<a href="/linux/stedding-x11.webp">X11</a>, <a href="/linux/stedding-wayland.webp"
+				>Wayland</a
 			>).
 		</p>
 		<p class="note">

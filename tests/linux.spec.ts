@@ -25,14 +25,40 @@ test.describe('Linux field guide without JavaScript', () => {
 			const paragraphs = review.locator('p');
 			if (name === 'YARC') {
 				await expect(paragraphs.first()).toContainText('Linux');
-				await expect(review).toContainText('Export Everything');
-				expect(await paragraphs.count()).toBeGreaterThan(1);
+				await expect(review).toContainText('Linux users are first-class citizens in YARC');
+				await expect(review.getByRole('link', { name: /Install YARC on Linux/ })).toHaveAttribute(
+					'href',
+					'/arc-for-linux#install'
+				);
+				await expect(review.locator('a[href="#restart"]')).toBeVisible();
 			} else {
 				await expect(paragraphs).toHaveCount(1);
+				await expect(review.locator('a[href^="https://"]')).toHaveCount(0);
 			}
 		}
 		await expect(page.locator('article details[open]')).toHaveCount(0);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+	});
+
+	test('follow the stability claim to the Linux restart screenshots', async ({ page }) => {
+		await page.goto('/vs/linux');
+		await page.locator('#yarc a[href="#restart"]').click();
+		await expect(page.locator('#restart')).toBeInViewport();
+		const restarts = page.getByRole('group', { name: 'The tenth restart on each desktop' });
+		for (const [label, file] of [
+			['X11', 'restart-x11'],
+			['X11 restored', 'reopen-x11'],
+			['Wayland', 'restart-wayland'],
+			['Wayland restored', 'reopen-wayland']
+		]) {
+			await restarts.getByRole('radio', { name: label, exact: true }).check();
+			const shot = restarts.locator('figure:visible img');
+			await expect(shot).toHaveAttribute('src', '/linux/yarc-' + file + '.webp');
+			await shot.scrollIntoViewIfNeeded();
+			await expect
+				.poll(() => shot.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+				.toBeGreaterThan(0);
+		}
 	});
 
 	test('open the relevant notes from Linux guide links', async ({ page }) => {
