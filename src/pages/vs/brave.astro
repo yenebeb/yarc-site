@@ -1,0 +1,129 @@
+---
+import Versus from '@/components/Versus.astro';
+import { yarc } from '@/lib/yarc-facts.js';
+
+const rows = [
+	['Engine', yarc.engine, 'Chromium'],
+	['Licence', yarc.licence, 'MPL 2.0 (client code on GitHub)'],
+	['Runs on', yarc.platforms, 'macOS, Windows, Linux, Android and iOS'],
+	[
+		'Vertical tabs and spaces',
+		'Sidebar with Spaces (each with its own profile), favorites, pinned tabs, folders and auto-archiving Today tabs',
+		'Optional vertical tabs, Tab Groups, Profiles and Containers; no Arc-style Spaces sidebar out of the box'
+	],
+	[
+		'Command bar, Peek and small window',
+		'Command bar (⌘T / Ctrl+T), Peek and Little Window',
+		"Standard address bar; no Peek or Little Window equivalent confirmed on Brave's site"
+	],
+	['Split view', 'Up to four tabs, side by side or stacked', 'Split View (two tabs side by side)'],
+	[
+		'Per-site changes and boards',
+		'Bends (Arc Boosts import) and Canvases (live page captures)',
+		"No direct equivalent to Boosts/Bends or Easels/Canvases confirmed on Brave's site"
+	],
+	[
+		'Ad and tracker blocking',
+		'Built in, on by default',
+		'Brave Shields built in, on by default (ads, trackers and fingerprinting)'
+	],
+	[
+		'AI',
+		yarc.ai,
+		'Brave Leo AI built in (free tier with no account required; optional paid Leo Premium for higher limits)'
+	],
+	[
+		'Other built-in features',
+		'Focused browser only (plus Live Folders for GitHub pull requests and RSS feeds)',
+		'Optional Brave Rewards (BAT), Crypto Wallet, Brave News, Brave Talk and paid VPN'
+	],
+	[
+		'Import from Arc',
+		yarc.arcImport,
+		"Standard browser import (bookmarks, history and settings from Chrome and other browsers); no dedicated Arc Spaces or Boosts importer confirmed on Brave's site"
+	],
+	['Extensions', yarc.extensions, 'Chrome Web Store'],
+	[
+		'Sync',
+		yarc.sync,
+		"End-to-end encrypted Brave Sync with no account required; encrypted sync files are stored on Brave's cloud hosting (AWS)"
+	],
+	['Account', yarc.account, 'None to browse or sync; optional account for paid services'],
+	[
+		'Collected',
+		yarc.collected,
+		'Privacy-Preserving Product Analytics (P3A) sends anonymous aggregated usage reports; crash reports are optional and can be turned off in settings'
+	],
+	['Netflix and other DRM video', yarc.drm, 'Plays when you enable Widevine in Settings (off by default)'],
+	['Phone app', yarc.phone, 'Brave for Android and iOS'],
+	['Price', yarc.price, 'Free, with optional paid Leo Premium, VPN and Brave Origin']
+];
+
+const questions = [
+	[
+		'What is the main difference between YARC and Brave?',
+		'Workflow and scope. Brave is a mainstream, privacy-hardened Chromium browser with mobile apps, Widevine, Brave Shields, Leo AI and optional crypto/Rewards features. YARC is built around Arc’s workflow—Spaces, pinned tabs, command bar, Peek, Bends and Canvases—with nothing extra bundled.'
+	],
+	[
+		'Are YARC and Brave both open source?',
+		'Yes. YARC is licensed under GPL-3.0-or-later and Brave’s browser client code is licensed under MPL 2.0 on GitHub. Both use Chromium and support Chrome Web Store extensions.'
+	],
+	[
+		'Does Brave have Arc-style Spaces and Boosts?',
+		'Brave offers optional vertical tabs, Tab Groups, Profiles, Containers and two-tab Split View, but does not replicate Arc’s Spaces sidebar, Peek, Boosts or Easels, and has no dedicated Arc Spaces importer.'
+	],
+	[
+		'Which one plays Netflix and has a phone app?',
+		'Brave. Brave supports Widevine DRM on desktop and ships companion browsers for Android and iOS. YARC is desktop only and has no Widevine.'
+	]
+];
+---
+
+<Versus
+	other="Brave"
+	checked="25 December 2026"
+	path="/vs/brave"
+	title="YARC Browser vs Brave, compared (December 2026)"
+	description="YARC and Brave are open-source Chromium browsers with built-in ad blocking. Brave adds mobile apps, Widevine and Leo AI; YARC brings Arc's sidebar and Spaces."
+	lede="Two free, open-source Chromium browsers with ad and tracker blocking built in and no account needed. Brave is a mature, cross-platform privacy browser with mobile apps, Widevine and built-in Leo AI. YARC focuses strictly on Arc's sidebar, Spaces and tools."
+	summary={[
+		'Brave is the better pick if you want strong built-in Shields, Netflix/DRM playback, Android and iOS apps, or a private AI assistant built into the sidebar.',
+		"YARC is the better pick if you want Arc's actual workflow—Spaces with separate profiles, Peek, Little Window, Bends, Canvases and direct Arc import—without Leo AI, Rewards, crypto wallet menus or anonymous product analytics."
+	]}
+	{rows}
+	pickOther={[
+		'You want Netflix, Disney+ or Spotify web playback with Widevine.',
+		'You want Android and iOS apps synced with your desktop.',
+		'You want Brave Shields fingerprinting protection or Brave Leo AI built in.',
+		'You prefer a traditional browser layout with optional vertical tabs.'
+	]}
+	pickYarc={[
+		'You want Arc’s sidebar, Spaces, command bar, Peek, Bends and live Canvases.',
+		'You want to import your Arc spaces, folders, pinned tabs, archive, history and Mac Boosts in one step.',
+		'You want a browser with no built-in AI, no crypto or Rewards UI, and no product analytics.',
+		'You want sync stored on your own cloud drive, WebDAV server or local network.'
+	]}
+	sources={[
+		[
+			'Brave: repository and MPL 2.0 licence (github.com/brave/brave-browser)',
+			'https://github.com/brave/brave-browser'
+		],
+		['Brave: download page (platforms)', 'https://brave.com/download/'],
+		['Brave: features overview', 'https://brave.com/features/'],
+		['Brave: Shields ad and tracker blocking', 'https://brave.com/shields/'],
+		['Brave: vertical tabs', 'https://brave.com/blog/vertical-tabs/'],
+		['Brave: Split View and release highlights', 'https://brave.com/whats-new/'],
+		['Brave: Containers', 'https://brave.com/blog/containers/'],
+		['Brave: Leo AI', 'https://brave.com/leo/'],
+		['Brave: Rewards', 'https://brave.com/brave-rewards/'],
+		['Brave: Origin', 'https://brave.com/origin/'],
+		['Brave: Privacy-Preserving Product Analytics (P3A)', 'https://brave.com/p3a/'],
+		['Brave: browser privacy policy (Sync, crashes, analytics)', 'https://brave.com/privacy/browser/'],
+		[
+			'Brave wiki: Widevine and Chromium deviations',
+			'https://github.com/brave/brave-browser/wiki/Deviations-from-Chromium-(features-we-disable-or-remove)'
+		]
+	]}
+	{questions}
+	related={['/vs/vivaldi', '/vs/zen', '/vs/dia', '/open-source-chromium-arc']}
+/>

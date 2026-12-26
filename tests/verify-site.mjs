@@ -47,8 +47,8 @@ for (const [path, html] of pages) {
 		assert.ok(dest || existsSync('dist' + url.pathname), path + ' → ' + href);
 		if (dest && url.hash) assert.ok(dest.includes('id="' + url.hash.slice(1) + '"'), path + ' → ' + href);
 	}
-	for (const [file] of html.matchAll(/\/media\/[\w.-]+/g))
-		assert.ok(existsSync('dist' + file), path + ' → ' + file);
+	const localMedia = new RegExp(`(?:["'(,\\s]|${site.replaceAll('.', '\\.')})(\\/media\\/[\\w.-]+)`, 'g');
+	for (const [, file] of html.matchAll(localMedia)) assert.ok(existsSync('dist' + file), path + ' → ' + file);
 }
 const comparison = pages.get('/vs/linux');
 assert.ok(comparison);

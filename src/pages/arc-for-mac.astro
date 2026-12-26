@@ -1,0 +1,245 @@
+---
+import Page from '@/components/Page.astro';
+import Shot from '@/components/Shot.astro';
+import { faqLd, latest } from '@/lib/site.ts';
+
+const shortcuts = [
+	['New tab (command bar)', '⌘T'],
+	['Edit the address', '⌘L'],
+	['Show or hide the sidebar', '⌘S'],
+	['Copy the page address', '⌘⇧C'],
+	['Copy address as Markdown', '⌘⇧⌥C'],
+	['Pin or unpin a tab', '⌘D'],
+	['Close a tab (a pinned tab only unloads)', '⌘W'],
+	['Reopen a closed tab', '⌘⇧T'],
+	['Clear Today tabs', '⌘⇧K'],
+	['Next or previous space', '⌘⌥→ or ⌘⌥←'],
+	['Switch to space 1–9', '⌃1–9'],
+	['Go to sidebar item 1–9', '⌘1–9'],
+	['Add a split view', '⌃⇧='],
+	['New Little Window', '⌘⌥N'],
+	['Capture part of a page to a canvas', '⌘⇧2'],
+	['Recent-tab switcher', '⌃Tab'],
+	['Open in Chrome', '⌘⌥O'],
+	['Settings', '⌘,']
+];
+
+const questions = [
+	[
+		'Does YARC work on Intel Macs and macOS 13 Ventura?',
+		'Yes. YARC ships regular builds for macOS 13 and newer on both Apple silicon (M1 or newer) and Intel Macs. Several newer Arc replacements, including Dia and Cra, require macOS 14+ and Dia requires Apple silicon.'
+	],
+	[
+		'Why does macOS block YARC on first launch?',
+		'YARC is not signed or notarized with an Apple Developer ID yet. Drag YARC to Applications, try to open it once, then go to System Settings → Privacy & Security and click Open Anyway. After an update, macOS may ask again for camera, microphone or screen recording permission.'
+	],
+	[
+		'Can I install YARC on Mac with Homebrew?',
+		'Yes. Run brew install --cask yenebeb/yarc/yarc. It installs the same app as the direct DMG, and the first launch still needs Open Anyway in Privacy & Security.'
+	],
+	[
+		'Can YARC import my Arc spaces, history and Boosts on Mac?',
+		"Yes. Press ⌘T and run Import from Arc. YARC reads Arc's files in ~/Library/Application Support/Arc without needing Arc to open, and on the Mac Arc was signed in on it also offers to import your supported Boosts as Bends."
+	],
+	[
+		'Does 1Password work with YARC on macOS?',
+		'Yes. The 1Password Chrome Web Store extension fills logins in YARC and unlocks with the 1Password desktop app on macOS.'
+	],
+	[
+		'Can I watch Netflix, Disney+ or Spotify in YARC on Mac?',
+		"No. YARC has no Widevine module, so those streaming sites don't play in YARC. Press ⌘⌥O (Open in Chrome) to send a page to Chrome."
+	]
+];
+---
+
+<Page
+	title="Arc browser for Mac (Apple silicon & Intel): YARC Browser"
+	description="Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative for macOS 13+ on Apple silicon and Intel. Direct DMG or Homebrew, imports Boosts."
+	path="/arc-for-mac"
+	name="Arc for Mac"
+	chip="macOS 13+ · Apple silicon and Intel"
+	heading="An Arc browser for Mac."
+	lede="Arc stopped opening on 22 December 2026, and several of its replacements dropped Intel Macs or macOS 13. YARC is a free, open-source Chromium browser with Arc's sidebar, Spaces, shortcuts and Boosts import, for macOS 13 and newer on both Apple silicon and Intel."
+	ld={[faqLd(questions)]}
+	related={[
+		'/migrate-from-arc',
+		'/arc-boosts-alternative',
+		'/arc-easels-alternative',
+		'/vs/cra',
+		'/vs/dia',
+		'/download'
+	]}
+>
+	<section class="band">
+		<div class="wrap">
+			<figure>
+				<Shot
+					name="sidebar"
+					alt="YARC's sidebar next to a weather page: the address on top, then favorites, pinned tabs, a folder and Today tabs"
+					wide
+					loading="eager"
+				/>
+				<figcaption>
+					YARC on macOS, with the sidebar, favorites, pinned tabs, folders and Today tabs.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>What you get on macOS</h2>
+			<ul class="grid">
+				<li>
+					<h3>Apple silicon and Intel</h3><p>
+						Separate regular builds for M-series and Intel Macs on macOS 13 Ventura and newer.
+					</p>
+				</li>
+				<li>
+					<h3>Arc's full workflow</h3><p>
+						Sidebar, Spaces with separate profiles, command bar, split view, Peek, Little Window, Canvases,
+						Bends and Arc's ⌘ shortcuts.
+					</p>
+				</li>
+				<li>
+					<h3>Trackpad and Day cycle</h3><p>
+						Two-finger swipe on the sidebar switches spaces, pinch to zoom works on pages, and the dock icon
+						can change with the time of day.
+					</p>
+				</li>
+				<li>
+					<h3>Chrome extensions and 1Password</h3><p>
+						Install Manifest V3 extensions per profile from the Chrome Web Store. 1Password unlocks through
+						its macOS desktop app.
+					</p>
+				</li>
+				<li>
+					<h3>Updates itself</h3><p>
+						Checks for new versions in the background and installs when you quit, verified with YARC's signing
+						key before install.
+					</p>
+				</li>
+				<li>
+					<h3>Nothing collected</h3><p>
+						No telemetry, no account, no YARC servers. Your profile lives locally in{' '}
+						<code>~/Library/Application Support/YARC</code>.
+					</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Install</h2>
+			<h3>With the DMG</h3>
+			<ol>
+				<li>
+					Download <a href={latest}>the newest release</a>: <code>YARC-&lt;version&gt;-arm64.dmg</code> for Apple
+					silicon (M1 or newer), or <code>-x64.dmg</code> for Intel. The{' '}
+					<a href="/download">download page</a> links the right file.
+				</li>
+				<li>
+					Drag YARC to Applications and open it once. Because YARC isn't notarized by Apple yet, open{' '}
+					<strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.
+				</li>
+				<li>
+					To make YARC your default browser, press <kbd>⌘T</kbd> and run{' '}
+					<strong>Make YARC the Default Browser</strong>.
+				</li>
+			</ol>
+			<h3 style="margin-top: 28px">With Homebrew</h3>
+			<p>Installs the same app. The first launch still needs <strong>Open Anyway</strong>.</p>
+			<pre><code>brew install --cask yenebeb/yarc/yarc</code></pre>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Coming from Arc on your Mac</h2>
+			<p>
+				Press <kbd>⌘T</kbd> and run <strong>Import from Arc</strong>. Arc no longer opens, but its files
+				remain in <code>~/Library/Application Support/Arc</code>, and YARC reads your spaces, profiles,
+				favorites, pinned tabs, folders, Today tabs, archive and history offline.
+			</p>
+			<p>
+				On the Mac where Arc was signed in, YARC also offers to bring your supported Boosts over as{' '}
+				<a href="/arc-boosts-alternative">Bends</a>. Sync them afterwards to Windows or Linux through your own
+				drive, WebDAV server or local network.
+			</p>
+			<p>
+				<a href="/migrate-from-arc">The migration, step by step</a> ·{' '}
+				<a href="/import-from-arc">What moves over and what doesn't</a>
+			</p>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Shortcuts, with ⌘</h2>
+			<p>
+				Arc's macOS shortcuts work as you remember them, and you can rebind every one under Settings →
+				Keyboard Shortcuts.
+			</p>
+			<dl class="facts">
+				{
+					shortcuts.map(([action, keys]) => (
+						<div>
+							<>
+								<dt>{action}</dt>
+								<dd>
+									<kbd>{keys}</kbd>
+								</dd>
+							</>
+						</div>
+					))
+				}
+			</dl>
+			<p>The full list is in the <a href="https://github.com/yenebeb/yarc#keyboard-shortcuts">README</a>.</p>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>What to know first</h2>
+			<dl class="facts">
+				<div>
+					<dt>Not notarized by Apple yet</dt><dd>
+						The first launch needs <strong>Open Anyway</strong> in Privacy &amp; Security, and macOS may ask again
+						for camera, microphone or screen recording permission after an update.
+					</dd>
+				</div>
+				<div>
+					<dt>No Netflix, Disney+ or Spotify web</dt><dd>
+						YARC has no Widevine. Press <kbd>⌘⌥O</kbd> (Open in Chrome) for sites that need it.
+					</dd>
+				</div>
+				<div>
+					<dt>No iPhone or iPad app</dt><dd>
+						YARC is desktop only. If you only use Macs and want an Apple-notarized Mac app with streaming
+						playback or an iPhone app, compare <a href="/vs/cra">YARC vs Cra</a> or{' '}
+						<a href="/vs/ardia">YARC vs Ardia</a>.
+					</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Questions</h2>
+			<dl>
+				{
+					questions.map(([question, answer]) => (
+						<div>
+							<>
+								<dt>{question}</dt>
+								<dd>{answer}</dd>
+							</>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+</Page>
