@@ -1,0 +1,217 @@
+---
+import Clip from '@/components/Clip.astro';
+import Page from '@/components/Page.astro';
+import { faqLd } from '@/lib/site.ts';
+
+const compare = [
+	['Platforms', 'macOS to create and edit; iPhone app could view', 'macOS, Windows and Linux'],
+	[
+		'Capturing a page',
+		'Click or drag a region (⌘⇧2), full page, portrait mode',
+		'Hover to pick an element, drag a rectangle (⌘⇧2 / Ctrl+Shift+2), Whole Page, or Add Image to Canvas at full resolution'
+	],
+	[
+		'Live captures',
+		'Press play to turn a capture into a live view of the page',
+		'Press ▶ on a capture card to view the live page with your profile’s sign-in and ad blocker; ⏸ goes back to the still'
+	],
+	[
+		'Notes and shapes',
+		'Text, shapes, arrows, freehand drawing and uploaded images',
+		'Text, notes, clickable checklists, saved text selections with source links, rectangles, ellipses, arrows, freehand drawing, images, snapping guides and Arrange in Grid'
+	],
+	[
+		'Where they live',
+		"On Arc's servers, tied to an Arc account",
+		'Plain files on your computer, per profile. No account and no server'
+	],
+	[
+		'Sharing',
+		"View-only or editable links hosted on Arc's server",
+		'No online link or server. Export or copy the board as a PNG image'
+	],
+	[
+		'Sync between computers',
+		"Synced through Arc's server",
+		'Canvases stay local on each computer today (spaces, pins, favorites, Bends and history sync)'
+	]
+];
+
+const questions = [
+	[
+		'What replaces Arc Easels?',
+		'In YARC, Canvases. A Canvas is a freeform board pinned in your sidebar where you capture parts of pages with ⌘⇧2 (Ctrl+Shift+2 on Windows and Linux), press play to watch captures update live, and add notes, checklists, images, shapes and arrows.'
+	],
+	[
+		'Can I import my old Arc Easels into YARC?',
+		'No. Arc stored Easels on its own servers rather than inside your local Arc folder, so YARC cannot read them after the 22 December 2026 shutdown. Only Easels you exported while Arc still ran remain on your computer; you can drop exported images onto a new Canvas to rebuild a board.'
+	],
+	[
+		'Do Canvases work on Windows and Linux?',
+		'Yes. Arc for Windows never had Easels and Arc never shipped for Linux. YARC Canvases work the same on macOS, Windows and Linux.'
+	],
+	[
+		'How do live captures work on a Canvas?',
+		'Each capture remembers its page address and position. Pressing ▶ loads that page inside the card using your profile’s cookies, logins and ad blocker so dashboards, clocks or forecasts stay up to date. Clicking a link in a capture opens the page in Peek; pressing ⏸ returns to the still.'
+	],
+	[
+		'Can I share or export a Canvas?',
+		'YARC has no servers, so there are no hosted share links. You can export any Canvas as a PNG image or copy it to the clipboard, and every Canvas is stored as local files in your profile folder.'
+	]
+];
+---
+
+<Page
+	title="Arc Easels alternative: Canvases in YARC Browser"
+	description="Canvases are YARC's answer to Arc's Easels: capture parts of a page onto a board, play captures live, add notes and checklists. Works on Mac, Windows and Linux."
+	path="/arc-easels-alternative"
+	name="Easels alternative"
+	chip="Easels become Canvases"
+	heading="An alternative to Arc's Easels."
+	lede="A Canvas is a freeform board in your sidebar for moodboards, trip plans and live web dashboards. Clip parts of pages with ⌘⇧2, press play to see them update live, and keep everything as local files on macOS, Windows and Linux."
+	ld={[faqLd(questions)]}
+	related={['/features', '/arc-boosts-alternative', '/migrate-from-arc', '/arc-alternative']}
+>
+	<section class="band">
+		<div class="wrap">
+			<figure>
+				<Clip
+					name="canvases"
+					title="Canvases"
+					alt="Capturing a weather card onto a canvas of trip plans, then pressing play on a clock there to see it live"
+					wide
+				/>
+				<figcaption>
+					Capture a piece of a page onto a Canvas, then press play on a card to see it live.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>What a Canvas holds</h2>
+			<ul class="grid">
+				<li>
+					<h3>Page captures</h3><p>
+						Press <kbd>⌘⇧2</kbd> (<kbd>Ctrl+Shift+2</kbd> on Windows and Linux) to hover-pick an element, drag a
+						rectangle or capture the whole page. Each card links back to its page in Peek.
+					</p>
+				</li>
+				<li>
+					<h3>Live captures</h3><p>
+						Press <strong>▶</strong> on a capture card to view the live page inside the box with your profile's
+						sign-in and ad blocker. Press <strong>⏸</strong> to go back to the still.
+					</p>
+				</li>
+				<li>
+					<h3>Notes and checklists</h3><p>
+						Save a text selection from any site with a link to its source, drop in note cards and clickable
+						checklists, and search text across the board.
+					</p>
+				</li>
+				<li>
+					<h3>Photos, shapes and drawings</h3><p>
+						Use <strong>Add Image to Canvas</strong> to keep full-resolution photos from pages (even behind a login),
+						or add rectangles, ellipses, arrows, freehand drawings and <strong>Arrange in Grid</strong>.
+					</p>
+				</li>
+				<li>
+					<h3>Mac, Windows and Linux</h3><p>
+						Arc Easels were macOS only. Canvases work identically on all three desktops, with nothing held
+						back on Windows or Linux.
+					</p>
+				</li>
+				<li>
+					<h3>Local files and PNG export</h3><p>
+						Your boards live as files in your profile folder with no account or cloud lock-in. Export or copy
+						any Canvas as a PNG image.
+					</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Easels and Canvases, side by side</h2>
+			<dl class="facts">
+				{
+					compare.map(([what, easel, canvas]) => (
+						<div>
+							<>
+								<dt>{what}</dt>
+								<dd>
+									<strong>Easels</strong> {easel}
+								</dd>
+								<dd>
+									<strong>Canvases</strong> {canvas}
+								</dd>
+							</>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>How to build a board</h2>
+			<ol class="steps">
+				<li>
+					<strong>Capture anything on a page</strong><span class="muted"
+						>Press <kbd>⌘⇧2</kbd> (<kbd>Ctrl+Shift+2</kbd>) and click an element or drag a box, then pick a
+						new or existing Canvas.</span
+					>
+				</li>
+				<li>
+					<strong>Arrange and annotate</strong><span class="muted"
+						>Add notes, checklists, arrows, shapes or full-size images, and tidy a selection with Arrange in
+						Grid.</span
+					>
+				</li>
+				<li>
+					<strong>Play live or export</strong><span class="muted"
+						>Press <strong>▶</strong> on a capture card to turn it into a live dashboard widget, or export the board
+						as a PNG.</span
+					>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>What happened to your Arc Easels</h2>
+			<p>
+				Arc stored Easels on The Browser Company's servers rather than inside your local Arc folder. Once Arc
+				shut down on 22 December 2026, unexported Easels stopped being reachable, so YARC's{' '}
+				<a href="/import-from-arc">Import from Arc</a> cannot pull them from disk. If you saved PNG or image exports
+				from Arc's Library before the shutdown, you can drop those files straight onto a new YARC Canvas.
+			</p>
+			<p>
+				Also looking for Arc's site restyling tool? See{' '}
+				<a href="/arc-boosts-alternative">Bends, the alternative to Arc Boosts</a>.
+			</p>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Questions</h2>
+			<dl>
+				{
+					questions.map(([question, answer]) => (
+						<div>
+							<>
+								<dt>{question}</dt>
+								<dd>{answer}</dd>
+							</>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+</Page>

@@ -1,0 +1,144 @@
+---
+import Versus from '@/components/Versus.astro';
+import { yarc } from '@/lib/yarc-facts.js';
+
+const rows = [
+	[
+		'Engine',
+		yarc.engine,
+		"Chromium, with Vivaldi's own C++ feature backend and an HTML/CSS/JS desktop interface"
+	],
+	[
+		'Source and licence',
+		`Open source, ${yarc.licence}`,
+		"Partially open source: Chromium and Vivaldi's C++ changes are published under BSD, while the desktop UI (~5% of the codebase) is closed source and obfuscated"
+	],
+	['Runs on', yarc.platforms, 'macOS, Windows (x64 and Arm), Linux, Android, iOS and automotive systems'],
+	[
+		'Sidebar and workspaces',
+		'Vertical sidebar with Spaces (each with its own profile), favorites, pinned tabs, folders and auto-archiving Today tabs',
+		'Optional vertical tab bar, Workspaces, two-level or accordion Tab Stacks, and customizable side panels'
+	],
+	[
+		'Command bar',
+		'⌘T / Ctrl+T opens tabs, searches, switches open tabs and runs commands',
+		'Quick Commands (F2 / ⌘E) searches open tabs, bookmarks, history, notes and commands'
+	],
+	[
+		'Split view',
+		'Up to four tabs, side by side or stacked',
+		'Tab Tiling: side by side, stacked or in a grid'
+	],
+	[
+		'Link preview and small window',
+		'Peek and Little Window',
+		"No direct Peek or Little Window equivalent confirmed on Vivaldi's site; Web Panels can show a site in the sidebar"
+	],
+	[
+		'Per-site changes and boards',
+		'Bends (Arc Boosts import) and Canvases (live page captures)',
+		'Notes panel with screenshots, Page Actions and custom themes for the browser interface'
+	],
+	[
+		'Built-in apps',
+		'Focused browser only (plus Live Folders for GitHub pull requests and RSS feeds)',
+		'Built-in Mail client, Calendar, Feed Reader, Notes, Translate and ad/tracker blocker'
+	],
+	[
+		'AI',
+		yarc.ai,
+		'None built in; Vivaldi has published a stance against adding AI assistants to the browser'
+	],
+	[
+		'Import from Arc',
+		yarc.arcImport,
+		'Imports bookmarks, history and passwords from standard browsers and HTML/CSV files; no dedicated Arc Spaces or Boosts importer documented in Vivaldi Help'
+	],
+	['Extensions', yarc.extensions, 'Chrome Web Store'],
+	[
+		'Sync',
+		yarc.sync,
+		'End-to-end encrypted Vivaldi Sync, with a Vivaldi account and a separate local encryption password'
+	],
+	['Account', yarc.account, 'None to browse; a Vivaldi account for Sync'],
+	[
+		'Collected',
+		yarc.collected,
+		"Each installation keeps a unique user ID and sends an HTTPS ping to Vivaldi's servers in Iceland every 24 hours (ID, version, CPU architecture, screen resolution), with IP anonymized"
+	],
+	['Netflix and other DRM video', yarc.drm, 'Plays, with Widevine support'],
+	['Phone app', yarc.phone, 'Vivaldi for Android and iOS'],
+	['Price', yarc.price, 'Free, funded by search and bookmark partnerships and donations']
+];
+
+const questions = [
+	[
+		'What is the main difference between YARC and Vivaldi?',
+		'Philosophy and openness. Vivaldi is a deeply customizable all-in-one suite (mail, calendar, feeds, notes, mobile apps) with a closed-source UI layer. YARC is fully open source (GPL-3.0) and stays focused on Arc’s sidebar, Spaces, Peek, Canvases and Bends out of the box.'
+	],
+	[
+		'Is Vivaldi open source?',
+		'Not completely. Vivaldi publishes its Chromium changes and C++ backend code under a BSD licence, which it puts at roughly 95% of the browser, but keeps its desktop UI layer (~5%) closed source and obfuscated.'
+	],
+	[
+		'Can Vivaldi import my Arc Spaces and Boosts?',
+		"Vivaldi's import guide covers standard browsers plus HTML bookmark files and CSV password exports, not Arc's Spaces or Boosts format. YARC reads Arc's local files directly to bring over spaces, profiles, favorites, pinned tabs, folders, archive, history and Mac Boosts."
+	],
+	[
+		'Does either browser push built-in AI?',
+		'Neither does. Vivaldi has publicly rejected adding AI assistants to the browser. YARC ships no built-in AI either; connecting an external AI tool like Claude Code or Cursor over MCP is optional and off by default.'
+	]
+];
+---
+
+<Versus
+	other="Vivaldi"
+	checked="25 December 2026"
+	path="/vs/vivaldi"
+	title="YARC Browser vs Vivaldi, compared (December 2026)"
+	description="YARC and Vivaldi are Chromium browsers with vertical tabs and Workspaces. Vivaldi is a full suite with a closed-source UI; YARC is GPL-3.0 and Arc-like."
+	lede="Two Chromium browsers built for power users who don't want AI pushed into every tab. Vivaldi is a mature, deeply customizable suite with mail, calendar and mobile apps. YARC is fully open source and mirrors Arc's sidebar, shortcuts and import out of the box."
+	summary={[
+		'Vivaldi is the better pick if you want a mature browser with Netflix/DRM playback, Android and iOS apps, built-in mail and calendar, and endless toolbar and tab-stack customization.',
+		'YARC is the better pick if you want a fully open-source (GPL-3.0) browser that feels like Arc on first launch, imports your Arc spaces, history and Boosts, includes Peek, Bends and live Canvases, and sends no 24-hour usage ping.'
+	]}
+	{rows}
+	pickOther={[
+		'You want Netflix, Disney+ or Spotify web playback with Widevine.',
+		'You want companion apps on Android and iOS that sync with your desktop.',
+		'You want built-in Mail, Calendar, Notes and granular UI customization.',
+		'You want a mature desktop browser backed by an established company.'
+	]}
+	pickYarc={[
+		'You want every line of the browser, including the UI, to be open source under GPL-3.0.',
+		'You want Arc’s sidebar, Spaces, Peek, Bends, Canvases and shortcuts without configuring a suite.',
+		'You want to import your Arc spaces, folders, pinned tabs, archive, history and Mac Boosts directly.',
+		'You want no account for sync and no 24-hour unique-ID ping.'
+	]}
+	sources={[
+		[
+			'Vivaldi: why the UI is closed source',
+			'https://vivaldi.com/blog/technology/why-isnt-vivaldi-browser-open-source/'
+		],
+		['Vivaldi: download page (platforms)', 'https://vivaldi.com/download/'],
+		['Vivaldi: features overview', 'https://vivaldi.com/features/'],
+		['Vivaldi: Workspaces', 'https://vivaldi.com/features/workspaces/'],
+		['Vivaldi: tab management', 'https://vivaldi.com/features/tab-management/'],
+		['Vivaldi Help: Tab Tiling (split view)', 'https://help.vivaldi.com/desktop/tabs/tab-tiling/'],
+		['Vivaldi Help: Quick Commands', 'https://help.vivaldi.com/desktop/shortcuts/quick-commands/'],
+		['Vivaldi: Mail, Calendar and Feeds', 'https://vivaldi.com/features/mail/'],
+		['Vivaldi: stance on AI ("Keep exploring")', 'https://vivaldi.com/blog/keep-exploring/'],
+		['Vivaldi Help: Sync', 'https://help.vivaldi.com/desktop/tools/sync/'],
+		[
+			'Vivaldi Help: import and export browser data',
+			'https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/'
+		],
+		[
+			'Vivaldi Help: Widevine and DRM streaming (Netflix, Spotify)',
+			'https://help.vivaldi.com/desktop/media/widevinecdm-eme-drm-netflix-amazon-spotify/'
+		],
+		['Vivaldi: browser privacy policy', 'https://vivaldi.com/privacy/browser/']
+	]}
+	{questions}
+	related={['/vs/brave', '/vs/zen', '/vs/dia', '/open-source-chromium-arc']}
+/>
