@@ -20,6 +20,22 @@ const browsers = [
 		'macOS on Apple silicon, Windows',
 		'An Atlassian account is required'
 	],
+	[
+		'Vivaldi',
+		'/vs/vivaldi',
+		'Chromium',
+		'BSD backend, closed desktop UI',
+		'macOS, Windows, Linux, Android, iOS',
+		'None to browse; a Vivaldi account for sync'
+	],
+	[
+		'Brave',
+		'/vs/brave',
+		'Chromium',
+		'MPL 2.0 (client code)',
+		'macOS, Windows, Linux, Android, iOS',
+		'None to browse or sync; optional for paid services'
+	],
 	['Ardia', '/vs/ardia', 'Chromium', 'GPL-3.0', 'macOS, Windows and Linux. Check the update channel', 'None'],
 	['Cra', '/vs/cra', 'Chromium', 'MIT', 'macOS only, plus an iPhone app', 'None']
 ];
@@ -40,6 +56,16 @@ const picks = [
 		'Dia if you want AI built in, from the company that made Arc. YARC if you want open source, no account and nothing collected.'
 	],
 	[
+		'/vs/vivaldi',
+		'YARC vs Vivaldi',
+		'Vivaldi if you want a full desktop and mobile suite with mail, calendar and Widevine. YARC if you want fully open-source code and Arc’s sidebar out of the box.'
+	],
+	[
+		'/vs/brave',
+		'YARC vs Brave',
+		'Brave if you want mobile apps, Widevine, Shields and Leo AI. YARC if you want Arc’s Spaces, Peek, Bends and Canvases without AI or crypto extras.'
+	],
+	[
 		'/vs/ardia',
 		'YARC vs Ardia',
 		'Compare Arc imports, Linux release channels and what we saw when we maximized each browser on X11 and Wayland.'
@@ -49,19 +75,19 @@ const picks = [
 const questions = [
 	[
 		'Which browser replaces Arc?',
-		'If you want to keep Chrome extensions, pinned tabs and Spaces, start with YARC, Ardia or Cra. On Linux, our field guide also covers Stedding and Magnetite. Zen offers a similar workflow with Firefox add-ons. Dia is The Browser Company’s own successor and focuses on AI.'
+		'If you want to keep Chrome extensions, pinned tabs and Spaces, start with YARC, Ardia or Cra. On Linux, our field guide also covers Stedding and Magnetite. Zen offers a similar workflow with Firefox add-ons, Vivaldi and Brave are mature Chromium options with optional vertical tabs, and Dia is The Browser Company’s own AI-focused successor.'
 	],
 	[
 		'Which Arc alternatives are open source?',
-		'As of December 2026, YARC (GPL-3.0-or-later), Zen (MPL 2.0), Ardia (GPL-3.0) and Cra (MIT) are open source. Dia is closed source.'
+		'As of December 2026, YARC (GPL-3.0-or-later), Zen (MPL 2.0), Brave (MPL 2.0 client code), Ardia (GPL-3.0) and Cra (MIT) are open source. Vivaldi publishes its BSD C++ backend but keeps its desktop UI closed source. Dia is closed source.'
 	],
 	[
 		'Which Arc alternatives run on Windows and Linux?',
-		'YARC and Zen have regular releases for macOS, Windows and Linux. Ardia directs Windows and Linux users to Nightly, though its 0.2.52 release also includes Linux packages. Dia runs on macOS and Windows. Cra is for the Mac and iPhone.'
+		'YARC, Zen, Vivaldi and Brave have regular releases for macOS, Windows and Linux. Ardia directs Windows and Linux users to Nightly, though its 0.2.52 release also includes Linux packages. Dia runs on macOS and Windows. Cra is for the Mac and iPhone.'
 	],
 	[
 		'Where do these comparisons come from?',
-		'We reviewed the projects’ websites and repositories on 22–23 December 2026. The Linux guide also includes screenshots and steps from our own tests. Each comparison links to its sources.'
+		'We reviewed the projects’ websites and repositories on 22–25 December 2026. The Linux guide also includes screenshots and steps from our own tests. Each comparison links to its sources.'
 	]
 ];
 const list = {
@@ -77,15 +103,21 @@ const list = {
 ---
 
 <Page
-	title="YARC Browser compared with Zen, Dia, Ardia and Cra"
-	description="Head-to-head comparisons of YARC with Zen, Dia, Ardia and Cra, the browsers Arc users move to: engine, licence, platforms, account. With sources."
+	title="YARC Browser vs Zen, Dia, Vivaldi, Brave, Ardia and Cra"
+	description="Head-to-head comparisons of YARC with Zen, Dia, Vivaldi, Brave, Ardia and Cra: engine, licence, platforms, account and privacy. With sources."
 	path="/vs"
 	name="Compare browsers"
 	chip="As of December 2026"
 	heading="YARC, compared."
 	lede="Arc users have several places to go, and YARC is not the right one for everybody. These pages put YARC next to each of the others, say where the other browser is the better pick, and list the sources."
 	ld={[list, faqLd(questions)]}
-	related={['/arc-alternative', '/open-source-chromium-arc', '/arc-for-windows', '/arc-for-linux']}
+	related={[
+		'/arc-alternative',
+		'/open-source-chromium-arc',
+		'/arc-for-mac',
+		'/arc-for-windows',
+		'/arc-for-linux'
+	]}
 >
 	<section class="band">
 		<div class="wrap">
@@ -134,7 +166,7 @@ const list = {
 				}
 			</dl>
 			<p class="note">
-				We checked the browsers’ websites and repositories on 22–23 December 2026. Each comparison links to
+				We checked the browsers’ websites and repositories on 22–25 December 2026. Each comparison links to
 				its sources. For many more browsers, <a href="https://byearc.com" rel="noopener">byearc</a> compares about
 				90 Arc-style browsers feature by feature.
 			</p>
