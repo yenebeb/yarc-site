@@ -7,55 +7,21 @@ import Migration from '@/components/home/Migration.astro';
 import Questions from '@/components/home/Questions.astro';
 import Icon from '@/components/home/Icon.astro';
 import questions from '@/data/questions.json';
-import { pages, more, repo, latest, site, faqLd } from '@/lib/site.ts';
+import { pages, more, faqLd, websiteLd, softwareAppLd } from '@/lib/site.ts';
+import { desktopRelease } from '@/lib/releases.ts';
 import '@/styles/landing.css';
 import '@/styles/harbour.css';
 const title = 'YARC Browser: the free, open-source Arc alternative';
 const description =
 	'Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative for Mac, Windows and Linux. Import your Arc spaces, tabs and history in one step.';
-
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'SoftwareApplication',
-	name: 'YARC',
-	alternateName: ['YARC Browser'],
-	description,
-	url: site + '/',
-	downloadUrl: latest,
-	applicationCategory: 'BrowserApplication',
-	operatingSystem: 'macOS 13 or newer, Windows 10, Windows 11, Linux',
-	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-	isAccessibleForFree: true,
-	license: 'https://spdx.org/licenses/GPL-3.0-or-later.html',
-	image: site + '/og.png',
-	screenshot: site + '/media/sidebar.webp',
-	featureList: [
-		'Vertical sidebar with favorites, pinned tabs, folders and Today tabs',
-		'Spaces with their own profiles',
-		'Command bar',
-		'Split view',
-		'Little Window',
-		'Peek',
-		'Canvases: capture parts of pages onto a board',
-		'Floating video player',
-		'Imports Arc spaces, profiles, favorites, pinned tabs, folders, archive and history',
-		'Built-in ad and tracker blocking',
-		'Chrome Web Store extensions',
-		'End-to-end encrypted sync through a place you choose',
-		'Export Everything: bookmarks, history, extensions and Bends',
-		'No telemetry, no account, no servers'
-	],
-	author: { '@type': 'Person', name: 'Yenebeb Schwarze', url: 'https://yenebeb.nl' },
-	sameAs: [repo]
-};
-
+const latestRelease = await desktopRelease();
 const faq = faqLd(questions.map(({ q, paragraphs }) => [q, paragraphs.join(' ')]));
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<Head {title} {description} path="/" ld={[jsonLd, faq]} />
+		<Head {title} {description} path="/" ld={[websiteLd, softwareAppLd(description, latestRelease), faq]} />
 		<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/italic.woff2" as="font" type="font/woff2" crossorigin />
 		<noscript
@@ -92,7 +58,7 @@ const faq = faqLd(questions.map(({ q, paragraphs }) => [q, paragraphs.join(' ')]
 				</details>
 			</nav>
 			<footer>
-				<a class="brand" href="#top"><img src="/icon.svg" alt="" />YARC</a><span
+				<a class="brand" href="#top"><img src="/icon.svg" alt="" width="32" height="32" />YARC</a><span
 					>Independent and open source.</span
 				>
 				<div>

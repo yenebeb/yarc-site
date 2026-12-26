@@ -109,13 +109,14 @@ const howTo = {
 ---
 
 <Page
-	title="Migrate from Arc, step by step: YARC Browser"
-	description="A walkthrough for moving from Arc to YARC after the shutdown: what to check first, running Import from Arc, your Boosts, and what to set up again by hand."
+	title="Migrate from Arc after shutdown: step-by-step guide | YARC"
+	description="A walkthrough for moving from Arc to YARC after the 22 December 2026 shutdown: what to check first, importing StorableSidebar.json, Boosts and signing back in."
 	path="/migrate-from-arc"
 	name="Migrate from Arc"
 	chip="Arc shut down on 22 December 2026"
 	heading="Migrate from Arc, step by step."
-	lede="Arc no longer opens, but your sidebar is still on your computer. This guide walks through the move to YARC from start to finish. The import is one command; most of the time goes to signing in to your sites again. For the short list of what transfers, see Import from Arc."
+	lede="Arc no longer opens, but your sidebar is still on your computer. This guide walks through the move to YARC from start to finish. The import is one command; most of the time goes to signing in to your sites again. For file locations and exporting to Bookmarks.html, see Import from Arc."
+	ogType="article"
 	ld={[howTo, faqLd(questions)]}
 	related={['/import-from-arc', '/arc-boosts-alternative', '/arc-for-windows', '/arc-alternative']}
 >
@@ -142,8 +143,11 @@ const howTo = {
 				<h2>Before you start</h2>
 				<ul>
 					<li>
-						<strong>Keep Arc's folder.</strong> On a Mac it is <code>~/Library/Application Support/Arc</code>.
-						Uninstalling Arc is fine once the import is done and checked.
+						<strong>Keep Arc's folder.</strong> On a Mac it is <code>~/Library/Application Support/Arc</code>;
+						on Windows it is{' '}
+						<code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_ttt1ap7aakyb4\LocalCache\Local\Arc</code>.
+						That folder holds <code>StorableSidebar.json</code> and your browsing history. Uninstalling Arc is fine
+						once the import is done and checked.
 					</li>
 					<li>
 						<strong>Import on the computer Arc ran on.</strong> That is the simplest, and for Boosts it is the only
@@ -206,7 +210,9 @@ const howTo = {
 			<h2>Moving to another computer</h2>
 			<ol>
 				<li>
-					On the old Mac, copy <code>~/Library/Application Support/Arc</code> to a drive or a shared folder.
+					On the old computer, copy <code>~/Library/Application Support/Arc</code> (Mac) or{' '}
+					<code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_ttt1ap7aakyb4\LocalCache\Local\Arc</code> (Windows)
+					to a drive or a shared folder.
 				</li>
 				<li>
 					On the new computer, run <strong>Import from Arc</strong> in YARC. If YARC finds existing Arc data, select{

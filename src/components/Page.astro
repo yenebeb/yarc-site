@@ -1,6 +1,14 @@
 ---
 import Head from './Head.astro';
-import { repo, pages, more, related as relatedPages, breadcrumbs } from '@/lib/site.ts';
+import {
+	repo,
+	pages,
+	more,
+	related as relatedPages,
+	breadcrumbs,
+	webPageLd,
+	pageUpdated
+} from '@/lib/site.ts';
 
 import '@/lib/site.css';
 interface Props {
@@ -14,15 +22,53 @@ interface Props {
 	ld?: object[];
 	related?: string[];
 	parent?: [string, string];
+	noindex?: boolean;
+	ogType?: 'website' | 'article';
+	updated?: string;
 }
-const { title, description, path, name, chip, heading, lede, ld = [], related = [], parent } = Astro.props;
+const {
+	title,
+	description,
+	path,
+	name,
+	chip,
+	heading,
+	lede,
+	ld = [],
+	related = [],
+	parent,
+	noindex = false,
+	ogType = 'website',
+	updated
+} = Astro.props;
+const modifiedTime = updated ?? pageUpdated[path];
+const hasArticle = ld.some(
+	(item) => '@type' in item && (item['@type'] === 'Article' || item['@type'] === 'TechArticle')
+);
+const schemas = noindex
+	? ld
+	: [
+			breadcrumbs(name, path, parent),
+			...(hasArticle
+				? []
+				: [
+						webPageLd({
+							title,
+							description,
+							path,
+							updated: modifiedTime,
+							type: ogType === 'article' ? 'TechArticle' : 'WebPage'
+						})
+					]),
+			...ld
+		];
 ---
 
 <!doctype html>
 <html lang="en">
-	<head><Head {title} {description} {path} ld={[breadcrumbs(name, path, parent), ...ld]} /></head><body>
+	<head><Head {title} {description} {path} {noindex} {ogType} {modifiedTime} ld={schemas} /></head><body>
 		<div class="doc">
-			<nav class="band">
+			<nav class="band" aria-label="Main">
 				<div class="wrap row">
 					<a class="mark" href="/"><img src="/icon.svg" alt="" width="32" height="32" />YARC</a>
 					{

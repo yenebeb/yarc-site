@@ -1,36 +1,69 @@
 ---
 import { site } from '@/lib/site.ts';
 import '@/styles/fonts.css';
+interface ImageMeta {
+	url: string;
+	width: number;
+	height: number;
+	alt: string;
+}
 interface Props {
 	title: string;
 	description: string;
 	path: string;
 	ld?: object[];
+	noindex?: boolean;
+	ogType?: 'website' | 'article';
+	modifiedTime?: string;
+	image?: ImageMeta;
 }
-const { title, description, path, ld = [] } = Astro.props;
-const isArticle = ld.some((item) => '@type' in item && item['@type'] === 'Article');
+const {
+	title,
+	description,
+	path,
+	ld = [],
+	noindex = false,
+	ogType,
+	modifiedTime,
+	image = {
+		url: '/og.png',
+		width: 1200,
+		height: 630,
+		alt: 'YARC Browser: the free, open-source Arc alternative, with Captain on the Harbour pier at sunset'
+	}
+} = Astro.props;
+const isArticle =
+	ogType === 'article' ||
+	ld.some((item) => '@type' in item && (item['@type'] === 'Article' || item['@type'] === 'TechArticle'));
+const resolvedOgType = isArticle ? 'article' : 'website';
+const imageUrl = site + image.url;
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={site + path} />
-<link rel="icon" href="/icon.svg" />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={site + path} />}
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link rel="alternate" type="application/atom+xml" title="YARC Browser release notes" href="/whats-new.xml" />
 <link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
-<meta property="og:type" content={isArticle ? 'article' : 'website'} />
+<meta property="og:type" content={resolvedOgType} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="YARC Browser" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={site + path} />
-<meta property="og:image" content={site + '/og.png'} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="YARC Browser on its Harbour background at sunset" />
+{!noindex && <meta property="og:url" content={site + path} />}
+{isArticle && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+<meta property="og:image:alt" content={image.alt} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={site + '/og.png'} />
-<meta name="twitter:image:alt" content="YARC Browser on its Harbour background at sunset" />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />
 <meta name="twitter:card" content="summary_large_image" />
 {
 	ld.map((data) => (

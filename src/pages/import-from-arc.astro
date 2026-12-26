@@ -1,7 +1,7 @@
 ---
 import Page from '@/components/Page.astro';
 import Shot from '@/components/Shot.astro';
-import { site } from '@/lib/site.ts';
+import { faqLd, site } from '@/lib/site.ts';
 
 const moves = [
 	['Spaces', "In Arc's order, with their names, colours and icons."],
@@ -17,7 +17,7 @@ const moves = [
 const stays = [
 	[
 		'Passwords and logins',
-		'Export your passwords from Arc (arc://settings/passwords → ⋮ → Export) into a password manager.'
+		'Arc had to be open to export them (arc://settings/passwords → ⋮ → Export). If you saved that file before the shutdown, import it into a password manager.'
 	],
 	['Easels', "They live on Arc's servers. YARC has Canvases instead."],
 	['Notes', "YARC doesn't have these yet."],
@@ -27,11 +27,26 @@ const stays = [
 	],
 	['Extensions', 'Reinstall them from the Chrome Web Store.']
 ];
+const questions = [
+	[
+		'Can I recover my Arc tabs and spaces without opening Arc?',
+		"Yes, as long as you haven't uninstalled Arc (on Windows, uninstalling the app removes its local folder). Arc stopped opening on 22 December 2026, but StorableSidebar.json, its optional archive file and its Chromium User Data folder stay on disk, and YARC reads them offline without signing in or contacting Arc's servers."
+	],
+	[
+		'Where does Arc store StorableSidebar.json on Mac and Windows?',
+		'On macOS, Arc keeps StorableSidebar.json in ~/Library/Application Support/Arc/. On Windows, it is inside the MSIX package folder at %LOCALAPPDATA%\\Packages\\TheBrowserCompany.Arc_ttt1ap7aakyb4\\LocalCache\\Local\\Arc\\ (YARC checks any TheBrowserCompany.Arc_* folder automatically). If you only kept StorableSidebar.json, use Choose File… in the importer to bring back your sidebar.'
+	],
+	[
+		'Can I export my Arc sidebar to Bookmarks.html for another browser?',
+		'Yes. Import your Arc data into YARC, then press ⌘T (Ctrl+T on Windows and Linux) and run Export Everything. It writes Bookmarks.html (grouped by space, folder, pinned tabs and favorites), History.csv, extension links, and your Bends as standard user styles and userscripts.'
+	]
+];
 const howTo = {
 	'@context': 'https://schema.org',
 	'@type': 'HowTo',
 	name: 'Import your Arc spaces, folders and pinned tabs into YARC',
 	tool: { '@type': 'HowToTool', name: 'YARC Browser' },
+	supply: { '@type': 'HowToSupply', name: "Arc's local StorableSidebar.json and User Data files" },
 	step: [
 		{
 			'@type': 'HowToStep',
@@ -42,7 +57,7 @@ const howTo = {
 		{
 			'@type': 'HowToStep',
 			name: 'Run Import from Arc',
-			text: "Press ⌘T (Ctrl+T on Windows) and run Import from Arc. YARC reads Arc's own files, so Arc doesn't have to open."
+			text: "Press ⌘T (Ctrl+T on Windows) and run Import from Arc. YARC reads Arc's local StorableSidebar.json and User Data files directly, so Arc doesn't have to open."
 		},
 		{
 			'@type': 'HowToStep',
@@ -54,14 +69,16 @@ const howTo = {
 ---
 
 <Page
-	title="Import your Arc spaces, folders and pinned tabs into YARC"
-	description="YARC reads Arc's own files and brings over your spaces, profiles, favorites, pinned tabs, folders, archive, history and Boosts. What moves and what doesn't."
+	title="Import from Arc: recover spaces, pinned tabs and history"
+	description="Arc stopped opening, but its files stay on disk until you uninstall it. Import spaces, pinned tabs, history and Mac Boosts offline, or export Bookmarks.html."
 	path="/import-from-arc"
 	name="Import from Arc"
 	chip="Moving from Arc"
 	heading="Bring your Arc sidebar along."
-	lede="YARC reads Arc's own files on your computer, so your spaces, folders and pinned tabs move over in one step. Arc doesn't have to open for it: its files stay on disk after the shutdown of 22 December 2026."
-	ld={[howTo]}
+	lede="YARC reads Arc's own files on your computer, so your spaces, folders and pinned tabs move over in one step. Arc doesn't have to open for it: its files stay on disk after the shutdown of 22 December 2026 as long as you haven't uninstalled it."
+	ogType="article"
+	ld={[howTo, faqLd(questions)]}
+	related={['/migrate-from-arc', '/arc-boosts-alternative', '/arc-alternative', '/download']}
 >
 	<section class="band">
 		<div class="wrap">
@@ -89,6 +106,33 @@ const howTo = {
 					>Migrate from Arc, step by step</a
 				>. What a Boost becomes: <a href="/arc-boosts-alternative">Boosts and Bends</a>.
 			</p>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Where Arc's files live</h2>
+			<p>
+				YARC finds Arc's folder automatically and never modifies it. <code>StorableSidebar.json</code> holds your
+				spaces, favorites, pinned tabs, folders and Today tabs; <code>StorableArchiveItems.json</code> (when present)
+				holds archived tabs; and <code>User Data</code> holds profiles and browsing history. If you only backed
+				up{' '}
+				<code>StorableSidebar.json</code>, pick <strong>Choose File…</strong> to recover your sidebar. Boosts live
+				in a separate cache on the Mac where Arc was signed in.
+			</p>
+			<dl class="facts">
+				<div>
+					<dt>macOS</dt><dd>
+						<code>~/Library/Application Support/Arc/</code>
+					</dd>
+				</div>
+				<div>
+					<dt>Windows</dt><dd>
+						<code>%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_ttt1ap7aakyb4\LocalCache\Local\Arc\</code> (don't
+						uninstall Arc first, or Windows removes this folder).
+					</dd>
+				</div>
+			</dl>
 		</div>
 	</section>
 
@@ -129,14 +173,30 @@ const howTo = {
 	</section>
 
 	<section class="band">
+		<div class="wrap">
+			<h2>Exporting to another browser</h2>
+			<p>
+				Even if you plan to move to a different browser, you can use YARC to rescue your Arc sidebar offline.
+				Run <strong>Import from Arc</strong>, then press <kbd>⌘T</kbd> (<kbd>Ctrl+T</kbd> on Windows and Linux)
+				and run <strong>Export Everything</strong>. YARC writes one folder containing <code
+					>Bookmarks.html</code
+				>{' '}
+				(every space, folder, pinned tab and favorite, ready for any browser to import), <code
+					>History.csv</code
+				>, Chrome Web Store links for your extensions, and your Bends as Stylus user styles and userscripts.
+			</p>
+		</div>
+	</section>
+
+	<section class="band">
 		<div class="wrap split">
 			<div>
 				<h2>Moving to another computer</h2>
 				<p>
-					Copy <code>~/Library/Application Support/Arc</code> from the old Mac. If YARC finds existing Arc data,
-					pick <strong>Use a Different Copy…</strong>. On <a href="/arc-for-linux#move">Linux</a>, select <strong
-						>Choose Folder…</strong
-					> and open the folder you copied.
+					Copy <code>~/Library/Application Support/Arc</code> from the old Mac (or the Windows Arc folder above).
+					If YARC finds existing Arc data, pick <strong>Use a Different Copy…</strong>. On{' '}
+					<a href="/arc-for-linux#move">Linux</a>, select <strong>Choose Folder…</strong> and open the folder you
+					copied.
 				</p>
 				<p>
 					That folder doesn't hold your Boosts: bring those over on the Mac Arc ran on, then move the Bends
@@ -153,6 +213,24 @@ const howTo = {
 				/>
 				<figcaption>Home port. The Harbour background, at sunset.</figcaption>
 			</figure>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<h2>Questions</h2>
+			<dl>
+				{
+					questions.map(([question, answer]) => (
+						<div>
+							<>
+								<dt>{question}</dt>
+								<dd>{answer}</dd>
+							</>
+						</div>
+					))
+				}
+			</dl>
 		</div>
 	</section>
 </Page>

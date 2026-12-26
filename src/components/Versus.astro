@@ -33,6 +33,10 @@ const {
 	questions,
 	related
 } = Astro.props;
+const parsedChecked = new Date(`${checked} UTC`);
+const updated = Number.isFinite(parsedChecked.getTime())
+	? parsedChecked.toISOString().slice(0, 10)
+	: undefined;
 ---
 
 <Page
@@ -44,6 +48,7 @@ const {
 	parent={['Compare browsers', '/vs']}
 	heading={`YARC vs ${other}.`}
 	{lede}
+	{updated}
 	ld={[faqLd(questions)]}
 	{related}
 >

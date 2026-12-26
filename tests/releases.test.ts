@@ -40,19 +40,38 @@ const release = {
 	html_url: 'https://github.com/yenebeb/yarc/releases/tag/v1.2.3',
 	body: "## What's Changed\n* Read offline by @alice in https://example.org/1\n* Bump by @dependabot[bot] in https://example.org/2"
 };
+const sameDayLater = {
+	tag_name: 'v1.2.4',
+	published_at: '2026-12-22T19:45:12Z',
+	html_url: 'https://github.com/yenebeb/yarc/releases/tag/v1.2.4',
+	body: "## What's Changed\n* Same-day fix by @alice in https://example.org/3"
+};
 test('publishes stable releases with curated notes, then human titles if the changelog is missing', async () => {
 	for (const curated of [true, false]) {
 		const releases = await loadReleases(async (url) =>
 			String(url).endsWith('.json')
 				? curated
-					? Response.json({ '1.2.3': ['Offline reading'] })
+					? Response.json({ '1.2.3': ['Offline reading'], '1.2.4': ['Same-day fix'] })
 					: new Response(null, { status: 404 })
-				: Response.json([release, { ...release, draft: true }, { ...release, prerelease: true }])
+				: Response.json([
+						sameDayLater,
+						release,
+						{ ...release, draft: true },
+						{ ...release, prerelease: true }
+					])
 		);
 		assert.deepEqual(releases, [
 			{
+				version: '1.2.4',
+				date: '2026-12-22',
+				publishedAt: '2026-12-22T19:45:12Z',
+				url: sameDayLater.html_url,
+				notes: ['Same-day fix']
+			},
+			{
 				version: '1.2.3',
 				date: '2026-12-22',
+				publishedAt: '2026-12-22T04:30:00Z',
 				url: release.html_url,
 				notes: [curated ? 'Offline reading' : 'Read offline']
 			}

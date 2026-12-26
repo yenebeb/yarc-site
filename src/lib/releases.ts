@@ -23,8 +23,25 @@ async function get<T>(request: typeof fetch, url: string): Promise<T> {
 	return response.json();
 }
 
+export interface DesktopRelease {
+	version: string;
+	date: string;
+	url: string;
+}
+
+export interface ReleaseNotes {
+	version: string;
+	date: string;
+	publishedAt: string;
+	url: string;
+	notes: string[];
+}
+
+let cachedDesktop: Promise<DesktopRelease | undefined> | undefined;
+let cachedReleases: Promise<ReleaseNotes[]> | undefined;
+
 // Only name a release if the same tag has every installer in the download picker.
-export async function desktopRelease(request = fetch) {
+async function fetchDesktopRelease(request: typeof fetch): Promise<DesktopRelease | undefined> {
 	try {
 		const release = await get<Release & InstallerRelease>(request, api + '/latest');
 		if (release.draft || release.prerelease || typeof release.published_at !== 'string') return;
@@ -42,6 +59,12 @@ export async function desktopRelease(request = fetch) {
 	}
 }
 
+export function desktopRelease(request?: typeof fetch): Promise<DesktopRelease | undefined> {
+	if (request) return fetchDesktopRelease(request);
+	cachedDesktop ??= fetchDesktopRelease(fetch);
+	return cachedDesktop;
+}
+
 // Use human PR titles if the release has no curated notes.
 function changes(body: string | null) {
 	return ((body ?? '').split("## What's Changed")[1] ?? '')
@@ -53,7 +76,7 @@ function changes(body: string | null) {
 		});
 }
 
-export async function loadReleases(request = fetch) {
+async function fetchReleases(request: typeof fetch): Promise<ReleaseNotes[]> {
 	try {
 		const releases = await get<Release[]>(request, api + '?per_page=30');
 		const notes: Record<string, string[]> = await get<Record<string, string[]>>(request, changelog).catch(
@@ -64,9 +87,15 @@ export async function loadReleases(request = fetch) {
 			.map((r) => {
 				const version = r.tag_name.replace(/^v/, '');
 				const curated = notes[version];
+				const published = new Date(r.published_at);
+				const date = r.published_at.slice(0, 10);
+				const publishedAt = Number.isFinite(published.getTime())
+					? published.toISOString().replace(/\.\d{3}Z$/, 'Z')
+					: `${date}T00:00:00Z`;
 				return {
 					version,
-					date: r.published_at.slice(0, 10),
+					date,
+					publishedAt,
 					url: r.html_url,
 					notes: Array.isArray(curated) && curated.length ? curated : changes(r.body)
 				};
@@ -75,4 +104,10 @@ export async function loadReleases(request = fetch) {
 		console.warn('Building without release notes', error instanceof Error ? error.message : error);
 		return [];
 	}
+}
+
+export function loadReleases(request?: typeof fetch): Promise<ReleaseNotes[]> {
+	if (request) return fetchReleases(request);
+	cachedReleases ??= fetchReleases(fetch);
+	return cachedReleases;
 }

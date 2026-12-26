@@ -1,17 +1,36 @@
 ---
 import Page from '@/components/Page.astro';
-import { latest } from '@/lib/site.ts';
+import { latest, pageUpdated, softwareAppLd } from '@/lib/site.ts';
 import { files, linuxCommands } from '@/lib/downloads.ts';
+import { desktopRelease } from '@/lib/releases.ts';
+
+const latestRelease = await desktopRelease();
+const updated =
+	latestRelease?.date && latestRelease.date > pageUpdated['/download']
+		? latestRelease.date
+		: pageUpdated['/download'];
+const description =
+	'Download YARC, the free, open-source Arc alternative for macOS, Windows and Linux. Direct installers plus Homebrew, winget, AppImage, .deb and Arch.';
 ---
 
 <Page
 	title="Download YARC Browser for macOS, Windows and Linux"
-	description="Download YARC, the free and open-source Arc alternative, for macOS, Windows 10 and 11, and Linux (AppImage and .deb). How to install and update."
+	{description}
 	path="/download"
 	name="Download"
 	chip="Free · GPL-3.0"
 	heading="Download YARC."
 	lede="YARC runs natively on macOS, Windows and Linux. We test the browser on all three and publish the installers together. No account needed."
+	{updated}
+	ld={[softwareAppLd(description, latestRelease)]}
+	related={[
+		'/import-from-arc',
+		'/migrate-from-arc',
+		'/arc-for-mac',
+		'/arc-for-windows',
+		'/arc-for-linux',
+		'/whats-new'
+	]}
 >
 	<section class="band">
 		<div class="wrap">
@@ -74,6 +93,9 @@ import { files, linuxCommands } from '@/lib/downloads.ts';
 			<h3>macOS, with Homebrew</h3>
 			<p>The same app as the download above. The first launch still needs <strong>Open Anyway</strong>.</p>
 			<pre><code>brew install --cask yenebeb/yarc/yarc</code></pre>
+			<h3 style="margin-top: 28px">Windows, with winget</h3>
+			<p>YARC is in the Windows Package Manager's community repository.</p>
+			<pre><code>winget install YenebebSchwarze.YARC</code></pre>
 			<h3 style="margin-top: 28px">Debian 12+, Ubuntu 22.04+, Mint 21+</h3>
 			<p>Add YARC's apt repository once, and it updates with the rest of your system.</p>
 			<pre><code>{linuxCommands.apt}</code></pre>
