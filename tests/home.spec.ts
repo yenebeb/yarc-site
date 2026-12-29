@@ -102,7 +102,7 @@ test.describe('without JavaScript', () => {
 		page
 	}) => {
 		for (const [name, path] of [
-			['macOS', '/download#macos'],
+			['macOS', '/arc-for-mac'],
 			['Windows', '/arc-for-windows'],
 			['Linux', '/arc-for-linux']
 		]) {

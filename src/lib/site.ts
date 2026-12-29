@@ -63,7 +63,7 @@ const blurbs: Record<string, string> = {
 };
 
 export const pageUpdated: Record<string, string> = {
-	'/': '2026-12-24',
+	'/': '2026-12-26',
 	'/features': '2026-12-24',
 	'/import-from-arc': '2026-12-24',
 	'/arc-alternative': '2026-12-24',

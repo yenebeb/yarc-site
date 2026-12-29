@@ -16,6 +16,28 @@ const description =
 	'Arc shut down on 22 December 2026. YARC is a free, open-source Arc alternative for Mac, Windows and Linux. Import your Arc spaces, tabs and history in one step.';
 const latestRelease = await desktopRelease();
 const faq = faqLd(questions.map(({ q, paragraphs }) => [q, paragraphs.join(' ')]));
+const guideLabels = new Map<string, string>(
+	[...pages, ...more].map(([href, label]) => [href, label] as const)
+);
+const guideGroups: [string, string, string[]][] = [
+	['yarc', 'YARC', ['/features', '/download', '/whats-new', '/faq', '/open-source-chromium-arc']],
+	[
+		'arc',
+		'Moving from Arc',
+		[
+			'/arc-alternative',
+			'/import-from-arc',
+			'/migrate-from-arc',
+			'/arc-boosts-alternative',
+			'/arc-easels-alternative'
+		]
+	],
+	['desktop', 'Desktop guides', ['/arc-for-mac', '/arc-for-windows', '/arc-for-linux', '/vs/linux']],
+	['compare', 'Compare', ['/vs', '/vs/zen', '/vs/dia', '/vs/vivaldi', '/vs/brave', '/vs/ardia', '/vs/cra']]
+];
+const grouped = new Set(guideGroups.flatMap(([, , paths]) => paths));
+const ungrouped = [...guideLabels.keys()].filter((path) => !grouped.has(path));
+if (ungrouped.length) guideGroups[0][2].push(...ungrouped);
 ---
 
 <!doctype html>
@@ -51,11 +73,22 @@ const faq = faqLd(questions.map(({ q, paragraphs }) => [q, paragraphs.join(' ')]
 				<Questions />
 			</main>
 			<nav class="guides" id="others" aria-label="Guides and comparisons">
-				{pages.map(([url, label]) => <a href={url}>{label}</a>)}
-				<details>
-					<summary>More guides &amp; comparisons <Icon name="plus" /></summary>
-					<div>{more.map(([url, label]) => <a href={url}>{label}</a>)}</div>
-				</details>
+				{
+					guideGroups.map(([id, heading, paths]) => (
+						<div class="guide-group">
+							<p class="guide-heading" id={`guides-${id}`}>
+								{heading}
+							</p>
+							<ul aria-labelledby={`guides-${id}`}>
+								{paths.map((url) => (
+									<li>
+										<a href={url}>{guideLabels.get(url) ?? url}</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
 			</nav>
 			<footer>
 				<a class="brand" href="#top"><img src="/icon.svg" alt="" width="32" height="32" />YARC</a><span
