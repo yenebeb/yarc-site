@@ -86,7 +86,7 @@ export const pageUpdated: Record<string, string> = {
 	'/vs/ardia': '2026-12-23',
 	'/vs/cra': '2026-12-22',
 	'/terms.html': '2026-11-29',
-	'/privacy.html': '2026-11-29'
+	'/privacy.html': '2026-12-31'
 };
 
 export const related = (paths: string[]) =>

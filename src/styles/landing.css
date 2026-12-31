@@ -754,8 +754,13 @@ footer > div {
 	#yarc footer > span {
 		display: none;
 	}
+	#yarc footer {
+		flex-wrap: wrap;
+		row-gap: 14px;
+	}
 	#yarc footer > div {
 		gap: 14px;
+		white-space: nowrap;
 	}
 	#yarc footer .brand {
 		font-size: 18px;
